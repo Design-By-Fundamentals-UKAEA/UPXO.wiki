@@ -17,7 +17,7 @@ UPXO is a Python library for synthetic microstructure generation, geometry handl
 ## What UPXO provides
 - Synthetic grain structure generation
 - Geometry entity handling
-- Interface and neighbourhood analysis
+- Grain structure analysis
 - Cleanup and topology-aware operations
 - Export pipelines for simulation workflows
 
