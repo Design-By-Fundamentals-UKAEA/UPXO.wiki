@@ -31,15 +31,24 @@ gs = GS2d(m=m,  # Temporal slice
 
 ***
 
-* Pointer - 2: 
-* Pointer - 3: 
-* Pointer - 4: 
-***
-
-
-**POINTER-2: use geometric objects** to work with introducing custom features inside existing UPXo GS features such as grains. You can access them as in the examples,
+* Pointer - 2: use UPXO geometric objects
+Use use geometric objects to work with introducing custom features inside existing UPXo GS features such as grains. You can access them as in the examples,
 ```Python
 from upxo.geoEntities.point2d import Point2d
 from upxo.geoEntities.mulsline2d import MSline2d
 ```
 which shos how to import a UPXO POint 2D object and a Multi-Straight line object in 2D. You may use appropriately for other avaiable objects.
+
+Example - 1. To extract all points of a multi-stright-line-2D object, as a neat UPXO multi-point object, use the code
+```Python
+UPXO_multiLine.dbbuild_mpoint()
+# Data aceess (UPXO V1.0):
+UPXO_multiLine.mpoint
+```
+***
+
+* Pointer - 3: 
+* Pointer - 4: 
+***
+
+
