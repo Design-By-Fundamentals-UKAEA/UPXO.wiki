@@ -6,9 +6,6 @@ UPXO is a Python library for synthetic microstructure generation, geometry handl
 
 ## Start here
 - [Getting Started](...)
-- [Typical Workflows](...)
-- [Package Architecture](...)
-- [Core Concepts](...)
 - [Advanced User Guide](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Advanced-User-Guide)
 
 ## Recorded videos
