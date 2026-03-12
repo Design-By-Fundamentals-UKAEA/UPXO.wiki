@@ -1,5 +1,7 @@
 # UPXO Wiki
 
+![UPXO logo and banner](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/wikidocs/assets/logo/upxo_logo_and_banner.png)
+
 UPXO is a Python library for synthetic microstructure generation, geometry handling, analysis, and export for simulation workflows.
 
 ## Start here
