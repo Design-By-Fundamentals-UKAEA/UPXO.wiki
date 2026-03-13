@@ -15,5 +15,12 @@ A list of key functionalities can be found [here](https://github.com/Design-By-F
 
 ---
 
-**Start from these notebooks**.
-1. `..src/upxo/demos/gschar/gschar1.ipynb`. 
+**START HERE: `..src/upxo/demos/gschar/gschar1.ipynb` --> for MCGS2D**.
+
+This Juptyter notebook is a walkthrough for UPXO’s 2D MCGS basic workflow. It shows using the Excel user data input dashboard (`gschar1.xls`) to simulate grain structures, grain detection, morphology characterization, and visualization. It (A) exposes a basic end-to-end UPXO workflow in one place, (B)   helps users to validate that their UPXO environment is working correctly and (C) exposes important core data structures such as `pxt`, `pxt.gs[gsid]`, `lgi` and `prop`. Your key takeaways should be, how:
+- to initialize and run a 2D MCGS simulation from an input dashboard,
+- temporal slices (`gsid`/`tslice`) organize evolving grain structures,
+- to detect grains and interpret state/grain partitioning,
+- to compute core morphology metrics (area, aspect ratio, solidity, axis lengths),
+- to inspect metadata and per-grain property tables, and
+- to visualize labeled grain maps.
