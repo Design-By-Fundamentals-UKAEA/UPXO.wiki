@@ -27,5 +27,4 @@ This Juptyter notebook is a walkthrough for UPXO’s 2D MCGS basic workflow. It 
 
 ---
 
-Author: SA
-Last edit: 13-03-2026
+**Author**: SA. **Last edit**: 13-03-2026
