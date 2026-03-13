@@ -2,21 +2,11 @@
 
 ![UPXO logo and banner](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/wikidocs/assets/logo/upxo_logo_and_banner.png)
 
-UPXO is a Python library for synthetic microstructure generation, geometry handling, analysis, and export for simulation workflows.
+UKAEA Poly-XTAL Operations (UPXO) is a Python library for synthetic microstructure generation, geometry handling, analysis, and export for simulation workflows. 
 
-## Start here
-- [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started)
+> You will find a host of material to help you get started with using UPXO [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started).
 
-##
-- [Advanced User Guide](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Advanced-User-Guide)
+> Advanced user guide can be found [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Advanced-User-Guide).
 
-## What UPXO provides
-- Synthetic grain structure generation
-- Geometry entity handling
-- Grain structure analysis
-- Cleanup and topology-aware operations
-- Export pipelines for simulation workflows
+> You can find the original software publication _here_. Please cite UPXO as `citation.`
 
-## Recommended reading path
-New users should begin with Getting Started, then Typical Workflows.
-Developers should read Package Architecture and Developer Guide.
