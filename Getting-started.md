@@ -8,3 +8,7 @@ Hi. To help you get started with UPXO, we have created these introductory datase
 
 * **YouTube Videos**
 > These videos are made to introduce the most fundamentals of UPXO and some run-rhgouhghs of common problems which can be solved using UPXO. These files are found in this [official YouTube channel](https://www.youtube.com/@UPXODBF).
+
+---
+
+A list of key functionalities can be found [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/wikidocs/pages/keyFuncs1.md).
