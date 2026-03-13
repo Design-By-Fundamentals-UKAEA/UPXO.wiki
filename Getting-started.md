@@ -25,4 +25,6 @@ This Juptyter notebook is a walkthrough for UPXO’s 2D MCGS basic workflow. It 
 - to inspect metadata and per-grain property tables, and
 - to visualize labeled grain maps.
 
-- SA
+---
+
+Author: SA
