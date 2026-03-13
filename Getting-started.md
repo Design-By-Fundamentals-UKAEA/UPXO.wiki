@@ -24,3 +24,5 @@ This Juptyter notebook is a walkthrough for UPXO’s 2D MCGS basic workflow. It 
 - to compute core morphology metrics (area, aspect ratio, solidity, axis lengths),
 - to inspect metadata and per-grain property tables, and
 - to visualize labeled grain maps.
+
+- SA
