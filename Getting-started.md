@@ -16,24 +16,8 @@ A list of key functionalities can be found [here](https://github.com/Design-By-F
 ---
 
 **START HERE: `..src/upxo/demos/gschar/gschar1.ipynb` avaialble [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/src/upxo/demos/gschar/gschar1.ipynb) --> for MCGS2D**.
-
-**Overview**: This Jupyter notebook covers the basic 2D Monte Carlo Grain Structure (MCGS) workflow within UPXO.
-
-**Tool**: The gschar1.xls Excel dashboard is used to demonstrate the complete process.
-
-**Process Steps**: Simulation of grain structures, grain identification, shape analysis, and results visualization.
-
-**Value Proposition**:
-1. Illustrates UPXO procedure.
-2. Validates the UPXO installation and configuration.
-3. Introduces the key data structures (pxt, pxt.gs[gsid], lgi, prop).
-4. Proficiencies Gained:
-  - Initiating and executing a 2D MCGS simulation directly from the dashboard.
-  - Understanding how time slices (gsid/tslice) capture the evolution of the structures.
-  - Comprehending the mechanisms of grain detection and the principles of state/grain division.
-  - Calculating the primary shape metrics (area, aspect ratio, solidity, axis lengths).
-  - Accessing the metadata and the essential property tables associated with each grain.
-  - Visualizing the grain maps, complete with all associated labels.
+> This Jupyter notebook covers the basic 2D Monte Carlo Grain Structure (MCGS) workflow within UPXO. The gschar1.xls Excel dashboard is used to demonstrate the complete process. Simulation of grain structures, grain identification, shape analysis, and results visualization. This notebook 1. Illustrates UPXO procedure, 2. Validates the UPXO installation and configuration, 3. Introduces the key data structures (pxt, pxt.gs[gsid], lgi, prop); and 4. here, SWe will learn: 4.1 Initiating and executing a 2D MCGS simulation directly from the dashboard, 4.2. Understanding how time slices (gsid/tslice) capture the evolution of the structures, 4.3. Comprehending the mechanisms of grain detection and the principles of state/grain division.
+, 4.4. Calculating the primary shape metrics (area, aspect ratio, solidity, axis lengths), 4.5. Accessing the metadata and the essential property tables associated with each grain, 4.6. Visualizing the grain maps, complete with all associated labels.
 ---
 
 **Author**: SA. **Last edit**: 13-03-2026
