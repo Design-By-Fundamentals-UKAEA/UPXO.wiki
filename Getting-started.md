@@ -17,14 +17,20 @@ A list of key functionalities can be found [here](https://github.com/Design-By-F
 
 **START HERE: `..src/upxo/demos/gschar/gschar1.ipynb` avaialble [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/src/upxo/demos/gschar/gschar1.ipynb) --> for MCGS2D**.
 
-This Juptyter notebook is a walkthrough for UPXO’s 2D MCGS basic workflow. It shows using the Excel user data input dashboard (`gschar1.xls`) to simulate grain structures, grain detection, morphology characterization, and visualization. It (A) exposes a basic end-to-end UPXO workflow in one place, (B)   helps users to validate that their UPXO environment is working correctly and (C) exposes important core data structures such as `pxt`, `pxt.gs[gsid]`, `lgi` and `prop`. Your key takeaways should be, how:
-- to initialize and run a 2D MCGS simulation from an input dashboard,
-- temporal slices (`gsid`/`tslice`) organize evolving grain structures,
-- to detect grains and interpret state/grain partitioning,
-- to compute core morphology metrics (area, aspect ratio, solidity, axis lengths),
-- to inspect metadata and per-grain property tables, and
-- to visualize labeled grain maps.
-
+**Overview**: This Jupyter notebook covers the basic 2D Monte Carlo Grain Structure (MCGS) workflow within UPXO.
+**Tool**: The gschar1.xls Excel dashboard is used to demonstrate the complete process.
+**Process Steps**: Simulation of grain structures, grain identification, shape analysis, and results visualization.
+**Value Proposition**:
+1. Illustrates UPXO procedure.
+2. Validates the UPXO installation and configuration.
+3. Introduces the key data structures (pxt, pxt.gs[gsid], lgi, prop).
+4. Proficiencies Gained:
+  - Initiating and executing a 2D MCGS simulation directly from the dashboard.
+  - Understanding how time slices (gsid/tslice) capture the evolution of the structures.
+  - Comprehending the mechanisms of grain detection and the principles of state/grain division.
+  - Calculating the primary shape metrics (area, aspect ratio, solidity, axis lengths).
+  - Accessing the metadata and the essential property tables associated with each grain.
+  - Visualizing the grain maps, complete with all associated labels.
 ---
 
 **Author**: SA. **Last edit**: 13-03-2026
