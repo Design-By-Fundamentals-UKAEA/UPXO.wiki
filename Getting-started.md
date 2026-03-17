@@ -18,8 +18,11 @@ A list of key functionalities can be found [here](https://github.com/Design-By-F
 **START HERE: `..src/upxo/demos/gschar/gschar1.ipynb` avaialble [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/src/upxo/demos/gschar/gschar1.ipynb) --> for MCGS2D**.
 
 **Overview**: This Jupyter notebook covers the basic 2D Monte Carlo Grain Structure (MCGS) workflow within UPXO.
+
 **Tool**: The gschar1.xls Excel dashboard is used to demonstrate the complete process.
+
 **Process Steps**: Simulation of grain structures, grain identification, shape analysis, and results visualization.
+
 **Value Proposition**:
 1. Illustrates UPXO procedure.
 2. Validates the UPXO installation and configuration.
