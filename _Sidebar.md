@@ -1,0 +1,43 @@
+## UPXO Wiki
+
+**[Home](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki)**
+
+---
+
+**Getting Started**
+- [Installation & First Steps](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started)
+- [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies)
+
+---
+
+**Grain Structure Generation**
+- [2D Grain Structures](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation)
+- [3D Grain Structures](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation)
+
+---
+
+**Analysis & Operations**
+- [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation)
+- [Grain Boundary Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations)
+- [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment)
+
+---
+
+**Output**
+- [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing)
+- [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation)
+- [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO)
+
+---
+
+**Use Cases**
+- [Use Cases Overview](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases)
+- [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu)
+- [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels)
+
+---
+
+**External**
+- [API Reference](https://design-by-fundamentals-ukaea.github.io/UPXO/)
+- [PyPI](https://pypi.org/project/upxo/)
+- [YouTube](https://www.youtube.com/@UPXODBF)

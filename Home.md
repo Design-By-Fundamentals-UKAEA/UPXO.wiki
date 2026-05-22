@@ -54,9 +54,18 @@ pip install upxo
 | Page | Description |
 |---|---|
 | [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) | Installation, first run, demo notebooks |
-| [Advanced User Guide](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Advanced-User-Guide) | In-depth workflows and pipelines |
+| [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) | MCGS2D and Voronoi 2D workflows |
+| [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) | MCGS3D and Voronoi 3D workflows |
+| [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) | Morphology, topology, grid and ID operations |
+| [Grain Boundary Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations) | GB detection, misorientation, network analysis |
+| [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | Morphological and topological assessment |
+| [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) | Conformant and non-conformant FE meshing |
+| [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | 2D/3D plotting, pyvista, distributions |
+| [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) | Import/export: Excel, VTK, raster, EBSD |
+| [Use Cases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases) | Material-specific workflows and examples |
+| [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Core and optional dependency list |
 | [API Reference](https://design-by-fundamentals-ukaea.github.io/UPXO/) | Full auto-generated API documentation |
-| [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Full list of core and optional dependencies |
+| [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |
 | [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |
 
 ---
