@@ -149,3 +149,11 @@ Once you have run `gschar1.ipynb` successfully, explore:
 - [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) — full MCGS2D and Voronoi workflows
 - [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) — full MCGS3D and Voronoi workflows
 - [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) — morphology, topology, and property access
+
+---
+
+## Need Help Getting Started?
+
+If you are from an academic institution and feel UPXO could be useful to your project or use case, and need personal help, don't hesitate to contact Dr. Sunil Anandatheertha — I will be happy to help you set up and offer help in using UPXO.
+
+📧 vaasu.anandatheertha@ukaea.uk
