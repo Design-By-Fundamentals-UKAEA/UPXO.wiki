@@ -1,0 +1,11 @@
+You can UPXO as a high level grain structure scripting research environment using the below pointers.
+
+- Pointer 1: includign csutom Monte-Carlo simulation algorithms.
+- Pointer 2: Module: using UPXO geometric objects.
+- Pointer 3: Module: using grid_ops for operations concerning grain structure image (pixel/voxel form) manipulations.
+- [[https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Adv:-Pointers-1,-2,-3][Pointers 1, 2, 3]]
+- Pointer 4: Module: using gid_ops for operartions concerning feature IDs.
+- Pointer 5: Module: using mprop_ops tp deal with morpholig9cal properties.
+- Pointer 6: Module: performing grain boundary operations on 2D mcgs.
+- [[https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Adv:-Pointers-4,-5,-6][Pointers 4, 5, 6]]
+***
