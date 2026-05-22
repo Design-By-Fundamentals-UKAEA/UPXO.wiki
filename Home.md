@@ -1,12 +1,97 @@
 # UPXO Wiki
 
-![UPXO logo and banner](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/wikidocs/assets/logo/upxo_logo_and_banner.png)
+![UPXO logo and banner](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/logo/upxo_logo_and_banner.png)
 
-UKAEA Poly-XTAL Operations (UPXO) is a Python library for synthetic microstructure generation, geometry handling, analysis, and export for simulation workflows. 
+**UPXO (UKAEA Poly-XTAL Operations)** is an open-source Pythonic computational framework for generating, analysing, manipulating, meshing, visualising, and exporting representative polycrystalline grain structures for materials science. Although primarily developed for applications pertaining to multi-scale computational studies of nuclear structural materials, it can also solve a wide range of such problems in the Aerospace and Automobile sectors.
 
-> You will find a host of material to help you get started with using UPXO [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started).
+UPXO can enable you to create complex **2D and 3D poly-crystalline grain-structures** suitable for Finite Element (FE) simulations, microstructure characterisation, and data-driven materials research involving such computational domains.
 
-> Advanced user guide can be found [here](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Advanced-User-Guide).
+---
 
-> You can find the original software publication _here_. Please cite UPXO as `citation.`
+## Quick Install
 
+```bash
+pip install upxo
+```
+
+**Optional extras:**
+
+| Extra | What it adds | Command |
+|---|---|---|
+| `[viz]` | Interactive plots (Plotly) | `pip install upxo[viz]` |
+| `[mesh]` | FE meshing (pyvoro, tetgen) | `pip install upxo[mesh]` |
+| `[io]` | Raster I/O (rasterio) | `pip install upxo[io]` |
+| `[ebsd]` | EBSD data import (DefDAP) | `pip install upxo[ebsd]` |
+| `[all]` | Everything above | `pip install upxo[all]` |
+
+---
+
+## Core Capabilities
+
+| Capability | Description |
+|---|---|
+| **Grain Structure Generation** | Voronoi tessellation and Monte-Carlo simulation (Potts model) |
+| **Characterisation & Analysis** | Morphology, texture, and topological analysis |
+| **Manipulation Tools** | Feature removal, introduction, modification, and replacement |
+| **Representativeness Assessment** | Morphological, textural, and topological assessment |
+| **FE Meshing** | Grain boundary geometry conformant and non-conformant meshes |
+| **Data Interface** | Import, export, and management of grain structure data |
+| **Visualisation** | 2D and 3D microstructure plotting tools |
+
+---
+
+## Supported Microstructures
+
+- Equiaxed polycrystals generated from tessellation methods
+- Elongated and directionally structured grains
+- Hierarchical microstructures such as lath-based morphologies
+- Multi-scale grain arrangements
+
+---
+
+## Navigate the Wiki
+
+| Page | Description |
+|---|---|
+| [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) | Installation, first run, demo notebooks |
+| [Advanced User Guide](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Advanced-User-Guide) | In-depth workflows and pipelines |
+| [API Reference](https://design-by-fundamentals-ukaea.github.io/UPXO/) | Full auto-generated API documentation |
+| [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Full list of core and optional dependencies |
+| [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |
+
+---
+
+## Funding
+
+This work has been funded by STEP, a major technology and infrastructure programme led by UK Industrial Fusion Solutions Ltd (UKIFS), which aims to deliver the UK's prototype fusion power plant and a path to the commercial viability of fusion.
+
+---
+
+## Citing UPXO
+
+If you use UPXO in your research, please cite it as:
+
+> _Citation details to be added upon publication._
+
+---
+
+## Works Citing UPXO
+
+The following publications have used or cited UPXO:
+
+> _This section will be updated as citations accumulate._
+
+---
+
+## Contributors
+
+- **Dr. Sunil Anandatheertha** — UK Atomic Energy Authority (UKAEA), Culham, Oxfordshire, OX14 3DB, UK
+- **Dr. Vikram Phalke** — UK Atomic Energy Authority (UKAEA), Culham, Oxfordshire, OX14 3DB, UK
+- **Dr. Chris Hardie** — UK Atomic Energy Authority (UKAEA), Culham, Oxfordshire, OX14 3DB, UK
+- **Dr. Eralp Demir** — University of Oxford, Parks Road, Oxford, OX1 3PJ, UK
+
+---
+
+## License
+
+UPXO is distributed under the **GNU General Public License v3.0 (GPL-3.0)** for open-source and academic use. For commercial licensing enquiries, please contact vaasu.anandatheertha@ukaea.uk.
