@@ -44,8 +44,11 @@ pip install upxo
 
 - Equiaxed polycrystals generated from tessellation methods
 - Elongated and directionally structured grains
-- Hierarchical microstructures such as lath-based morphologies
+- **Hierarchical microstructures:** Lath-based morphologies with packets, blocks, and sub-blocks (Ferritic-Martensitic steels)
+- **Twinned microstructures:** Sigma-3 annealing and deformation twins in FCC materials (Cu, CuCrZr, OFHC-Cu)
 - Multi-scale grain arrangements
+- Texture-guided crystal orientation assignment
+- EBSD-derived microstructure input and validation
 
 ---
 

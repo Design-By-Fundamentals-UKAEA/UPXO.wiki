@@ -128,6 +128,26 @@ You will learn to:
 
 ---
 
+## Interactive GUI Applications
+
+For users who prefer interactive workflows over notebooks, UPXO includes dedicated GUI applications for generating specialized microstructures:
+
+### Ferritic-Martensitic Steel Microstructures
+```python
+from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
+launch_gui()
+```
+Interactive wizard for hierarchical lath microstructure generation with PAG clustering, block/sub-block refinement, and texture assignment. [Learn more](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels#gui-application).
+
+### Twinned FCC Microstructures
+```python
+from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
+launch_gui()
+```
+Interactive wizard for twinned grain generation in Cu, CuCrZr, and OFHC-Cu with EBSD import, texture-guided orientation, and Sigma-3 twin embedding. [Learn more](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu#gui-application).
+
+---
+
 ## Python Script Demonstrations
 
 For applications that are difficult to explain step-by-step, UPXO includes Python script demonstrations. These are found under `src/upxo/scripts/` and are useful as testing grounds or templates for building your own UPXO workflows.

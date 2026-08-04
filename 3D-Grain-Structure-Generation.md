@@ -29,8 +29,44 @@ MCGS3D extends the Potts model to three dimensions. The simulation produces a 3D
 
 ---
 
+## Hierarchical Microstructure: Ferritic-Martensitic Steels
+
+3D hierarchical lath-based microstructures are supported via the `pxtal/fm_steel_3d/` module suite. This includes:
+
+- Prior austenite grain (PAG) generation with optional clustering
+- Packet subdivision from crystallographic {111} habit planes
+- Block and sub-block (lath) generation via slab-slicing with KS orientation variants
+- Retained austenite modeling
+- Texture-guided orientation assignment
+
+**Entry point:** `from upxo.pxtal.fm_steel_3d import FMSteelGenerator`
+
+**GUI Application:** Interactive wizard available via `upxo.pxtal.fm_steel_3d.gui_launcher`
+
+**Learn more:** [Use Cases: FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels)
+
+---
+
+## Twinned FCC Microstructure
+
+3D twin-lamella structures are supported via the `pxtal/twinned_simple_3d/` module suite, enabling:
+
+- Spatial-dispersal-aware twin host allocation (MIS algorithm)
+- Sigma-3 twin embedding with configurable thickness and density
+- Texture-guided orientation assignment via EBSD ODF
+- EBSD microstructure import and integration
+- Twin artifact removal and cleaning
+
+**Entry point:** `from upxo.pxtal.twinned_simple_3d import TwinnedSimple3DBase`
+
+**GUI Application:** Interactive wizard available via `upxo.pxtal.twinned_simple_3d.gui_launcher`
+
+**Learn more:** [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu)
+
+---
+
 ## Coming Soon
 
 - 3D spatial gradient grain structures
-- Lath/hierarchical microstructure generation
-- Twin structure generation (`pxtal/gs_twin_3d.py`)
+- EBSD-guided hierarchical structure refinement
+- Multi-variant twin systems beyond Sigma-3
