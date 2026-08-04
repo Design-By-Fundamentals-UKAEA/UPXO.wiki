@@ -30,12 +30,13 @@ pip install upxo
 
 | Capability | Description |
 |---|---|
-| **Grain Structure Generation** | Voronoi tessellation and Monte-Carlo simulation (Potts model) |
+| **Grain Structure Generation** | Voronoi tessellation and Monte-Carlo simulation (Potts model); hierarchical laths; twinned microstructures |
 | **Characterisation & Analysis** | Morphology, texture, and topological analysis |
 | **Manipulation Tools** | Feature removal, introduction, modification, and replacement |
 | **Representativeness Assessment** | Morphological, textural, and topological assessment |
+| **GUI Applications** | Interactive wizards for FM Steel hierarchical generation and FCC twinned microstructure design |
 | **FE Meshing** | Grain boundary geometry conformant and non-conformant meshes |
-| **Data Interface** | Import, export, and management of grain structure data |
+| **Data Interface** | Import, export, and management of grain structure data; EBSD integration |
 | **Visualisation** | 2D and 3D microstructure plotting tools |
 
 ---
