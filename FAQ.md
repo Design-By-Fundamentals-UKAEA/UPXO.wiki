@@ -157,6 +157,24 @@ See [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO
 - In Jupyter, ensure a backend that can show interactive widgets if you use notebook plotting.  
 - For 2D, fall back to `matplotlib` / `gsviz.see_map` if 3D display is broken.
 
+### How do I start the GUIs without typing Python?
+
+On **Windows**, clone the repo and double-click:
+
+- `guiLaunchers/Launch_FM_Steel_GUI.bat`  
+- `guiLaunchers/Launch_Twinned_FCC_GUI.bat`  
+
+See [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
+
+### If the double-click launcher fails
+
+| Message / symptom | Fix |
+|---|---|
+| Could not find a Python installation with UPXO | Install `upxo` in a 3.13 env; ensure `python -c "import upxo"` works; or set `PYTHON_EXE` at the top of the `.bat` |
+| Wrong environment / missing packages | Pin `PYTHON_EXE` to the correct `python.exe` in the `.bat` |
+| Console flashes and closes | The scripts already `pause` on error — read the message; do not run from a folder that is not the full clone |
+| Only have `pip install upxo` (no clone) | Double-click needs the repo files; clone UPXO or use the Python `launch_gui()` API instead |
+
 ### GUI does not start (FM steel or twinned FCC)
 
 ```python

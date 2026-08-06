@@ -61,7 +61,7 @@ pip install upxo
 | [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) | LFI, time slices, `pxt`, MCGS vs VTGS, grain IDs |
 | [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ) | Install, dashboards, EBSD, GUI, mesh export issues |
 | [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) | Index of `src/upxo/demos/` by topic |
-| [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) | FM steel and twinned FCC wizards |
+| [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) | FM steel and twinned FCC wizards (`guiLaunchers/*.bat` on Windows) |
 | [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) | MCGS2D and Voronoi 2D workflows |
 | [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) | MCGS3D and Voronoi 3D workflows |
 | [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) | MCGS `.xls` control file keys and templates |

@@ -134,6 +134,12 @@ GUI **advisories** check whether requested block/sub-block thicknesses are plaus
 
 ## GUI application
 
+**Windows (recommended):** double-click  
+`guiLaunchers/Launch_FM_Steel_GUI.bat`  
+in a clone of the repository (finds a Python with `upxo` installed). See [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
+
+**Python API:**
+
 ```python
 from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
 launch_gui()

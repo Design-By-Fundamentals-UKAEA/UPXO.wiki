@@ -154,6 +154,12 @@ Dashboard companion example: `src/upxo/demos/Twinned3D/twinned3d-1.xls`.
 
 ## GUI application
 
+**Windows (recommended):** double-click  
+`guiLaunchers/Launch_Twinned_FCC_GUI.bat`  
+in a clone of the repository (finds a Python with `upxo` installed). See [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
+
+**Python API:**
+
 ```python
 from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
 launch_gui()

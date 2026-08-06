@@ -233,13 +233,17 @@ Crystallography and phase modelling (packets on {111} habit planes, KS variants,
 
 ### GUI
 
+**Windows:** double-click `guiLaunchers/Launch_FM_Steel_GUI.bat` (repo clone).  
+
+**Python:**
+
 ```python
 from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
 launch_gui()
 # or: from upxo.pxtal.fm_steel_3d.gui import launch_gui
 ```
 
-Wizard pages cover domain setup, base grain generation (Voronoi / MC), PAG technique, blocks, sub-blocks, mesh, ensemble seeds, pole figures, etc.
+Wizard pages cover domain setup, base grain generation (Voronoi / MC), PAG technique, blocks, sub-blocks, mesh, ensemble seeds, pole figures, etc. Details: [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
 
 ### Demo
 
@@ -290,11 +294,17 @@ Full twin insertion (`TwinGenerator3D.introduce_primary_twins(...)`) needs **EBS
 
 ### GUI
 
+**Windows:** double-click `guiLaunchers/Launch_Twinned_FCC_GUI.bat` (repo clone).  
+
+**Python:**
+
 ```python
 from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
 launch_gui()
 # or: from upxo.pxtal.twinned_simple_3d.gui import launch_gui
 ```
+
+Details: [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
 
 ### Demos
 

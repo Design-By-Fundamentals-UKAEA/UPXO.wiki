@@ -129,7 +129,7 @@ Empty or thin folders (`cleaning/`, `gsops/`) may be placeholders — ignore unl
 
 Additional runnable examples may exist under `src/upxo/scripts/` and `src/upxo/tutorials/` in a full clone (some trees are development-oriented or gitignored in packaging). Prefer **`demos/`** for teaching paths.
 
-Interactive wizards (not notebooks): [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
+Interactive wizards (not notebooks): [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) — on Windows, double-click `guiLaunchers/Launch_FM_Steel_GUI.bat` or `Launch_Twinned_FCC_GUI.bat`.
 
 ---
 

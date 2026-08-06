@@ -22,7 +22,28 @@ Troubleshooting: [FAQ](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki
 
 ## Launch
 
-### Ferritic–Martensitic steel 3D
+### Double-click launchers (Windows — recommended)
+
+After cloning the repository, open the **`guiLaunchers/`** folder at the repo root and **double-click** the batch file for the wizard you want:
+
+| File | Application |
+|---|---|
+| **`guiLaunchers/Launch_FM_Steel_GUI.bat`** | Ferritic–Martensitic steel 3D GUI |
+| **`guiLaunchers/Launch_Twinned_FCC_GUI.bat`** | Twinned FCC 3D GUI (Cu / CuCrZr / OFHC-Cu workflows) |
+
+What the `.bat` files do:
+
+1. Resolve the repo root and the matching `gui_launcher.py` under `src/upxo/pxtal/…`  
+2. Auto-detect a **Python** that can `import upxo` (`python` / `py` on PATH, then common conda/miniconda/miniforge env folders under the user profile)  
+3. Start the GUI; on failure they print an error and **pause** so the window stays open  
+
+Optional: edit the top of either `.bat` and set `PYTHON_EXE` to a full path to `python.exe` if auto-detect picks the wrong environment.
+
+**Requirements:** a git clone of UPXO (not only `pip install` without sources), UPXO installed in that Python, and a desktop display. See [FAQ](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ#if-the-double-click-launcher-fails).
+
+### Python API launch
+
+#### Ferritic–Martensitic steel 3D
 
 ```python
 from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
@@ -31,17 +52,14 @@ launch_gui()
 
 Equivalent: `from upxo.pxtal.fm_steel_3d.gui import launch_gui`.
 
-Standalone:
-
 ```bash
 python -c "from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui; launch_gui()"
 ```
 
-Package path: `src/upxo/pxtal/fm_steel_3d/gui/` (+ `gui_launcher.py`).
-
+Package path: `src/upxo/pxtal/fm_steel_3d/gui/` (+ `gui_launcher.py`).  
 Material context: [Use Cases: FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels).
 
-### Twinned FCC 3D (Cu / OFHC-Cu / CuCrZr workflows)
+#### Twinned FCC 3D (Cu / OFHC-Cu / CuCrZr workflows)
 
 ```python
 from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
@@ -50,8 +68,7 @@ launch_gui()
 
 Equivalent: `from upxo.pxtal.twinned_simple_3d.gui import launch_gui`.
 
-Package path: `src/upxo/pxtal/twinned_simple_3d/gui/` (+ `gui_launcher.py`).
-
+Package path: `src/upxo/pxtal/twinned_simple_3d/gui/` (+ `gui_launcher.py`).  
 Material context: [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu).
 
 ---
@@ -131,9 +148,9 @@ For generic MCGS2D/3D without hierarchy/twins, use **`gschar1` / `gschar2`** not
 
 | Path | Role |
 |---|---|
-| `pxtal/fm_steel_3d/gui_launcher.py` | FM process entry |
+| **`guiLaunchers/Launch_FM_Steel_GUI.bat`** | Double-click FM Steel GUI (Windows) |
+| **`guiLaunchers/Launch_Twinned_FCC_GUI.bat`** | Double-click Twinned FCC GUI (Windows) |
+| `pxtal/fm_steel_3d/gui_launcher.py` | FM process entry (invoked by the FM `.bat`) |
 | `pxtal/fm_steel_3d/gui/` | FM pages, app, runner, ensemble seed config |
-| `pxtal/twinned_simple_3d/gui_launcher.py` | Twin process entry |
+| `pxtal/twinned_simple_3d/gui_launcher.py` | Twin process entry (invoked by the twin `.bat`) |
 | `pxtal/twinned_simple_3d/gui/` | Twin pages, app, sidebar, console helpers |
-
-Root launchers in the repo (if present): `upxo_gui_launcher.py` and similar may wrap specific tools — prefer the `launch_gui` imports above as the stable API.

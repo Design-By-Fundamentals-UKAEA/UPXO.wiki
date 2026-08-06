@@ -130,21 +130,33 @@ You will learn to:
 
 ## Interactive GUI Applications
 
-For users who prefer interactive workflows over notebooks, UPXO includes dedicated GUI applications for generating specialized microstructures:
+For users who prefer interactive workflows over notebooks, UPXO includes dedicated GUI applications for specialized microstructures. Full detail: [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
 
-### Ferritic-Martensitic Steel Microstructures
+### Windows — double-click (easiest)
+
+Clone the repository, then open **`guiLaunchers/`** at the repo root and double-click:
+
+| File | Application |
+|---|---|
+| `Launch_FM_Steel_GUI.bat` | FM steel hierarchical microstructure wizard |
+| `Launch_Twinned_FCC_GUI.bat` | Twinned FCC (Cu / CuCrZr / OFHC-Cu) wizard |
+
+The scripts find a Python that has `upxo` installed and start the matching GUI. Install UPXO in your environment first (`pip install upxo` or `pip install -e .` from the clone).
+
+### Python API
+
 ```python
+# Ferritic–Martensitic steels
 from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
 launch_gui()
-```
-Interactive wizard for hierarchical lath microstructure generation with PAG clustering, block/sub-block refinement, and texture assignment. [Learn more](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels#gui-application).
 
-### Twinned FCC Microstructures
-```python
+# Twinned FCC
 from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
 launch_gui()
 ```
-Interactive wizard for twinned grain generation in Cu, CuCrZr, and OFHC-Cu with EBSD import, texture-guided orientation, and Sigma-3 twin embedding. [Learn more](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu#gui-application).
+
+- FM: hierarchical lath generation, PAG clustering, blocks/sub-blocks, texture — [Use Cases: FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels#gui-application)  
+- Twin: EBSD import, host allocation, Σ3 twins — [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu#gui-application)
 
 ---
 
