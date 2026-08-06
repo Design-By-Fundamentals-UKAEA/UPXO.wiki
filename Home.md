@@ -67,12 +67,15 @@ pip install upxo
 | [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) | MCGS `.xls` control file keys and templates |
 | [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) | Morphology, topology, grid and ID operations |
 | [Grain Boundary Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations) | GB detection, misorientation, network analysis |
+| [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Texture-and-Crystallography) | Orientations, MDF/CSL, FCC texture, pole figures, KS/Σ3 |
 | [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | Morphological and topological assessment |
 | [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) | Conformant and non-conformant FE meshing |
 | [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | 2D/3D plotting, pyvista, distributions |
 | [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) | Import/export: Excel, VTK, raster, EBSD |
 | [Use Cases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases) | Material-specific workflows and examples |
 | [Testing & Coverage](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Test suite scope, CI environment, known limitations |
+| [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) | Branches, CLA, tests, wiki workflow, licensing |
+| [Architecture](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Architecture) | Package map and layered design |
 | [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Core and optional dependency list |
 | [API Reference](https://design-by-fundamentals-ukaea.github.io/UPXO/) | Full auto-generated API documentation |
 | [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |

@@ -24,6 +24,7 @@
 **Analysis & Operations**
 - [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation)
 - [Grain Boundary Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations)
+- [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Texture-and-Crystallography)
 - [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment)
 
 ---
@@ -44,6 +45,8 @@
 
 **Development**
 - [Testing & Coverage](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing)
+- [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing)
+- [Architecture](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Architecture)
 
 ---
 
