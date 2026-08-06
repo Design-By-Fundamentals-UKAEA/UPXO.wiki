@@ -60,8 +60,11 @@ pip install upxo
 | [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) | Installation, first run, demo notebooks |
 | [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) | LFI, time slices, `pxt`, MCGS vs VTGS, grain IDs |
 | [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ) | Install, dashboards, EBSD, GUI, mesh export issues |
+| [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) | Index of `src/upxo/demos/` by topic |
+| [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) | FM steel and twinned FCC wizards |
 | [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) | MCGS2D and Voronoi 2D workflows |
 | [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) | MCGS3D and Voronoi 3D workflows |
+| [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) | MCGS `.xls` control file keys and templates |
 | [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) | Morphology, topology, grid and ID operations |
 | [Grain Boundary Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations) | GB detection, misorientation, network analysis |
 | [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | Morphological and topological assessment |

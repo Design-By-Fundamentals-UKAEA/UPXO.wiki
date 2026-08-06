@@ -1,0 +1,142 @@
+# Demo Notebooks Index
+
+Demo notebooks and scripts live under **`src/upxo/demos/`** in the **git repository**. They are **not** shipped inside the `pip install upxo` wheel — clone the repo to use them.
+
+```bash
+git clone https://github.com/Design-By-Fundamentals-UKAEA/UPXO.git --depth=1
+cd UPXO
+# notebooks: src/upxo/demos/<topic>/
+```
+
+Recommended first runs are also listed on [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started). Concepts: [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts). Problems: [FAQ](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ).
+
+**GitHub browse root:**  
+https://github.com/Design-By-Fundamentals-UKAEA/UPXO/tree/main/src/upxo/demos
+
+---
+
+## Start here (priority order)
+
+| Order | Notebook | Path | What you learn |
+|---|---|---|---|
+| 1 | **gschar1.ipynb** | `gschar/` | MCGS2D end-to-end: dashboard → simulate → detect → morphology → plot |
+| 2 | **gschar2.ipynb** | `gschar/` | MCGS3D generation + characterisation (+ 3D viz patterns) |
+| 3 | **vtess2d01.ipynb** | `gsgen/` | 2D Voronoi / representative generation |
+| 4 | **vtess3d01.ipynb** | `gsgen/` | 3D Voronoi |
+| 5 | **block_level_01.ipynb** | `FMSteel3D/` | FM steel hierarchy (blocks / KS) |
+| 6 | **repOFHCCu3d_ebsdVf.1.0.ipynb** | `Twinned3D/` | OFHC-Cu twins driven by EBSD TVF |
+| 7 | **confMesh3d1.ipynb** | `confMesh/` | 3D conformal tet mesh pipeline entry |
+| 8 | **viz1.ipynb** / **pole_figure_demo.ipynb** | `viz/` | Maps and pole figures |
+
+Pair many notebooks with a local **`.xls`** in the same folder (e.g. `gschar1.xls`). Use absolute paths if the notebook working directory is not that folder ([FAQ](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ)).
+
+---
+
+## Catalogue by topic
+
+Counts are approximate (`.ipynb` + `.py` under each folder). Prefer notebooks marked as primary references over `untitled*` / `Copy` / backup files.
+
+### Generation and characterisation
+
+| Folder | Focus | Notable entries |
+|---|---|---|
+| **gschar/** | MC GS + characterisation (primary teaching path) | `gschar1`…`gschar8a`, `gschar3d-*`, `mcgs2d0*`, `mcgs3d0*` |
+| **gsgen/** | Generation compact demos | `mcgs2d01`, `mcgs3d01`, `vtess2d01`, `vtess2d06`, `vtess3d01`, `vtess3d02`, `voro3d_01.py` |
+| **customGSGen/** | Custom / welded-style GS generation | `custGSGen1`…`5`, `custGSGenWelded*` |
+| **gsmodGeneral/** | General GS modification | `mcgs2d05`, `mcgs2d06`, `voids2d1` |
+| **make3d/** | 2D stack → 3D helpers | `mk3d-1`, `mk3d-2` |
+| **changing_resolution/** / **resMod/** | Resolution change | `chres1` |
+| **subGrains/** / **superCells/** | Sub-/super-cell geometry | `vtess2d02`, `vtess2d05`, recursive scripts |
+
+### Representativeness and repgen
+
+| Folder | Focus | Notable entries |
+|---|---|---|
+| **repassess/** | Representativeness assessment | `repa*`, `repr2d*`, `mcgs_6`, `rep_dev*.py` |
+| **repGen/** | Temporal-slice ranking / repgen2d | `repgen2mcgs1`…`6`, `tgs2d.xls` |
+| **surrMod/** | Surrogate / batch LFI export demos | `SurrMc2D1` |
+
+### Twins and FM steels
+
+| Folder | Focus | Notable entries |
+|---|---|---|
+| **Twinned3D/** | OFHC / twin pipeline + conf mesh tests | `repOFHCCu3d_ebsdVf.1.0`, `repOFHCCu3d_probVf.1.0`, `repgen3mcgs*`, `confMesh3d_*`, `twinned3d-1.xls` |
+| **twins/** | Twin geometry / MC host demos | `mcgs3d02`, `twin_blocks_0*` |
+| **FMSteel3D/** | Hierarchical FM steel | `block_level_01.ipynb` |
+
+Use-case context: [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu), [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels).
+
+### Meshing
+
+| Folder | Focus | Notable entries |
+|---|---|---|
+| **confMesh/** | 2D/3D conformal meshing (large set) | `confMesh2d*`, `confMesh3d1`…`12`, `cf3ddevB*`, mesh scripts |
+| **nonConfMesh/** | Non-conformal mesh | `mesh2d02` |
+
+See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
+
+### Morphology, neighbours, GB, texture
+
+| Folder | Focus | Notable entries |
+|---|---|---|
+| **gbChar/** / **gbMod/** | GB characterisation / modification | `mcgs_7`, `mcgs2d08`, `gbz1`, `vtess2d04` |
+| **neighOps/** / **neigh_analysis/** | Neighbourhood | `neighOps-1`, `using_gsan_1` |
+| **mpropCorrAnalysis/** / **mprop_correlation_analysis/** | Morph property correlations | `mprop_corr_*` |
+| **texOps/** | FCC rolling texture models | `fccRollModelTEX*` |
+| **xphy/** | Orientation / scatter scripts | `xtaloriscatter_*`, `orivis_*` |
+| **geom/** | Low-level geo entity demos | `pnt*`, `mulpnt*`, `sl2d01` |
+| **KAnalysis/** | Network / K analysis | `kgan_*` |
+
+### EBSD, visualisation, other
+
+| Folder | Focus | Notable entries |
+|---|---|---|
+| **ebsdOps/** | EBSD load/explore | `ebsd_load_and_explore` |
+| **viz/** | Visualisation | `viz1`, `mcgs3d03`, `pole_figure_demo` |
+| **export/** | Export experiments | scripts |
+| **featTracking/** | Feature tracking | `ftrack1` |
+| **algassess/** | Algorithm assessment | `mc2d1`, sheets/plots |
+| **mcsim/** | Low-level Potts experiments | `potts0*` |
+| **profiling/** | Performance | `profiling-00*` |
+| **spatialGradients/** | Experimental spatial T gradients | scripts (not polished public API) |
+| **dataStructures/** | Data structure notes | `grain_2d_1` |
+| **numpy_tutorials/** | Numpy helpers | `np1` |
+| **shapePacking/** | Ellipse packing | `ellipse_packiing.py` |
+| **gscont/** | GS containers | `mcgs2dcont1` |
+| **sfMapping/** | State/field mapping | `mcgs2d03` |
+| **gmod/** | Slicers / modifiers | `slicer_0*` |
+
+Empty or thin folders (`cleaning/`, `gsops/`) may be placeholders — ignore unless you have a local reason to dig in.
+
+---
+
+## How this maps to wiki capability pages
+
+| Wiki page | Demo folders to open first |
+|---|---|
+| [2D Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) | `gschar/`, `gsgen/` |
+| [3D Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) | `gschar/`, `gsgen/`, `Twinned3D/`, `FMSteel3D/` |
+| [Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) | `gschar/`, `mpropCorrAnalysis/`, `neighOps/` |
+| [GB Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations) | `gbChar/`, `gbMod/` |
+| [Representativeness](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | `repassess/`, `repGen/`, `Twinned3D/` |
+| [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) | `confMesh/`, `nonConfMesh/` |
+| [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | `viz/`, `texOps/` |
+| [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) | `ebsdOps/`, `export/`, CTF export snippets in confMesh demos |
+
+---
+
+## Scripts outside `demos/`
+
+Additional runnable examples may exist under `src/upxo/scripts/` and `src/upxo/tutorials/` in a full clone (some trees are development-oriented or gitignored in packaging). Prefer **`demos/`** for teaching paths.
+
+Interactive wizards (not notebooks): [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
+
+---
+
+## Tips
+
+1. Install UPXO into the **same** kernel as the notebook (`pip install upxo` or `pip install -e .`).  
+2. Use **Python ≥ 3.13**.  
+3. Copy dashboards from `src/upxo/interfaces/user_inputs/` or the notebook folder; avoid broken relative paths.  
+4. Skip files named `*Copy*`, `*BU*`, `untitled*` unless you are archaeology-debugging.  
+5. Large `confMesh/` and `cf3ddevB*` sets are iterative development notebooks — start at **`confMesh3d1.ipynb`** / **`confMesh2d1.ipynb`**.
