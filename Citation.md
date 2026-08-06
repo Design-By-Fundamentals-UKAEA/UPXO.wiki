@@ -14,7 +14,7 @@ If you use **UPXO** in research or published work, please cite the SoftwareX pap
 ### BibTeX
 
 ```bibtex
-@article{anandatheertha2026upxo,
+@article{anandatheertha2026upxo1pnt1,
   title   = {UKAEA Poly-XTAL operations (UPXO V1.0): An open-source Python package for
              generating, assessment and meshing of poly-crystalline grain structures},
   author  = {Anandatheertha, Sunil and Phalke, Vikram and Demir, Eralp and Hardie, Chris},
