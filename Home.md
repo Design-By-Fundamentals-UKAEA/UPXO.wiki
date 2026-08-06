@@ -58,6 +58,7 @@ pip install upxo
 | Page | Description |
 |---|---|
 | [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) | Installation, first run, demo notebooks |
+| [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) | LFI, time slices, `pxt`, MCGS vs VTGS, grain IDs |
 | [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) | MCGS2D and Voronoi 2D workflows |
 | [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) | MCGS3D and Voronoi 3D workflows |
 | [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) | Morphology, topology, grid and ID operations |
