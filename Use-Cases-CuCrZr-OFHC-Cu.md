@@ -1,112 +1,199 @@
 # Use Cases: CuCrZr & OFHC-Cu
 
-CuCrZr (Chromium Zirconium Copper) and OFHC-Cu (Oxygen-Free High Conductivity Copper) are key structural and heat sink materials in nuclear fusion reactors, particularly for plasma-facing components.
+**CuCrZr** (chromium–zirconium copper) and **OFHC-Cu** (oxygen-free high-conductivity copper) are FCC heat-sink and structural materials used in fusion-relevant components (e.g. plasma-facing / cooling structures). They develop **annealing and deformation twins** (especially Σ3) that affect thermal and mechanical response.
+
+UPXO’s dedicated path for these materials is the **twinned simple 3D** package — not a separate “CuCrZr library”, but a full pipeline aimed at representative **host + twin** RVEs for FE and representativeness studies against EBSD.
 
 ---
 
-## Relevance to UPXO
+## What this use case is for
 
-These materials exhibit complex grain morphologies under manufacturing (forging, rolling, extrusion) and in-service irradiation conditions. UPXO can generate representative synthetic microstructures for:
+| Need | How UPXO helps |
+|---|---|
+| Baseline untwinned copper RVE | MC or Voronoi base LGI + orientations |
+| Σ3 twin lamellae at controlled hosting fraction / thickness | Host allocation + `TwinGenerator3D` |
+| Match EBSD morphology / twin volume fraction / MDF | EBSD import + `RepresentativenessValidator3D` + repgen notebooks |
+| CPFEM / continuum FE domain | Voxel Abaqus export (`AbaqusExporter3D`) or conformal tet path |
+| Interactive exploration | Twin GUI wizard |
 
-- Baseline (unirradiated) grain structure characterisation
-- Post-irradiation microstructure evolution studies
-- Annealing-induced recrystallization and grain growth studies
-- Twinned microstructure representation (both Sigma-3 annealing twins and deformation twins)
-- FE simulation domains for thermal and mechanical analysis
-
----
-
-## Twinned FCC Microstructure
-
-CuCrZr and OFHC-Cu are FCC materials prone to twinning, especially under deformation and annealing. UPXO supports generation of twinned microstructures via the `pxtal/twinned_simple_3d/` module suite, which implements:
-
-1. **Host Grain Allocation** — spatial-dispersal-aware selection of twin-host grains using Maximal Independent Set (MIS) algorithms to ensure non-adjacent host placement.
-
-2. **Orientation Assignment** — texture-guided crystallographic orientation using EBSD Orientation Density Functions (ODF) or random orientation assignment for baseline studies.
-
-3. **Twin Generation** — Sigma-3 twin-lamella embedding with configurable twin-thickness ranges and twin-density targets. Multiple KS or other variant paths can be explored.
-
-4. **Twin Cleaning** — automated removal of twins below thickness thresholds and artifact elimination.
-
-5. **Export** — direct mesh generation and export to Abaqus and other FE formats.
+Package docstring target materials: **OFHC copper, Cu–Cr–Zr** (`upxo.pxtal.twinned_simple_3d`).
 
 ---
 
-## Typical Grain Structure Parameters
+## Pipeline (API)
 
-UPXO provides flexible control over microstructure generation parameters for CuCrZr and OFHC-Cu:
+Hierarchy: **host grain → primary twin → secondary twin** (2–3 morphological levels).
 
-**Base Grain Generation:**
-- Voronoi tessellation: seed count, random seed, voxel connectivity (6/18/26)
-- Monte Carlo Potts grain growth: Q-state count, MC steps, temperature, random seed
+| Stage | Class | Role |
+|---|---|---|
+| Base structure | `TwinnedSimple3DBase` | Wrap 3D LGI; morphology; host lists |
+| Host allocation | same | `allocate_twin_hosts` or **`allocate_twin_hosts_spatial`** (preferred, non-adjacent / MIS-style) |
+| Orientations | `OrientationAssigner3D` | Host / non-host orientation assignment (EBSD-sampled or conflict-aware paths) |
+| Twins | `TwinGenerator3D` | `introduce_primary_twins`, `introduce_secondary_twins` |
+| Cleaning | `StructureCleaner3D` | Spike removal, lobe splitting (`clean`) |
+| Validation | `RepresentativenessValidator3D` | Morphological / crystallographic checks on multi-axis 2D slices |
+| Export | `AbaqusExporter3D` | Partitioned Abaqus `.inp` (role/family ELSETs, materials, BC nsets) |
 
-**Orientation Assignment:**
-- Random orientations (baseline)
-- Texture-constrained via EBSD ODF (rolling-texture presets: Copper, Brass, S, Goss)
-- Fixed orientation (for reference/round-robin comparisons)
+### Minimal shape of a scripted workflow
 
-**Twin Generation (if using Twinned FCC pipeline):**
-- Host allocation strategy: spatial-dispersal-aware (MIS) or random
-- Twin host volume fraction target (0.0–1.0 of total grains)
-- Twin lamella thickness range (µm)
-- Twin density per host (number of Sigma-3 variants to embed)
-- Random seed for reproducibility
+```python
+from upxo.pxtal.twinned_simple_3d import (
+    TwinnedSimple3DBase, TwinGenerator3D,
+)
 
-**Material-specific calibration:** No pre-calibrated parameter sets for CuCrZr or OFHC-Cu are currently available. Users should derive parameters from literature, microstructural measurement (EBSD), or internal calibration studies.
+# lgi_3d: from MCGS3D (after detect/char) or voxelised Voronoi, etc.
+twin_base = TwinnedSimple3DBase(lgi=lgi_3d, voxel_size=1.0, rng_seed=42)
+# Or: TwinnedSimple3DBase.from_mcgs(pxt, tslice_key=pxt.m[-1], ...)
 
----
+twin_base.allocate_twin_hosts_spatial(target_hosting_fraction=0.3, seed=42)
 
-## Workflows
+twin_gen = TwinGenerator3D(
+    base=twin_base,
+    n_lamellae_per_host=2,
+    twin_nucleation_site='random_gb',
+    meshing_route='conformal',
+    rng_seed=42,
+)
+# introduce_primary_twins(...) needs EBSD-derived twin_thickness and tvf targets
+# — see demos; do not invent placeholder physics for production studies.
+```
 
-**Workflow 1: Baseline Untwinned Microstructure**
-- Generate host grain structure via Voronoi or Monte Carlo
-- Assign orientations (random or texture-guided)
-- Export to FE format for thermal/mechanical analysis
-- Use case: baseline mechanical properties, thermal conductivity simulations
+After twins: run `StructureCleaner3D.clean(...)`, optional `RepresentativenessValidator3D`, then:
 
-**Workflow 2: Twinned Microstructure (Annealing Twins)**
-- Generate host grains with Voronoi/Monte Carlo
-- Assign orientations via texture ODF
-- Embed Sigma-3 twin lamellae in selected hosts (spatial-dispersal aware)
-- Export for FE simulation
-- Use case: post-annealing microstructure, Hall-Petch strengthening studies
+```python
+from upxo.pxtal.twinned_simple_3d.abaqus_exporter_3d import AbaqusExporter3D
 
-**Workflow 3: EBSD-Driven Microstructure**
-- Import EBSD scan data (CIF, HDF5)
-- Assign crystal orientations from experimental map
-- Optionally embed synthetic twins in grains with measured twin density
-- Export merged structure for simulation
-- Use case: validation against real microstructure, localized property studies
+exporter = AbaqusExporter3D(
+    lgi=lgi_with_twins,
+    twin_role=twin_role,
+    twin_parent_of=twin_parent_of,
+    all_quats=all_quats,
+    twinmake=twin_gen,
+    voxel_size_um=1.0,
+)
+exporter.write(out_dir='twinned_fcc_export')
+```
 
----
-
-## GUI Application
-
-A dedicated Tkinter/CustomTkinter wizard interface is available for interactive CuCrZr/OFHC-Cu microstructure generation with twinning support. The GUI covers:
-
-1. **Domain Setup** — physical dimensions and grid resolution.
-2. **Base Grain Generation** — Voronoi or Monte Carlo, with configurable parameters.
-3. **EBSD Import** (optional) — load real microstructure and assign orientations from experimental data.
-4. **Orientation Assignment** — random, texture-guided, or EBSD-measured.
-5. **Twin Host Allocation** — select grains for twinning; choose allocation strategy (spatial-dispersal or random).
-6. **Twin Generation** — configure twin thickness, density, and Sigma-3 variant paths.
-7. **Twin Cleaning** — set minimum thickness thresholds.
-8. **Validation & Export** — twin density checks, then export to Abaqus/VTK formats.
-
-**Accessing the GUI:**
-- Launch via the Python API: `from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui; launch_gui()`
-- Or use the standalone launcher: `python -c "from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui; launch_gui()"`
-
-**GUI Features:**
-- Dual workflow support: untwinned baseline + twinned variant
-- EBSD import and texture ODF preview
-- Real-time slice visualization of grain and twin distributions
-- Automatic validation of twin thickness feasibility
-- Spatial-dispersal visualization (host placement preview)
-- Direct export to FE solver formats
+Details and file layout: [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO). Generation context: [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation).
 
 ---
 
-## References
+## Base grain generation (before twins)
 
-> _To be populated as publications become available._
+| Method | Module / entry | Notes |
+|---|---|---|
+| Monte Carlo 3D | `mcgs` + `dim=3` dashboard | Physics-based coarsening; pick `tslice` |
+| Voronoi 3D | `gtess3d.from_seed_points` / extrusion | Instant convex grains |
+| From MC object | `TwinnedSimple3DBase.from_mcgs(pxt, tslice_key, …)` | Ensures morphology / `lgi` ready |
+
+2D MC/Voronoi remain available for slice-level studies; the **twinned_simple_3d** pipeline is **3D**.
+
+---
+
+## EBSD role (important corrections)
+
+- Supported import: **Oxford `.ctf` and `.crc`** via `EBSDReader` (`pip install upxo[ebsd]`).  
+- **Not** a first-class path: generic “CIF / HDF5 EBSD” as stated in older wiki text.  
+- EBSD is used for: grain maps, orientations / ODF-style sampling, **twin volume fraction** and **thickness** targets, and representativeness (MDF, area distributions).  
+- Plotting: `upxo.viz.ebsdviz` and twin `viz_3d.plot_ipf_slice`.
+
+See [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) and [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation).
+
+---
+
+## Parameters users typically set
+
+There are **no published alloy-calibrated default packs** for CuCrZr vs OFHC-Cu in the repo. Values should come from your EBSD, literature, or lab calibration.
+
+**Base GS**
+
+- Domain size, voxel size, seed / MC parameters (Q, MCS, algorithm, save intervals)
+
+**Hosts**
+
+- `target_hosting_fraction`  
+- Spatial vs non-spatial allocation  
+- Ranking weights (volume vs neighbourhood — see `TwinnedSimple3DBase`)
+
+**Twins**
+
+- Lamellae per host, nucleation site mode  
+- **EBSD-derived** thickness distribution and twin volume fraction (`tvf`) for `introduce_primary_twins`  
+- Secondary twin options where used  
+
+**Validation / export**
+
+- Wasserstein / slice pass rates (`RepresentativenessValidator3D`)  
+- Voxel size for Abaqus; ELSET / role options in GUI export pages  
+
+---
+
+## Typical workflows
+
+**1 — Untwinned baseline RVE**  
+Generate base LGI (MC/Voronoi) → assign orientations → export (VTK/Abaqus) without twin introduction. Use for baseline conductivity / mechanical studies.
+
+**2 — Annealing-twin RVE (synthetic)**  
+Base LGI → spatial host allocation → primary (and optional secondary) Σ3 lamellae → clean → export. Use when EBSD twin statistics are available as targets.
+
+**3 — EBSD-guided twin RVE**  
+Import EBSD (`.ctf`/`.crc`) → measure hosting fraction / TVF / thickness → generate or select synthetic base → twin pipeline with those targets → validate slices vs EBSD → export.  
+Reference notebooks:
+
+| Notebook | Location |
+|---|---|
+| `repOFHCCu3d_ebsdVf.1.0.ipynb` | `src/upxo/demos/Twinned3D/` — EBSD-measured TVF |
+| `repOFHCCu3d_probVf.1.0.ipynb` | `src/upxo/demos/Twinned3D/` — probability-weighted TVF |
+| `repgen3mcgs1.ipynb` / `repgen3mcgs2.ipynb` | MC host + repgen |
+| `mcgs3d02.ipynb` | `src/upxo/demos/twins/` — MC host + twins |
+| Conformal mesh tests | `src/upxo/demos/Twinned3D/confMesh3d_*.ipynb` |
+
+Dashboard companion example: `src/upxo/demos/Twinned3D/twinned3d-1.xls`.
+
+---
+
+## GUI application
+
+```python
+from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
+launch_gui()
+# equivalent: from upxo.pxtal.twinned_simple_3d.gui import launch_gui
+```
+
+Wizard pages (by module under `twinned_simple_3d/gui/`):
+
+| Area | Pages (conceptually) |
+|---|---|
+| Setup | Welcome, global config |
+| EBSD | EBSD load / reference handling |
+| Base grains | Method selection, Monte Carlo, Voronoi |
+| Hosts | Host allocation (spatial sweep stub where present) |
+| Validation | Representativeness validation |
+| Texture | Orientation assignment |
+| Twins | Twin generation |
+| QC / export | Distribution viewer, export / summary report |
+
+Features include slice visualisation, host placement preview, and partitioned Abaqus export. Interaction/step INP includes remain **stubs** — edit before submitting FE jobs.
+
+---
+
+## Source map
+
+| Path | Role |
+|---|---|
+| `src/upxo/pxtal/twinned_simple_3d/` | Pipeline API + GUI + Abaqus exporter + viz |
+| `src/upxo/demos/Twinned3D/` | OFHC-focused end-to-end notebooks |
+| `src/upxo/demos/twins/` | Additional twin demos |
+| `src/upxo/ggrowth/mcgs.py` | MC base structures |
+| `src/upxo/pxtal/vortess3d.py` | Voronoi base structures |
+| `src/upxo/interfaces/defdap/ebsd_reader.py` | EBSD import |
+| `data/ABQInputFiles/ofhcCu/` | Example Abaqus output root used by exporter defaults |
+
+---
+
+## Status notes
+
+- Twin insertion is constrained by **measured** twin thickness / TVF in the full demos — placeholder numbers are not a substitute for EBSD calibration.  
+- Variant ELSETs in Abaqus export may still use **placeholder grouping** for some variant IDs (see exporter docs / workflow notes); do not treat them as fully physics-true Σ3 {111} indices without checking.  
+- No separate material-card database for CuCrZr vs OFHC inside UPXO — only microstructure geometry/orientation export.  
+- Package paper citation: SoftwareX 34 (2026) 102736 (see [Use Cases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases) overview).
