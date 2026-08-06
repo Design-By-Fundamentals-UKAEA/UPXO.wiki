@@ -1,37 +1,61 @@
 # Meshing
 
-UPXO can generate Finite Element (FE) meshes directly from grain structures, both conformant and non-conformant to grain boundaries.
+UPXO generates FE meshes directly from grain structures: grain-boundary-conformant meshes in 2D and 3D, and non-conformant (regular grid) meshes with grain identity carried as element sets.
 
 ---
 
-## Conformant Meshing
+## 2D conformant meshing
 
-Grain boundary geometry conformant meshes align element edges with grain boundaries, essential for accurate FE simulations of grain-scale phenomena.
+`meshing/gsmesh2d.py`'s `mesh_gs(cells, method='conformal', mesh_size_gb=..., mesh_size_bulk=..., recombine_to_quads=...)` is the entry point. It flattens grain polygons and calls into `meshing/conformal_mesher2d.py`'s `confMesh2dGMSH` class, which talks to the raw `gmsh` Python API directly (not `pyvoro` or `tetgen`). One gmsh plane surface is built per grain polygon, with island/inclusion grains carved out as holes. A distance-based mesh-size field refines element size near grain boundaries. Output is triangles, or quads if `recombine_to_quads=True`. Linear or quadratic elements are both supported.
 
-**Key module:** `meshing/conformal_mesher2d.py`, `meshing/gsmesh2d.py`
+`mesh_gs(method='non_conformal')` raises `NotImplementedError` — the orchestrator only routes to the conformal backend. Non-conformal meshing exists (below) but isn't wired into this unified function yet.
 
-**Optional dependency:** `pip install upxo[mesh]` (installs `pyvoro` and `tetgen`)
+An older class, `confMesh2d`, built on `pygmsh` instead of gmsh directly, still exists in the same file. The `confMesh2dGMSH` docstring states it exists to let `pygmsh` be phased out. New code should use `confMesh2dGMSH`/`mesh_gs`.
 
----
-
-## Non-Conformant Meshing
-
-Non-conformant meshes use a regular grid overlay — faster to generate, suitable for phase-field and homogenisation approaches.
-
-**Key module:** `meshing/nonConformalMesher.py`
+`meshing/elemOps.py` provides the shared element-level utilities both mesher classes use: aspect-ratio quality metrics, element connectivity and n-th-order neighbour queries, and distance-to-grain-boundary banding.
 
 ---
 
-## Output Formats
+## Non-conformant meshing
 
-- VTK (`.vtk`, `.vtu`, `.vti`) — via `pyvista`
-- Abaqus input (`.inp`) — via `meshing/pxtalmesh_01.py`
-- Gmsh (`.msh`) — optional via `gmsh`
+`meshing/nonConformalMesher.py`'s `nonConformalMesher` class builds a regular structured grid (uniform element size in x/y[/z]) and assigns grain identity as element-set membership, read from the label/grain-ID array (`lfi`) at each element's grid location — one `*Elset` per grain, not a per-element scalar field. Classmethod constructors exist for `quad`, `tri`, `hex`, and `tet` elements, and `.mesh(analysis_package='abaqus'|'moose'|'damask')` builds and exports the mesh. Only the quad4/quad8 path is functional end to end; the hex and tet constructors exist but their element-generation internals are not implemented, so calling them will not produce a mesh.
+
+An older, narrower predecessor, `meshing/mesher_2d.py`'s `mesh_mcgs2d` class, does the same thing for quad4 elements only, works only on Monte Carlo simulation output on a square lattice, and writes its own Abaqus `.inp` directly rather than going through a shared exporter. It is not used by `nonConformalMesher.py` and is not shared infrastructure for the conformal path.
 
 ---
 
-## Coming Soon
+## 3D conformant tetrahedral meshing: `meshing/confMesh3d/`
 
-- Full 3D tetrahedral meshing workflow
-- Periodic boundary condition mesh generation
-- Direct export to commercial FE solvers
+Takes a labelled voxel array and produces a conformant tetrahedral mesh, in five stages:
+
+1. **`surface_nets.py`** — `run_surface_nets(lgi, voxel_size, config)` extracts a multi-label boundary surface from the voxel array using VTK's `vtkSurfaceNets3D`. The array is padded with a wall label on all six faces first, so the outer RVE boundary is captured as a surface too; wall-adjacent points are then snapped back onto the exact RVE face planes to undo smoothing overshoot. `apply_volume_correction()` iteratively displaces surface normals to conserve each grain's voxel-count volume.
+2. **`complex_builder.py`** — `build_conformal_surface_complex(...)` triangulates the surface output and welds shared vertices into one global vertex table (tolerance-based). Triangles are grouped by which grain pair they separate. The result is a `ConformalSurfaceComplex`: a shared-vertex triangle mesh with per-triangle grain-adjacency metadata, not a full simplicial complex with typed edge/vertex cells.
+3. **`validation.py`** — `validate_surface_complex(...)` checks the surface complex before tetrahedralization: zero-area triangles, watertightness (via `trimesh`, with automatic winding repair), RVE-bounds violations, and volume conservation against the voxel count. This runs before meshing, not as a post-mesh element-quality check.
+4. **`volume_mesh.py`** — `generate_conformal_tet_mesh(...)` builds a gmsh discrete-entity model directly from the surface complex (vertices and triangles added by hand via `addElementsByType`, not reconstructed from a B-rep), assembles a signed volume per grain, and calls `gmsh.model.mesh.generate(3)`. No tetgen is used anywhere in this pipeline — tetrahedralization goes entirely through gmsh. Output is linear (`C3D4`) or quadratic (`C3D10`) tets, selected via config.
+5. **`export.py`** — `export_conformal_mesh(...)` writes a partitioned Abaqus `.inp` file set: nodes, elements, per-grain element sets, twin-role element sets, RVE-face node sets, one material per grain (Bunge-Euler angles from quaternion orientation), and section assignments. Two of the written files, interactions and steps/output definitions, are stubs — `export.py` writes them with an explicit runtime warning that the export is not simulation-ready without manual edits for periodic BCs, tie constraints, contact, and step/BC/output definitions. `ExportConfig.extra_formats` can additionally route through `meshio.write()` for `vtk`/`xdmf`/`vtu`.
+
+Every stage's parameters (mesh-size bounds, weld tolerance, volume tolerance, gmsh algorithm choice, element order, export format) are dataclasses in `config.py`.
+
+---
+
+## Output formats
+
+- **Abaqus `.inp`** — 2D via `gmsh.write()` (any format gmsh supports natively); 3D via the hand-written partitioned exporter in `confMesh3d/export.py` described above.
+- **Gmsh `.msh`** — functional and documented for the 2D path (`confMesh2dGMSH.femesh_gmsh(..., formats=['msh', ...])`, a direct `gmsh.write()` call). For 3D, `ExportConfig.extra_formats` falls through to `meshio.write()` for an unrecognised extension like `'msh'`, but this is not a dedicated, tested code path the way `vtk`/`xdmf`/`vtu` are.
+- **VTK / VTU / XDMF** — via `pyvista`/`meshio`, documented and used for both 2D visualisation output and 3D `extra_formats` export.
+
+For a purpose-built, non-conformal, voxel-per-element Abaqus export tied to the twinned FCC pipeline specifically (rather than the general `meshing/` package), see `AbaqusExporter3D` on the [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) page.
+
+---
+
+## Legacy pieces
+
+`meshing/pxtalmesh_01.py`'s `geo_pxtal_mesh` is the `pygmsh`-based mesher `confMesh2d.femesh_pygmsh()` calls internally — part of the path being phased out, not the current default. `meshing/writer_ABQ.py` provides two standalone functions for hand-writing Abaqus `*Elset` blocks; it is not imported by any current meshing pipeline (2D exports go through `gmsh.write()` or `mesher_2d.py`'s own writer, 3D through `confMesh3d/export.py`'s own writer).
+
+---
+
+## Not implemented
+
+Periodic boundary condition mesh generation does not exist. The only trace of it is the stub warning in `confMesh3d/export.py`'s interactions file — no periodic node-pairing, mesh conformity enforcement across periodic faces, or constraint-equation generation exists anywhere in `meshing/`.
+
+`interfaces/damask/` and `interfaces/moose/` are empty packages (an `__init__.py` each, no code). `interfaces/abaqus/upxo_aba.py` is a standalone Abaqus/CAE script, run inside Abaqus itself against exported Voronoi tessellation coordinate files, using Abaqus's own native face partitioning — it does not import from or consume mesh objects produced by `meshing/`.
