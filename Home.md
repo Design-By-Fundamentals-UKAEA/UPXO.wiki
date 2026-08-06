@@ -65,10 +65,13 @@ pip install upxo
 | [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) | MCGS2D and Voronoi 2D workflows |
 | [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) | MCGS3D and Voronoi 3D workflows |
 | [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) | MCGS `.xls` control file keys and templates |
+| [Monte Carlo Algorithms](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Monte-Carlo-Algorithms) | Potts kernels (`mcalg` 200–202, 300a/b–302) |
+| [Parameter Sweep & Ensembles](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Parameter-Sweep-and-Ensembles) | Multi-run sweeps, surrogate LFI dumps, ensembles |
 | [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) | Morphology, topology, grid and ID operations |
 | [Grain Boundary Operations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Boundary-Operations) | GB detection, misorientation, network analysis |
 | [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Texture-and-Crystallography) | Orientations, MDF/CSL, FCC texture, pole figures, KS/Σ3 |
 | [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | Morphological and topological assessment |
+| [Material Registry](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Material-Registry) | Typed identity, processing route, texture profiles |
 | [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) | Conformant and non-conformant FE meshing |
 | [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | 2D/3D plotting, pyvista, distributions |
 | [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) | Import/export: Excel, VTK, raster, EBSD |
@@ -76,7 +79,9 @@ pip install upxo
 | [Testing & Coverage](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Test suite scope, CI environment, known limitations |
 | [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) | Branches, CLA, tests, wiki workflow, licensing |
 | [Architecture](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Architecture) | Package map and layered design |
+| [Changelog & Releases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Changelog-and-Releases) | Version history and PyPI |
 | [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Core and optional dependency list |
+| [Citation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Citation) | SoftwareX paper and BibTeX |
 | [API Reference](https://design-by-fundamentals-ukaea.github.io/UPXO/) | Full auto-generated API documentation |
 | [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |
 
@@ -90,7 +95,7 @@ This work has been funded by STEP, a major technology and infrastructure program
 
 ## Citing UPXO
 
-If you use UPXO in your research, please cite it as:
+Full citation, BibTeX, and version guidance: **[Citation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Citation)**.
 
 > Sunil Anandatheertha, Vikram Phalke, Eralp Demir, Chris Hardie, UKAEA Poly-XTAL operations (UPXO V1.0): An open-source Python package for generating, assessment and meshing of poly-crystalline grain structures, *SoftwareX*, Volume 34, 2026, 102736, ISSN 2352-7110, https://doi.org/10.1016/j.softx.2026.102736
 

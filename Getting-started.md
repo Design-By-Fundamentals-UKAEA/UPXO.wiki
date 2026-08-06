@@ -175,6 +175,8 @@ Once you have run `gschar1.ipynb` successfully, explore:
 - [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) — full MCGS3D and Voronoi workflows
 - [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) — morphology, topology, and property access
 - [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Texture-and-Crystallography) — orientations, MDF, texture, pole figures
+- [Monte Carlo Algorithms](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Monte-Carlo-Algorithms) — which `mcalg` kernels are wired
+- [Citation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Citation) — SoftwareX paper and BibTeX
 - [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) — development workflow and CLA
 - [Architecture](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Architecture) — package map
 
