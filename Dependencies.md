@@ -24,6 +24,7 @@ These are installed automatically with `pip install upxo`:
 | `xlrd` | >=2.0.1 | Read `.xls` Excel dashboards |
 | `openpyxl` | >=3.1.0 | Read/write `.xlsx` Excel files |
 | `ipywidgets` | >=8.0.0 | Interactive Jupyter notebook widgets |
+| `Pillow` | >=10.0.0 | Image loading for the GUI launchers and Welcome pages |
 
 ---
 

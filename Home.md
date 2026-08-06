@@ -67,9 +67,9 @@ pip install upxo
 | [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | 2D/3D plotting, pyvista, distributions |
 | [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) | Import/export: Excel, VTK, raster, EBSD |
 | [Use Cases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases) | Material-specific workflows and examples |
+| [Testing & Coverage](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Test suite scope, CI environment, known limitations |
 | [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Core and optional dependency list |
 | [API Reference](https://design-by-fundamentals-ukaea.github.io/UPXO/) | Full auto-generated API documentation |
-| [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |
 | [YouTube Channel](https://www.youtube.com/@UPXODBF) | Video tutorials and walkthroughs |
 
 ---
