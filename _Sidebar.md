@@ -7,6 +7,7 @@
 **Getting Started**
 - [Installation & First Steps](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started)
 - [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts)
+- [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ)
 - [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies)
 
 ---
