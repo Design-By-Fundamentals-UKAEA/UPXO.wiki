@@ -57,38 +57,42 @@ pxt.detect_grains()
 
 tslice = pxt.m[-1]      # last saved MCS
 gs = pxt.gs[tslice]
-print(gs.n, gs.lgi.shape)
+print(gs.n, gs.lgi.shape)  # attribute still named lgi in many objects — see LFI note below
 ```
 
 Comparing several time slices is how you study **grain-growth kinetics** (size, morphology, topology vs MCS).
 
 ---
 
-## Labelled feature image (`LFI` / `lgi`)
+## Labelled feature image (`LFI`)
 
-The fundamental spatial representation of a grain structure is a **2D or 3D integer NumPy array**: each pixel/voxel holds the ID of the grain that owns it.
+The fundamental spatial representation of a grain structure is a **2D or 3D integer NumPy array**: each pixel/voxel holds the ID of the feature (usually a grain) that owns it. The **canonical name going forward is `LFI` / `lfi`** (labelled feature image).
 
 ```text
 [ 1  1  1  2  2 ]
-[ 1  1  2  2  2 ]   ← values are grain IDs
+[ 1  1  2  2  2 ]   ← values are feature / grain IDs
 [ 1  3  3  2  2 ]
 [ 3  3  3  4  4 ]
 [ 3  3  4  4  4 ]
 ```
 
-| Name | Where you see it |
-|---|---|
-| **`lfi`** | Lower-level ops (`gsdataops`, `gid_ops`, many function args) — “labelled feature image” |
-| **`lgi`** | On GS objects (`gs.lgi`) — “labelled grain image” |
+### Naming: use `LFI`; treat `lgi` as deprecated
 
-Same idea: integer label field. Naming differs by layer.
+You will still see several names in code and notebooks for the **same kind of integer label field**. Prefer **`lfi` / LFI** in new code and docs.
 
-**Related fields**
+| Name | Expansion | Status / notes |
+|---|---|---|
+| **`lfi` / LFI** | **Labelled feature image** | **Canonical — carry this forward** |
+| **`lgi`** | Labelled grain image | **Deprecated.** Still appears widely (e.g. `gs.lgi` on MCGS time-slice objects) for historical reasons. Do not introduce new public APIs under this name; migrate call sites to LFI when practical. |
+| **`cfi`** | **Cell feature index** | Used in some geometry / cell-oriented paths for a label field indexed by cell (feature) IDs |
+| Other case-by-case names | e.g. feature maps in hierarchical or twin pipelines | Same concept: integer array mapping space → feature ID |
+
+**Related fields (not the same as LFI)**
 
 | Field | Role |
 |---|---|
-| **`pxt.S`** | Raw MC **spin** field (before / independent of grain labelling) |
-| **`gs.lgi`** | Grain IDs after connected-component labelling (`detect_grains`) |
+| **`pxt.S`** | Raw MC **spin** field (before / independent of feature labelling) |
+| **LFI after `detect_grains`** | Feature (grain) IDs from connected-component labelling — often still stored as `gs.lgi` until renamed |
 
 Special labels in some pipelines (e.g. EBSD): `0` non-indexed / background; negative codes for boundary remnants or grains below a size threshold — see [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO).
 
@@ -110,8 +114,9 @@ Typical attributes:
 ```python
 gs = pxt.gs[pxt.m[-1]]
 print(gs.n)           # grain count after detect_grains
-print(gs.lgi.shape)   # LFI shape
+print(gs.lgi.shape)   # LFI shape (attribute name lgi is deprecated; see above)
 ```
+
 
 ---
 
@@ -128,15 +133,15 @@ Common ideas:
 
 | Capability | Typical API (2D) |
 |---|---|
-| Label field | `gs.lgi` |
+| Label field (LFI) | Often still `gs.lgi` in current objects (**deprecated attribute name**; concept = LFI) |
 | Grain count | `gs.n` |
 | Morphology | `gs.char_morph_2d(...)` → `gs.prop` (pandas DataFrame) |
 | Neighbours | `gs.find_neigh(...)` → `gs.neigh_gid` |
 | Export helpers | e.g. `export_ctf`, `export_vtk2d` (2D); `export_vtk3d` (3D) |
 
-**Order of operations (MCGS):** `simulate()` → `detect_grains()` → then characterisation (`char_morph_2d` / 3D morphology methods). Detection builds `lgi`; characterisation fills property tables.
+**Order of operations (MCGS):** `simulate()` → `detect_grains()` → then characterisation (`char_morph_2d` / 3D morphology methods). Detection builds the **LFI**; characterisation fills property tables.
 
-Voronoi objects (`gtess2d` / `gtess3d`) use a different surface (instances, seeds, cells) but still feed **LFI-like** or geometric representations into meshing and hierarchical pipelines.
+Voronoi objects (`gtess2d` / `gtess3d`) use a different surface (instances, seeds, cells) but still feed **LFI** or geometric representations into meshing and hierarchical pipelines.
 
 ---
 
@@ -223,7 +228,7 @@ Excel dashboard
    mcgs.simulate()  ──►  spin field pxt.S  (MCS history)
       │
       ▼
-   detect_grains()  ──►  pxt.gs[tslice].lgi   (LFI)
+   detect_grains()  ──►  LFI  (often still stored as gs.lgi — deprecated name)
       │
       ├─► char_morph / neighbours / GB ops / representativeness
       ├─► viz (see_map, PyVista, …)
