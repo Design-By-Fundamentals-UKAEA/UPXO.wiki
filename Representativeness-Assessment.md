@@ -32,7 +32,7 @@ The neighbour-order mechanism (`ordern=[1, 3, 5, ...]`) is a working, multiple-s
 
 ## Temporal-slice candidate ranking: `repgen/repgen2dmcgs.py`, `repgen/repgen3dmcgs.py`
 
-Classes `repgen2d` and `repgen3d`. This is what ranks and selects which Monte Carlo simulation temporal slices are worth keeping, against an EBSD reference — the mechanism behind the GUI's Synthetic GS Assessment / Candidate Selection pages.
+Classes `repgen2d` and `repgen3d`. This is what ranks and selects which Monte Carlo simulation temporal slices are worth keeping, against an EBSD reference.
 
 `rank_mcgs_by_n(cntr, P)` filters temporal slices by grain count: a slice is ineligible if its grain count falls more than `P` percent below the de-twinned EBSD reference grain count. `find_repr_mcgs_props(cntr, mc_slices, props)` then scores the surviving slices against the EBSD property distributions using three metrics — ratio, Wasserstein distance, energy distance — and returns them ranked best-match-first. `show_repr_rank_ng()` and `plot_repr_rank()` report and plot the ranking.
 

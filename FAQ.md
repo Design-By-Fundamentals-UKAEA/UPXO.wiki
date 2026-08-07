@@ -148,7 +148,7 @@ See [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO
 
 ---
 
-## Visualisation and GUI
+## Visualisation
 
 ### PyVista / 3D plot does nothing or crashes
 
@@ -156,42 +156,6 @@ See [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO
 - **Headless Linux CI** does not run full VTK paths; local Windows is the reference.  
 - In Jupyter, ensure a backend that can show interactive widgets if you use notebook plotting.  
 - For 2D, fall back to `matplotlib` / `gsviz.see_map` if 3D display is broken.
-
-### How do I start the GUIs without typing Python?
-
-On **Windows**, clone the repo and double-click:
-
-- `guiLaunchers/Launch_FM_Steel_GUI.bat`  
-- `guiLaunchers/Launch_Twinned_FCC_GUI.bat`  
-
-See [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
-
-### If the double-click launcher fails
-
-| Message / symptom | Fix |
-|---|---|
-| Could not find a Python installation with UPXO | Install `upxo` in a 3.13 env; ensure `python -c "import upxo"` works; or set `PYTHON_EXE` at the top of the `.bat` |
-| Wrong environment / missing packages | Pin `PYTHON_EXE` to the correct `python.exe` in the `.bat` |
-| Console flashes and closes | The scripts already `pause` on error — read the message; do not run from a folder that is not the full clone |
-| Only have `pip install upxo` (no clone) | Double-click needs the repo files; clone UPXO or use the Python `launch_gui()` API instead |
-
-### GUI does not start (FM steel or twinned FCC)
-
-```python
-from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui  # or twinned_simple_3d
-launch_gui()
-```
-
-Common issues:
-
-| Symptom | Check |
-|---|---|
-| No window / hang | Need a real display (not pure SSH without X11/VNC); Tkinter available |
-| `Pillow` / PIL error | Core dep — reinstall `Pillow` |
-| Import errors for GUI | Editable install from full repo; package importable as `upxo` |
-| Closes and kills process | Launchers may call `os._exit` after mainloop (by design for VTK cleanup) |
-
-GUI tests skip on CI without display — same constraint applies to interactive use on headless machines.
 
 ### Is `pip install upxo[viz]` required for plots?
 

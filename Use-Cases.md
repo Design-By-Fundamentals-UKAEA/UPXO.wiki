@@ -10,8 +10,8 @@ For generic generation, characterisation, meshing, and I/O (independent of alloy
 
 | Material family | What UPXO provides | Wiki page |
 |---|---|---|
-| **CuCrZr & OFHC-Cu** (FCC, heat-sink / PFC-relevant copper) | Base GS (MC / Voronoi) → twin-host allocation → Σ3 twin lamellae → clean → representativeness vs EBSD → Abaqus export; dedicated GUI | [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu) |
-| **Ferritic–Martensitic steels** (e.g. Eurofer97, F82H, T91 class) | Base GS → PAG clustering → packets/blocks/sub-blocks (KS) → retained austenite → viz / Abaqus export; dedicated GUI | [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels) |
+| **CuCrZr & OFHC-Cu** (FCC, heat-sink / PFC-relevant copper) | Base GS (MC / Voronoi) → twin-host allocation → Σ3 twin lamellae → clean → representativeness vs EBSD → Abaqus export | [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu) |
+| **Ferritic–Martensitic steels** (e.g. Eurofer97, F82H, T91 class) | Base GS → PAG clustering → packets/blocks/sub-blocks (KS) → retained austenite → viz / Abaqus export | [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels) |
 
 Both material paths share the same **base microstructure** engines:
 
@@ -28,12 +28,12 @@ These are **not** separate alloy packages; they are how you typically use the to
 | Application mode | Typical path in UPXO |
 |---|---|
 | **Nuclear materials RVE / CPFEM domains** | Generate LGI → characterise / assess representativeness → mesh (voxel or conformal) → Abaqus `.inp` |
-| **Twinned copper for thermal / mechanical FE** | [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu) GUI or `twinned_simple_3d` API |
-| **Hierarchical martensite for structural FE** | [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels) GUI or `fm_steel_3d` API |
+| **Twinned copper for thermal / mechanical FE** | [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu) via the `twinned_simple_3d` API |
+| **Hierarchical martensite for structural FE** | [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels) via the `fm_steel_3d` API |
 | **Grain-growth kinetics research** | MCGS2D/3D + time-slice property curves ([2D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) / [3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) generation) |
 | **EBSD-matched synthetic ensembles** | Import EBSD → rank MC slices (`repgen`) / twin or FM validation → export ([Representativeness](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment)) |
 | **Surrogate / ML training data** | Batch MC LFI dumps via `surrModelOps` ([Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO)) |
-| **Aerospace / automotive morphologies** | Same MC/Voronoi tools with elongated or multi-instance seeds; no dedicated alloy GUI beyond FM/twin |
+| **Aerospace / automotive morphologies** | Same MC/Voronoi tools with elongated or multi-instance seeds |
 
 ---
 
@@ -42,8 +42,8 @@ These are **not** separate alloy packages; they are how you typically use the to
 | Goal | Start here |
 |---|---|
 | First install / MCGS smoke test | [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) → `gschar1.ipynb` / `gschar2.ipynb` |
-| Interactive copper + twins | Twin GUI (`twinned_simple_3d`) or OFHC demos under `src/upxo/demos/Twinned3D/` |
-| Interactive FM hierarchy | FM GUI (`fm_steel_3d`) or `src/upxo/demos/FMSteel3D/block_level_01.ipynb` |
+| Interactive copper + twins | `twinned_simple_3d` API or OFHC demos under `src/upxo/demos/Twinned3D/` |
+| Interactive FM hierarchy | `fm_steel_3d` API or `src/upxo/demos/FMSteel3D/block_level_01.ipynb` |
 | Scripted 3D base only | [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) |
 | Mesh + Abaqus without alloy hierarchy | [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) + [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) |
 

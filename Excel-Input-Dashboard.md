@@ -137,7 +137,7 @@ Flags such as:
 | `mesh_reduced_integration` | Reduced integration flag |
 | `mesh_element_type` | Element type string |
 
-Full meshing is often done later via `upxo.meshing` / GUI exporters rather than only from these flags.
+Full meshing is often done later via `upxo.meshing` exporters rather than only from these flags.
 
 ---
 
@@ -186,10 +186,10 @@ print(gs.n)
 
 | Area | Controlled instead by |
 |---|---|
-| FM steel hierarchy (PAG/blocks/KS) | `fm_steel_3d` API or [GUI](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) |
-| Twin host/TVF/thickness | `twinned_simple_3d` + EBSD or twin GUI |
+| FM steel hierarchy (PAG/blocks/KS) | `fm_steel_3d` API |
+| Twin host/TVF/thickness | `twinned_simple_3d` + EBSD |
 | Voronoi seed sampling | `gtess2d` / `gtess3d` constructors (Python), not this MCGS sheet |
-| Full conformal tet export options | `confMesh3d` / exporters / mesh GUI pages |
+| Full conformal tet export options | `confMesh3d` / exporters |
 
 ---
 

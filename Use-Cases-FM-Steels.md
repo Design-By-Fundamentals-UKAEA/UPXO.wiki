@@ -2,7 +2,7 @@
 
 **Ferritic–martensitic steels** (e.g. **Eurofer97**, **F82H**, **T91** class) are reduced-activation structural candidates for fusion and fission components. Their microstructures are **hierarchical**: prior austenite grains (PAGs) → packets → blocks → laths/sub-blocks, with **Kurdjumov–Sachs (KS)** orientation relationships and optional **retained austenite**.
 
-UPXO implements this hierarchy in **`upxo.pxtal.fm_steel_3d`**: a chainable 3D pipeline from a labelled grain image (LFI), plus a multi-page GUI and Abaqus mesh export.
+UPXO implements this hierarchy in **`upxo.pxtal.fm_steel_3d`**: a chainable 3D pipeline from a labelled grain image (LFI), plus Abaqus mesh export.
 
 There is **no** class named `FMSteelGenerator`. Start from **`FMSteel3DBase`**.
 
@@ -15,7 +15,6 @@ There is **no** class named `FMSteelGenerator`. Start from **`FMSteel3DBase`**.
 | Synthetic hierarchical martensite RVE | PAG → block → (sub-block) chain with KS orientations |
 | Retained austenite at PAG scale | Phase IDs: martensite vs retained austenite |
 | FE mesh with hierarchy ELSETs | `MeshExporter3D` (C3D8/C3D4/C3D20/C3D10) |
-| Interactive parameter exploration | FM Steel 3D GUI (Voronoi/MC base, PAG technique, mesh, ensembles) |
 | Visual checks | IPF / PAG maps, block morphology, pole figures |
 
 ---
@@ -47,7 +46,7 @@ Defined in `fm_steel_3d/phases_3d.py`. Other phases (delta-ferrite, bainite, …
 ### Hierarchy geometry (conceptual)
 
 1. **Base grains** — LFI from Monte Carlo or Voronoi (or any 3D label field).  
-2. **PAGs** — cluster base grains (BFS / technique levers in GUI); assign PAG orientations (random / texture / fixed).  
+2. **PAGs** — cluster base grains (BFS / technique levers); assign PAG orientations (random / texture / fixed).  
 3. **Packets** — up to **4** packets per PAG from crystallographic **{111}γ** habit planes (not arbitrary cuts).  
 4. **Blocks** — slab-slicing along habit normals; thickness from a user range; **24 KS variants** grouped **6 per packet**; selection random-per-block (adjacency-aware options) or custom.  
 5. **Sub-blocks** — finer slabs within blocks; small orientation scatter about the parent block KS variant.
@@ -107,7 +106,6 @@ The hierarchical pipeline **does not invent** the first grain map; you supply an
 |---|---|---|
 | Monte Carlo 3D | `mcgs` + dashboard `dim=3` | Algorithms 300a / 300b / 301 / 302 |
 | Voronoi 3D | `gtess3d` | Seeds / lattices / extrusion ensembles |
-| GUI | Voronoi and MC pages in FM wizard | Includes cleaning page before PAG stage |
 
 2D MC/Voronoi can feed related studies, but **`fm_steel_3d` is 3D**.
 
@@ -127,40 +125,6 @@ There are **no published Eurofer97 / F82H / T91 calibrated presets** in the pack
 | Blocks | Thickness range (µm), connectivity, KS variant mode |
 | Sub-blocks | Thickness range, thin-block handling, orientation scatter (°) |
 | Mesh | Element type C3D8/4/20/10; voxel-count limits (`assets/mesh_limits.json`) |
-
-GUI **advisories** check whether requested block/sub-block thicknesses are plausible for the actual grain sizes before committing to expensive generation.
-
----
-
-## GUI application
-
-**Windows (recommended):** double-click  
-`guiLaunchers/Launch_FM_Steel_GUI.bat`  
-in a clone of the repository (finds a Python with `upxo` installed). See [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
-
-**Python API:**
-
-```python
-from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
-launch_gui()
-# equivalent: from upxo.pxtal.fm_steel_3d.gui import launch_gui
-```
-
-Conceptual page flow (modules under `fm_steel_3d/gui/`):
-
-| Area | Content |
-|---|---|
-| Welcome / global config | Output folders, session paths |
-| Reference data | Optional statistical / ref configuration |
-| Base grains | Method selection; Voronoi; MC; grid; generate; **clean** |
-| PAG | Advisor, technique/lever, clustering (retained austenite) |
-| Hierarchy | Block generation; sub-block generation |
-| Viz | Visualization settings; pole figures (per hierarchy level) |
-| Mesh | Mesh generation; element sets |
-| Ensemble | Multi-instance seed configuration |
-| Completion | Finish / close |
-
-Supports centralized output directories and ensemble seed configs for multi-RVE studies.
 
 ---
 
@@ -183,11 +147,8 @@ Generate base LGI → PAG clusters + orientations → blocks + KS → optional s
 **2 — Retained-austenite sensitivity**  
 Same chain with varying retained-austenite PAG fraction; compare hierarchy statistics and mesh phase ELSETs.
 
-**3 — Interactive design**  
-FM GUI from domain setup through mesh; use pole-figure and viz pages to check KS consistency before export.
-
-**4 — Ensemble of RVEs**  
-GUI ensemble seed config / multi-instance base generation for statistical FE campaigns (see also multi-instance Voronoi under general 3D generation).
+**3 — Ensemble of RVEs**  
+Multi-instance base generation for statistical FE campaigns (see multi-instance Voronoi under general 3D generation).
 
 ---
 
@@ -195,12 +156,12 @@ GUI ensemble seed config / multi-instance base generation for statistical FE cam
 
 | Path | Role |
 |---|---|
-| `src/upxo/pxtal/fm_steel_3d/` | Pipeline, phases, mesh export, viz, GUI |
+| `src/upxo/pxtal/fm_steel_3d/` | Pipeline, phases, mesh export, viz |
 | `src/upxo/pxtal/fm_steel_3d/phases_3d.py` | Phase IDs |
 | `src/upxo/demos/FMSteel3D/` | Notebooks |
 | `src/upxo/ggrowth/mcgs.py` | MC base LGI |
 | `src/upxo/pxtal/vortess3d.py` | Voronoi base LGI |
-| `tests/fm_steel_3d/` | Backend / PAG / GUI tests |
+| `tests/fm_steel_3d/` | Backend / PAG tests |
 
 ---
 

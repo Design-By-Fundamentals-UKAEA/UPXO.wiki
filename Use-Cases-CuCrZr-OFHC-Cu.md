@@ -14,7 +14,6 @@ UPXO’s dedicated path for these materials is the **twinned simple 3D** package
 | Σ3 twin lamellae at controlled hosting fraction / thickness | Host allocation + `TwinGenerator3D` |
 | Match EBSD morphology / twin volume fraction / MDF | EBSD import + `RepresentativenessValidator3D` + repgen notebooks |
 | CPFEM / continuum FE domain | Voxel Abaqus export (`AbaqusExporter3D`) or conformal tet path |
-| Interactive exploration | Twin GUI wizard |
 
 Package docstring target materials: **OFHC copper, Cu–Cr–Zr** (`upxo.pxtal.twinned_simple_3d`).
 
@@ -124,7 +123,8 @@ There are **no published alloy-calibrated default packs** for CuCrZr vs OFHC-Cu 
 **Validation / export**
 
 - Wasserstein / slice pass rates (`RepresentativenessValidator3D`)  
-- Voxel size for Abaqus; ELSET / role options in GUI export pages  
+- Voxel size for Abaqus; ELSET / role options (`AbaqusExporter3D`)  
+- Interaction/step INP includes remain **stubs** — edit before submitting FE jobs  
 
 ---
 
@@ -152,42 +152,11 @@ Dashboard companion example: `src/upxo/demos/Twinned3D/twinned3d-1.xls`.
 
 ---
 
-## GUI application
-
-**Windows (recommended):** double-click  
-`guiLaunchers/Launch_Twinned_FCC_GUI.bat`  
-in a clone of the repository (finds a Python with `upxo` installed). See [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
-
-**Python API:**
-
-```python
-from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
-launch_gui()
-# equivalent: from upxo.pxtal.twinned_simple_3d.gui import launch_gui
-```
-
-Wizard pages (by module under `twinned_simple_3d/gui/`):
-
-| Area | Pages (conceptually) |
-|---|---|
-| Setup | Welcome, global config |
-| EBSD | EBSD load / reference handling |
-| Base grains | Method selection, Monte Carlo, Voronoi |
-| Hosts | Host allocation (spatial sweep stub where present) |
-| Validation | Representativeness validation |
-| Texture | Orientation assignment |
-| Twins | Twin generation |
-| QC / export | Distribution viewer, export / summary report |
-
-Features include slice visualisation, host placement preview, and partitioned Abaqus export. Interaction/step INP includes remain **stubs** — edit before submitting FE jobs.
-
----
-
 ## Source map
 
 | Path | Role |
 |---|---|
-| `src/upxo/pxtal/twinned_simple_3d/` | Pipeline API + GUI + Abaqus exporter + viz |
+| `src/upxo/pxtal/twinned_simple_3d/` | Pipeline API + Abaqus exporter + viz |
 | `src/upxo/demos/Twinned3D/` | OFHC-focused end-to-end notebooks |
 | `src/upxo/demos/twins/` | Additional twin demos |
 | `src/upxo/ggrowth/mcgs.py` | MC base structures |

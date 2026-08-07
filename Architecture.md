@@ -27,7 +27,6 @@ Install mode: `package-dir = {"" = "src"}` → `import upxo` loads from `src/upx
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
-│  GUIs (fm_steel_3d.gui, twinned_simple_3d.gui)              │
 │  demos/  ·  scripts/  ·  Excel dashboards                   │
 └───────────────────────────┬─────────────────────────────────┘
                             │
@@ -81,8 +80,8 @@ Install mode: `package-dir = {"" = "src"}` → `import upxo` loads from `src/upx
 
 | Path | Role |
 |---|---|
-| `pxtal/fm_steel_3d/` | FM hierarchy chain, mesh export, viz workers, GUI |
-| `pxtal/twinned_simple_3d/` | Twin hosts, Σ3, clean, validate, Abaqus, GUI |
+| `pxtal/fm_steel_3d/` | FM hierarchy chain, mesh export, viz workers |
+| `pxtal/twinned_simple_3d/` | Twin hosts, Σ3, clean, validate, Abaqus |
 | `repgen/` | Rank MC time slices vs reference (2D/3D) |
 | `repqual/` | Representativeness assessors (stats / networks) |
 | `surrModelOps/` | Batch LFI dumps for surrogate datasets |
@@ -198,7 +197,6 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 | [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) | LFI, tslice, pxt |
 | [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) | Branches, CLA, tests |
 | [Testing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Coverage map |
-| [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) | Wizard architecture surface |
 | Capability pages | Generation, meshing, I/O, use cases |
 
 ---

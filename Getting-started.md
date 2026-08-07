@@ -128,38 +128,6 @@ You will learn to:
 
 ---
 
-## Interactive GUI Applications
-
-For users who prefer interactive workflows over notebooks, UPXO includes dedicated GUI applications for specialized microstructures. Full detail: [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
-
-### Windows — double-click (easiest)
-
-Clone the repository, then open **`guiLaunchers/`** at the repo root and double-click:
-
-| File | Application |
-|---|---|
-| `Launch_FM_Steel_GUI.bat` | FM steel hierarchical microstructure wizard |
-| `Launch_Twinned_FCC_GUI.bat` | Twinned FCC (Cu / CuCrZr / OFHC-Cu) wizard |
-
-The scripts find a Python that has `upxo` installed and start the matching GUI. Install UPXO in your environment first (`pip install upxo` or `pip install -e .` from the clone).
-
-### Python API
-
-```python
-# Ferritic–Martensitic steels
-from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
-launch_gui()
-
-# Twinned FCC
-from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
-launch_gui()
-```
-
-- FM: hierarchical lath generation, PAG clustering, blocks/sub-blocks, texture — [Use Cases: FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels#gui-application)  
-- Twin: EBSD import, host allocation, Σ3 twins — [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu#gui-application)
-
----
-
 ## Python Script Demonstrations
 
 For applications that are difficult to explain step-by-step, UPXO includes Python script demonstrations. These are found under `src/upxo/scripts/` and are useful as testing grounds or templates for building your own UPXO workflows.
@@ -179,9 +147,8 @@ UPXO has an official YouTube channel with introductory videos and walkthroughs o
 Once you have run `gschar1.ipynb` successfully, explore:
 
 - [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) — LFI, time slices, `pxt`, grain IDs, MCGS vs VTGS
-- [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ) — install, dashboards, EBSD, GUI, meshing problems
+- [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ) — install, dashboards, EBSD, meshing problems
 - [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) — full `demos/` catalogue by topic
-- [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications) — FM steel and twinned FCC wizards
 - [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) — MCGS Excel control files
 - [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) — full MCGS2D and Voronoi workflows
 - [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) — full MCGS3D and Voronoi workflows

@@ -126,7 +126,7 @@ Demo: `src/upxo/demos/viz/pole_figure_demo.ipynb`.
 
 1. Import map: `EBSDReader.from_file('scan.ctf')` → `euler_ebsd`, `quat_ebsd`, `lfi_ebsd` ([Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO))  
 2. Visualise: `ebsdviz.plot_euler_maps`, `build_ipf_rgb`, `plot_mdf`, CSL/role maps  
-3. Feed targets into twin GUI/API (TVF, thickness, hosting fraction) or texture sampling  
+3. Feed targets into the twin API (TVF, thickness, hosting fraction) or texture sampling  
 
 Requires `pip install upxo[ebsd]`. Formats: **`.ctf` / `.crc`**.
 

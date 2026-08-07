@@ -78,7 +78,6 @@ There is no separate long style guide in-repo; follow existing patterns:
 
 - Prefer real, importable APIs over invented class names.  
 - Keep optional heavy deps lazy where the package already does (e.g. DefDAP).  
-- GUI changes: ensure pages register in the app sidebar sequences; run `tests/fm_steel_3d/test_gui.py` when possible.  
 - Do not present empty packages (`interfaces/damask`, `moose`, `dream3d`, …) as working I/O.  
 - Public docs: **LFI** is the canonical label-field name; `lgi` is deprecated legacy attribute naming.
 

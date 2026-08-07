@@ -36,7 +36,6 @@ A session-scoped 20×20×20-voxel Voronoi-like grain structure is built once and
 | `fm_steel_3d/test_backend.py` | `FMSteel3DBase`, `FMSteel3DWithPAGs`, `FMSteel3DWithBlocks`, `FMSteel3DWithOrientations`, `FMSteel3DWithSubBlocks` | 42 | Physical-size scaling exact to `voxel_size³` (`pytest.approx`); solidity ≤ 1.0 checked against a convex-hull-from-centres-instead-of-corners bug class; parent↔child ID map consistency across every hierarchy level; reproducibility (same seed → same PAG count; 10 different seeds → more than one distinct outcome, to catch broken/no-op seeding) |
 | `fm_steel_3d/test_pag_clustering.py` | `pag_clustering_3d` (greedy MIS, simultaneous clustering, singleton repair) | 19 | Hand-built grid-graph adjacency for exact reasoning; maximal-independent-set correctness; every grain clustered exactly once; cap-on-packets-per-PAG enforced at distribution extremes; singleton-repair edge cases (two adjacent singletons merge, absorption into a neighbour with spare capacity, truly isolated grains stay singleton); comparison of lever3's singleton rate against lever1/lever2 on a real 30³ Voronoi structure |
 | `fm_steel_3d/test_pag_technique_selector.py` | `pag_technique_selector_3d.generate_pags` (Technique A/B orchestrator) | 14 | Parametrized across every lever; retained-austenite tagging invariants (retained PAGs never mix with transforming grains); `pag_grain_fraction=1.0` → zero isolated grains; invalid technique/lever both raise `ValueError` |
-| `fm_steel_3d/test_gui.py` | `pxtal.fm_steel_3d.gui.app.App` (Tkinter) | 26 | Instantiates every registered page class reachable from the sidebar across both pipeline modes (≥24 classes); session save/load JSON round-trip; regression check that a removed page class (`RunPage`) stays removed. Skips on CI (no display); guarded by `pytest.importorskip("tkinter")` |
 
 ### Texture and crystallography
 
@@ -99,10 +98,6 @@ These modules construct EBSD/plotting objects that are expensive or environment-
 
 `gssmooth2d` transitively imports VTK through `geometrification → mulsline2d / mulpoint2d → vtk`, which requires OpenGL system libraries not present on the GitHub Actions Ubuntu runner. Guarded with `pytest.importorskip("vtk")` — skips on CI, passes on Windows (pyvista/VTK installed). This is the only CI-vs-local discrepancy in pass count.
 
-### GUI tests require a display
-
-`fm_steel_3d/test_gui.py` needs Tkinter and a real (or virtual) display. Guarded with `pytest.importorskip("tkinter")` plus a Linux/no-`DISPLAY` skip, and marked `@pytest.mark.gui` so it can be excluded via `pytest -m "not gui"` in headless environments without even a virtual display.
-
 ### The original 2D MCGS (Excel-driven) pipeline is only smoke-tested
 
 The `mcgs()` → `simulate()` → `detect_grains()` → `char_morph_2d()` workflow requires an Excel dashboard file and significant compute time. `repgen2dmcgs`'s own tests check API surface only (see above), not behavioral output. This is validated through the demo notebooks (`gschar1.ipynb`, `gschar2.ipynb`) rather than pytest. The FM Steel 3D pipeline has integration test coverage; this older 2D pipeline does not.
@@ -110,10 +105,6 @@ The `mcgs()` → `simulate()` → `detect_grains()` → `char_morph_2d()` workfl
 ### No mesh export / FE-interface tests
 
 `upxo.meshing` and `upxo.interfaces` (Abaqus, DAMASK, MOOSE, Dream.3D, DefDAP) are untested by pytest. These depend on external FE tools and file formats not practical to validate in a standard CI environment.
-
-### Twinned FCC 3D GUI is untested
-
-FM Steel 3D's GUI has page-routing test coverage (`test_gui.py`). The twinned FCC 3D GUI (`pxtal.twinned_simple_3d.gui`) has no pytest coverage.
 
 ### Single-OS CI runner
 
@@ -123,7 +114,6 @@ CI runs Ubuntu only. Windows-specific behaviour (the VTK path above) is checked 
 
 ## Roadmap
 
-- GUI test coverage for the twinned FCC 3D pipeline, following FM Steel 3D's page-routing sweep pattern
 - Extend the three API-surface files (`repgen2dmcgs`, `ebsdviz`, `vizDistr`) into behavioral tests
 - A minimal MCGS integration smoke test — verify `mcgs()` constructs and `simulate()` runs on a small parameter set without requiring an Excel file
 - A Windows CI runner, so the VTK-dependent path is checked automatically instead of only locally

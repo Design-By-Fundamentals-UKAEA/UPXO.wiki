@@ -231,20 +231,6 @@ fm_ori.plot_pag_map_pyvista()
 
 Crystallography and phase modelling (packets on {111} habit planes, KS variants, retained austenite) are described in detail on [Use Cases: FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels).
 
-### GUI
-
-**Windows:** double-click `guiLaunchers/Launch_FM_Steel_GUI.bat` (repo clone).  
-
-**Python:**
-
-```python
-from upxo.pxtal.fm_steel_3d.gui_launcher import launch_gui
-launch_gui()
-# or: from upxo.pxtal.fm_steel_3d.gui import launch_gui
-```
-
-Wizard pages cover domain setup, base grain generation (Voronoi / MC), PAG technique, blocks, sub-blocks, mesh, ensemble seeds, pole figures, etc. Details: [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
-
 ### Demo
 
 - `src/upxo/demos/FMSteel3D/block_level_01.ipynb` — end-to-end hierarchical reference  
@@ -292,20 +278,6 @@ twin_gen = TwinGenerator3D(
 
 Full twin insertion (`TwinGenerator3D.introduce_primary_twins(...)`) needs **EBSD-derived** twin thickness and twin volume fraction targets (`twin_thickness`, `tvf`), not arbitrary placeholders. After twins: `StructureCleaner3D.clean(...)`, then optional `RepresentativenessValidator3D`.
 
-### GUI
-
-**Windows:** double-click `guiLaunchers/Launch_Twinned_FCC_GUI.bat` (repo clone).  
-
-**Python:**
-
-```python
-from upxo.pxtal.twinned_simple_3d.gui_launcher import launch_gui
-launch_gui()
-# or: from upxo.pxtal.twinned_simple_3d.gui import launch_gui
-```
-
-Details: [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications).
-
 ### Demos
 
 | Notebook | Location | Focus |
@@ -325,8 +297,8 @@ Material context: [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fun
 |---|---|
 | Equiaxed growth kinetics / time series | **MCGS3D** (`mcgs`, `dim=3`) |
 | Instant convex grains / ensembles / lattices | **VTGS3D** (`gtess3d`) |
-| Eurofer / F82H-style hierarchy | Base GS → **`FMSteel3DBase` chain** or FM GUI |
-| Annealing twins in Cu-family FCC | Base GS → **`TwinnedSimple3DBase`** or twin GUI |
+| Eurofer / F82H-style hierarchy | Base GS → **`FMSteel3DBase` chain** |
+| Annealing twins in Cu-family FCC | Base GS → **`TwinnedSimple3DBase`** |
 | Match EBSD morphology / MDF | Base + [Representativeness](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) + EBSD notebooks |
 
 Typical coupling:
@@ -360,8 +332,8 @@ Annotated scripts: Sphinx **Workflows** — https://design-by-fundamentals-ukaea
 | `src/upxo/algorithms/alg300a.py` … `alg302.py` | Active 3D Potts kernels |
 | `src/upxo/pxtal/mcgs3_temporal_slice.py` | `mcgs3_grain_structure` |
 | `src/upxo/pxtal/vortess3d.py` | `gtess3d` |
-| `src/upxo/pxtal/fm_steel_3d/` | Hierarchical FM steel + GUI |
-| `src/upxo/pxtal/twinned_simple_3d/` | Twinned FCC + GUI |
+| `src/upxo/pxtal/fm_steel_3d/` | Hierarchical FM steel |
+| `src/upxo/pxtal/twinned_simple_3d/` | Twinned FCC |
 | `src/upxo/ggrowth/make3d.py` | 2D-stack → voxel volume helper |
 | `src/upxo/interfaces/user_inputs/demo_3d_*.xls` | 3D MC dashboards |
 | `src/upxo/demos/gschar/`, `gsgen/`, `FMSteel3D/`, `Twinned3D/` | Runnable demos |

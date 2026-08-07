@@ -260,8 +260,6 @@ Worker modules: `GrainStructureViz3D`, `OrientationViz3D`, `DataViz3D` (PAG size
 - `plot_ipf_slice(lgi_3d, all_quats, axis=…)` — IPF RGB via `ebsdviz.build_ipf_rgb` on a mid-slice  
 - Role colours for non-host / host / primary / secondary twin in 3D viewers (defaults in module)
 
-GUI wizards for both pipelines embed many of these plots interactively ([3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation)).
-
 ---
 
 ## Dependencies and extras

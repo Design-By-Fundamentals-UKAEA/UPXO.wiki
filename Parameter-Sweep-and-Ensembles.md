@@ -1,6 +1,6 @@
 # Parameter Sweep & Ensembles
 
-Ways to generate **many** grain structures — for algorithm/parameter sensitivity, kinetics studies, or machine-learning datasets. These are **research/development** surfaces; day-to-day single RVEs use one dashboard run or a GUI ([Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard), [GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications)).
+Ways to generate **many** grain structures — for algorithm/parameter sensitivity, kinetics studies, or machine-learning datasets. These are **research/development** surfaces; day-to-day single RVEs use one dashboard run ([Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard)).
 
 ---
 
@@ -11,7 +11,6 @@ Ways to generate **many** grain structures — for algorithm/parameter sensitivi
 | **Parameter sweep** | `upxo.parswep.mcgs2d_parameter_sweeping.parameter_sweep` | Multi-instance MCGS studies with locks and UI blocks |
 | **Surrogate / batch LFI export** | `upxo.surrModelOps.SModelJobs.mcgs2d_Surrogate` | Many independent MC runs → label arrays on disk |
 | **Voronoi multi-instance** | `gtess2d` / `gtess3d` `n_instances` | Ensemble of tessellations in one construction |
-| **FM ensemble seeds** | FM Steel GUI ensemble page | Multi-seed hierarchical RVE campaigns |
 | **Repgen ranking** | `repgen2d` / `repgen3d` | Rank *time slices* of MC runs vs a reference (not full factorial sweep) |
 
 ---
@@ -92,10 +91,9 @@ gset = gtess2d.from_seed_points(
 
 ---
 
-## GUI / pipeline ensembles
+## Pipeline ensembles
 
-- **FM Steel GUI:** Ensemble seed configuration page for multi-RVE campaigns ([GUI Applications](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GUI-Applications)).  
-- **Twin / OFHC demos:** Multiple MC candidates ranked by repgen before twinning (`repgen3mcgs*`, twin GUI MC temporal ranking pages).
+- **Twin / OFHC demos:** Multiple MC candidates ranked by repgen before twinning (`repgen3mcgs*`).
 
 ---
 
