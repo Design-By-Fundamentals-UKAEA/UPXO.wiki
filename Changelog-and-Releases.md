@@ -2,7 +2,9 @@
 
 Release history for **UPXO** as a Python package. Authoritative file in the code repository:
 
-https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/CHANGELOG.md
+https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/CHANGELOG.md
+
+Working snapshot of the version now in development: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.2.0`).
 
 Also linked from `pyproject.toml` project URLs as **Changelog**.
 
@@ -21,13 +23,28 @@ Also linked from `pyproject.toml` project URLs as **Changelog**.
 Install a specific version:
 
 ```bash
-pip install upxo==1.1.0.post5
+pip install upxo==1.2.0
 # or whatever version appears on PyPI / in pyproject.toml
 ```
 
 ---
 
 ## Summary of published history (from CHANGELOG)
+
+### [1.2.0] — 2026-09-11 *(current development line)*
+
+Minor release on branch `dev` (git tag `v1.2.0`). **This line is still evolving** — keep [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version) and `CHANGELOG.md` in sync as work lands.
+
+Already recorded in CHANGELOG (non-exhaustive):
+
+- **2D conformal meshing:** `confMesh2dGMSH` / `gsmesh2d.mesh_gs` is the supported path; `confMesh2d` (pygmsh) is deprecated. Grain-coloured plot, Abaqus INP export (`export_confmesh2d_inp`), `from_geometric_pxtal`, island/void interiors, physical ELSETs. Demos: `confMesh2d_gmsh.ipynb`, `confMesh2d_export.ipynb`. Optional extra `[mesh]` includes `gmsh>=4.13`.
+- Grid-cleaving conformal mesher (`meshing/cleaving/`)
+- `confMesh3d` optional surface remesh and TetGen tet backend
+- Centralized `reporting/` plus FM-steel / twinned raw export
+- Twinned FCC self-representativeness and CSL grain-role metrics
+- FM steel packet mean orientation and 2D slice metrics
+- Visualisation helpers (voxel/LFI comparison, IPF key, pole-figure overlays)
+- Packaging: local-only `upxo.gui` excluded from the wheel; pytest `gui` / `slow` markers
 
 ### [1.1.0] — 2026-08-04
 
@@ -40,7 +57,7 @@ Described in CHANGELOG as the **first official PyPI release**, including:
 - Ops helpers (`gbpoint_ops`, `neighops`, `morphops`, `labelops`, `fdbops`)  
 - EBSD integration notes, expanded docs/workflows, large test additions  
 
-Post-releases (e.g. **`1.1.0.post5`** as in current `pyproject.toml`) may follow without a full CHANGELOG section — check PyPI and git tags for the exact build you install.
+Post-releases on 1.1.0 (e.g. **`1.1.0.post5`**) exist on PyPI. The current source-tree version is **`1.2.0`**.
 
 ### [1.0.0] — development only
 
