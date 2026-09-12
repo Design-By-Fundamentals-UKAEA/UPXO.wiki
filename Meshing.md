@@ -6,11 +6,22 @@ UPXO generates FE meshes directly from grain structures: grain-boundary-conforma
 
 ## 2D conformant meshing
 
-`meshing/gsmesh2d.py`'s `mesh_gs(cells, method='conformal', mesh_size_gb=..., mesh_size_bulk=..., recombine_to_quads=...)` is the entry point. It flattens grain polygons and calls into `meshing/conformal_mesher2d.py`'s `confMesh2dGMSH` class, which talks to the raw `gmsh` Python API directly (not `pyvoro` or `tetgen`). One gmsh plane surface is built per grain polygon, with island/inclusion grains carved out as holes. A distance-based mesh-size field refines element size near grain boundaries. Output is triangles, or quads if `recombine_to_quads=True`. Linear or quadratic elements are both supported.
+**Supported path:** `meshing/gsmesh2d.py`'s `mesh_gs(cells, method='conformal', mesh_size_gb=..., mesh_size_bulk=..., recombine_to_quads=...)` and `meshing/conformal_mesher2d.py`'s **`confMesh2dGMSH`**. Requires the `gmsh` Python package (`pip install upxo[mesh]` or `pip install gmsh`).
+
+`mesh_gs` flattens grain polygons (`{grain_id: Polygon | MultiPolygon}`) and calls `confMesh2dGMSH.femesh_gmsh`. One Gmsh plane surface is built per grain polygon, with island/inclusion grains carved out as holes. Shared grain-boundary curves are tagged once (not duplicated per grain). A distance-based mesh-size field refines element size near grain boundaries. Output is triangles, or quads if `recombine_to_quads=True`. Linear or quadratic elements are both supported. `from_geometric_pxtal(...)` is the drop-in replacement for the old pygmsh constructor.
+
+After meshing:
+
+- `form_elsets_gmsh()` — per-grain element sets (Gmsh physical groups)
+- `build_boundary_nsets()` / `build_gb_nset()` — face and GB node sets
+- `plot_by_grain()` → `viz.meshviz.plot_conformal_2d_by_grain` (grain-coloured fill, optional NSETs)
+- `export_abaqus_inp(path, plane='stress'|'strain')` → `writer_ABQ.export_confmesh2d_inp` (compact 1..N nodes; CPS3/CPS4 or CPE3/CPE4; `GRAIN_*` ELSETs; `NS_LEFT`/`RIGHT`/`TOP`/`BOTTOM`/`GB`)
 
 `mesh_gs(method='non_conformal')` raises `NotImplementedError` — the orchestrator only routes to the conformal backend. Non-conformal meshing exists (below) but isn't wired into this unified function yet.
 
-An older class, `confMesh2d`, built on `pygmsh` instead of gmsh directly, still exists in the same file. The `confMesh2dGMSH` docstring states it exists to let `pygmsh` be phased out. New code should use `confMesh2dGMSH`/`mesh_gs`.
+**Deprecated:** `confMesh2d` (pygmsh) still exists in the same file and emits `DeprecationWarning`. New code must use `confMesh2dGMSH` / `mesh_gs`.
+
+Tracked demos (branch `dev`): `src/upxo/demos/confMesh/confMesh2d_gmsh.ipynb` (canonical) and `confMesh2d_export.ipynb`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 `meshing/elemOps.py` provides the shared element-level utilities both mesher classes use: aspect-ratio quality metrics, element connectivity and n-th-order neighbour queries, and distance-to-grain-boundary banding.
 
@@ -40,7 +51,7 @@ Every stage's parameters (mesh-size bounds, weld tolerance, volume tolerance, gm
 
 ## Output formats
 
-- **Abaqus `.inp`** — 2D via `gmsh.write()` (any format gmsh supports natively); 3D via the hand-written partitioned exporter in `confMesh3d/export.py` described above.
+- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D via the hand-written partitioned exporter in `confMesh3d/export.py` described above.
 - **Gmsh `.msh`** — functional and documented for the 2D path (`confMesh2dGMSH.femesh_gmsh(..., formats=['msh', ...])`, a direct `gmsh.write()` call). For 3D, `ExportConfig.extra_formats` falls through to `meshio.write()` for an unrecognised extension like `'msh'`, but this is not a dedicated, tested code path the way `vtk`/`xdmf`/`vtu` are.
 - **VTK / VTU / XDMF** — via `pyvista`/`meshio`, documented and used for both 2D visualisation output and 3D `extra_formats` export.
 
@@ -50,7 +61,7 @@ For a purpose-built, non-conformal, voxel-per-element Abaqus export tied to the 
 
 ## Legacy pieces
 
-`meshing/pxtalmesh_01.py`'s `geo_pxtal_mesh` is the `pygmsh`-based mesher `confMesh2d.femesh_pygmsh()` calls internally — part of the path being phased out, not the current default. `meshing/writer_ABQ.py` provides two standalone functions for hand-writing Abaqus `*Elset` blocks; it is not imported by any current meshing pipeline (2D exports go through `gmsh.write()` or `mesher_2d.py`'s own writer, 3D through `confMesh3d/export.py`'s own writer).
+`meshing/pxtalmesh_01.py`'s `geo_pxtal_mesh` is the `pygmsh`-based mesher `confMesh2d.femesh_pygmsh()` calls internally — part of the deprecated path, not the current default. `meshing/writer_ABQ.py` now also owns **`export_confmesh2d_inp`** (2D conformal INP) plus `write_elset` / `write_nset`. 3D partitioned INP remains in `confMesh3d/export.py`.
 
 ---
 
