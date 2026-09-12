@@ -19,7 +19,7 @@ pip install upxo
 | Extra | What it adds | Command |
 |---|---|---|
 | `[viz]` | Interactive plots (Plotly) | `pip install upxo[viz]` |
-| `[mesh]` | FE meshing (pyvoro, tetgen) | `pip install upxo[mesh]` |
+| `[mesh]` | FE meshing (pyvoro, tetgen, gmsh) | `pip install upxo[mesh]` |
 | `[io]` | Raster I/O (rasterio) | `pip install upxo[io]` |
 | `[ebsd]` | EBSD data import (DefDAP) | `pip install upxo[ebsd]` |
 | `[all]` | Everything above | `pip install upxo[all]` |
@@ -77,6 +77,7 @@ pip install upxo
 | [Testing & Coverage](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Test suite scope, CI environment, known limitations |
 | [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) | Branches, CLA, tests, wiki workflow, licensing |
 | [Architecture](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Architecture) | Package map and layered design |
+| [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version) | Current version (`1.2.0`) — working snapshot, update as this line evolves |
 | [Changelog & Releases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Changelog-and-Releases) | Version history and PyPI |
 | [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) | Core and optional dependency list |
 | [Citation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Citation) | SoftwareX paper and BibTeX |
