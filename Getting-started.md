@@ -76,6 +76,8 @@ import upxo
 print(upxo.__version__)
 ```
 
+Current development version is **`1.2.0`**. Details (what is in, what is still changing): [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version).
+
 For a full end-to-end validation, run `gschar1.ipynb` (see below).
 
 ---
@@ -148,7 +150,8 @@ Once you have run `gschar1.ipynb` successfully, explore:
 
 - [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) — LFI, time slices, `pxt`, grain IDs, MCGS vs VTGS
 - [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ) — install, dashboards, EBSD, meshing problems
-- [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) — full `demos/` catalogue by topic
+- [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) — full `demos/` catalogue by topic (2D conformal: start at `confMesh2d_gmsh.ipynb`)
+- [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version) — current package version and what is still changing in this line
 - [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) — MCGS Excel control files
 - [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) — full MCGS2D and Voronoi workflows
 - [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) — full MCGS3D and Voronoi workflows
