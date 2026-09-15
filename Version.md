@@ -57,7 +57,7 @@ Update this table as items land or move to a later version.
 |---|---|
 | Remaining tracked 2D demo notebooks | **Done** — core set is `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b` |
 | Further 2D conformal capability notebooks | **Done** — `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` |
-| 2D mesh fidelity | Algorithm work on element quality / GB fidelity — **not started** |
+| 2D mesh fidelity | **Done** — polygon clean/orient, Threshold `dist_min`/`dist_max`, optional Laplace2D, winding unify, `fidelity_report` / `quality_report`; quadratic INP CPS6/CPE6 and CPS8/CPE8 |
 | 3D conformal production path | Further LFI → tet → Abaqus work (including the local Smoothed GS Tet Mesher GUI) is **later**, not part of the current 2D demo push |
 | This wiki page | Keep version number, tables, and “still expected” in sync with `pyproject.toml` and `CHANGELOG.md` |
 
