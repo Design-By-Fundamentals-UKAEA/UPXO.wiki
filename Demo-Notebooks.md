@@ -70,7 +70,7 @@ Use-case context: [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-U
 
 | Folder | Focus | Notable entries |
 |---|---|---|
-| **confMesh/** | 2D/3D conformal meshing | **2D (tracked):** `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b`. **3D:** `confMesh3d1`…`12`, `cf3ddevB*` |
+| **confMesh/** | 2D/3D conformal meshing | **2D (tracked):** `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b`, plus capability notebooks (`tri_vs_quad`, `islands_voids`, `voronoi`, `size_field`, `quadratic`, `quality`, `nsets`). **3D:** `confMesh3d1`…`12`, `cf3ddevB*` |
 | **nonConfMesh/** | Non-conformal mesh | `mesh2d02` |
 
 See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
@@ -90,6 +90,20 @@ These notebooks are tracked on branch **`dev`** (they appear on `main` after mer
 | **confMesh2d_technique_b.ipynb** | `confMesh/` | Technique B (`GrainManifold2D` Voronoi-from-LFI) then `mesh_gs` + plot/export |
 
 Do **not** start at `confMesh2d1.ipynb` — it is local/gitignored scratch and is not in a clean clone. `confMesh2d9.ipynb` and `mesh2d01.ipynb` were removed as redundant.
+
+#### 2D conformal (capabilities)
+
+Thin library-API notebooks. Each plots the mesh and writes an Abaqus `.inp`.
+
+| Notebook | What you learn |
+|---|---|
+| **confMesh2d_tri_vs_quad.ipynb** | Same polygons: linear triangles vs recombined quads; CPS3 vs CPS4 |
+| **confMesh2d_islands_voids.ipynb** | Island grain (inclusion ELSET) vs interior void (hole, no ELSET) |
+| **confMesh2d_voronoi.ipynb** | `vtpolyxtal2d` seeds → `from_geometric_pxtal` → mesh (not Technique B) |
+| **confMesh2d_size_field.ipynb** | GB vs bulk Threshold field (`mesh_size_gb` / `mesh_size_bulk`) |
+| **confMesh2d_quadratic.ipynb** | `mesh_order=2` (6-node tris); native `.msh`/`.vtk`; INP still linear corners |
+| **confMesh2d_quality.ipynb** | `validation_report` (counts, missing grains, degenerate, clockwise) |
+| **confMesh2d_nsets.ipynb** | Face, GB, and per-grain NSETs; INP writes `NS_LEFT`…`NS_GB` |
 
 GitHub (dev):  
 https://github.com/Design-By-Fundamentals-UKAEA/UPXO/tree/dev/src/upxo/demos/confMesh
