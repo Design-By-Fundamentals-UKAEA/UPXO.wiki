@@ -21,7 +21,7 @@ After meshing:
 
 **Deprecated:** `confMesh2d` (pygmsh) still exists in the same file and emits `DeprecationWarning`. New code must use `confMesh2dGMSH` / `mesh_gs`.
 
-Tracked demos (branch `dev`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb` under `src/upxo/demos/confMesh/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
+Tracked demos (`dev` / `main`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb`, plus capability notebooks `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` under `src/upxo/demos/confMesh/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 `meshing/elemOps.py` provides the shared element-level utilities both mesher classes use: aspect-ratio quality metrics, element connectivity and n-th-order neighbour queries, and distance-to-grain-boundary banding.
 
