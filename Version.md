@@ -55,7 +55,7 @@ Update this table as items land or move to a later version.
 
 | Item | Notes |
 |---|---|
-| Remaining tracked 2D demo notebooks | **Done** — `confMesh2d2` / `confMesh2d5` / `confMesh2d10` are thin library-API notebooks (geometry / MCGS teaching / Technique B → mesh + plot + INP) |
+| Remaining tracked 2D demo notebooks | **Done** — official set is `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b` |
 | Further 2D conformal capability notebooks | Tri vs quad, islands/voids, Voronoi geometry, size field, quadratic elements, quality — **not written yet** |
 | 2D mesh fidelity | Algorithm work on element quality / GB fidelity — **not started** |
 | 3D conformal production path | Further LFI → tet → Abaqus work (including the local Smoothed GS Tet Mesher GUI) is **later**, not part of the current 2D demo push |
