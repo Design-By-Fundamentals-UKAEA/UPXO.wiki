@@ -70,7 +70,7 @@ Use-case context: [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-U
 
 | Folder | Focus | Notable entries |
 |---|---|---|
-| **confMesh/** | 2D/3D conformal meshing | **2D (tracked):** `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d5`, `confMesh2d2`, `confMesh2d10`. **3D:** `confMesh3d1`…`12`, `cf3ddevB*` |
+| **confMesh/** | 2D/3D conformal meshing | **2D (tracked):** `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b`. **3D:** `confMesh3d1`…`12`, `cf3ddevB*` |
 | **nonConfMesh/** | Non-conformal mesh | `mesh2d02` |
 
 See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
@@ -85,9 +85,9 @@ These notebooks are tracked on branch **`dev`** (they appear on `main` after mer
 |---|---|---|
 | **confMesh2d_gmsh.ipynb** | `confMesh/` | Canonical demo: mesh grain polygons, grain-coloured plot, ELSETs/NSETs, Abaqus `.inp`, `from_geometric_pxtal` |
 | **confMesh2d_export.ipynb** | `confMesh/` | Visualisation + Abaqus export (`CPS3`/`CPE3`, grain ELSETs, face NSETs) |
-| **confMesh2d5.ipynb** | `confMesh/` | Teaching path: MCGS → polygonise → smooth → `confMesh2dGMSH` → plot/export |
-| **confMesh2d2.ipynb** | `confMesh/` | Geometrification (polygonise + GB smooth) then handoff to `mesh_gs` |
-| **confMesh2d10.ipynb** | `confMesh/` | Technique B (`GrainManifold2D` Voronoi-from-LFI) then `mesh_gs` + plot/export |
+| **confMesh2d_mcgs.ipynb** | `confMesh/` | Teaching path: MCGS → polygonise → smooth → `confMesh2dGMSH` → plot/export |
+| **confMesh2d_geometrify.ipynb** | `confMesh/` | Geometrification (polygonise + GB smooth) then handoff to `mesh_gs` |
+| **confMesh2d_technique_b.ipynb** | `confMesh/` | Technique B (`GrainManifold2D` Voronoi-from-LFI) then `mesh_gs` + plot/export |
 
 Do **not** start at `confMesh2d1.ipynb` — it is local/gitignored scratch and is not in a clean clone. `confMesh2d9.ipynb` and `mesh2d01.ipynb` were removed as redundant.
 
@@ -156,4 +156,4 @@ Additional runnable examples may exist under `src/upxo/scripts/` and `src/upxo/t
 2. Use **Python ≥ 3.13**.  
 3. Copy dashboards from `src/upxo/interfaces/user_inputs/` or the notebook folder; avoid broken relative paths.  
 4. Skip files named `*Copy*`, `*BU*`, `untitled*` unless you are archaeology-debugging.  
-5. Large `confMesh/` and `cf3ddevB*` sets are iterative development notebooks. For **2D conformal** start at **`confMesh2d_gmsh.ipynb`** (or `confMesh2d5.ipynb`); for **3D** start at **`confMesh3d1.ipynb`**. Do not use `confMesh2d1.ipynb` (gitignored local scratch).
+5. Large `confMesh/` and `cf3ddevB*` sets are iterative development notebooks. For **2D conformal** start at **`confMesh2d_gmsh.ipynb`** (MCGS teaching: `confMesh2d_mcgs.ipynb`); for **3D** start at **`confMesh3d1.ipynb`**. Do not use `confMesh2d1.ipynb` (gitignored local scratch).
