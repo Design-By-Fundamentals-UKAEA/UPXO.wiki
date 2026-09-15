@@ -51,7 +51,7 @@ Every stage's parameters (mesh-size bounds, weld tolerance, volume tolerance, gm
 
 ## Output formats
 
-- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D via the hand-written partitioned exporter in `confMesh3d/export.py` described above.
+- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Linear CPS3/CPS4 or CPE3/CPE4; quadratic **CPS6/CPE6** (6-node tri) and **CPS8/CPE8** (8-node quad) from connectivity width. Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D via the hand-written partitioned exporter in `confMesh3d/export.py` described above.
 - **Gmsh `.msh`** — functional and documented for the 2D path (`confMesh2dGMSH.femesh_gmsh(..., formats=['msh', ...])`, a direct `gmsh.write()` call). For 3D, `ExportConfig.extra_formats` falls through to `meshio.write()` for an unrecognised extension like `'msh'`, but this is not a dedicated, tested code path the way `vtk`/`xdmf`/`vtu` are.
 - **VTK / VTU / XDMF** — via `pyvista`/`meshio`, documented and used for both 2D visualisation output and 3D `extra_formats` export.
 
