@@ -201,18 +201,27 @@ exporter.export_c3d8(fm_state, folder_name='fm_steel_export')
 
 Element types: **C3D8 / C3D4 / C3D20 / C3D10**. ELSETs for PAG / packet / block / sub-block hierarchy; materials as `*User Material` stubs with Euler angles. Voxel-count soft/hard limits live in `fm_steel_3d/assets/mesh_limits.json`. Interaction/step files are stubs with explicit warnings.
 
-### 3. Conformal tet mesh — `export_conformal_mesh`
+### 3. Conformal tet mesh
 
-After `upxo.meshing.confMesh3d` stages (surface nets → gmsh tets):
+**Voxel-interface (`d3v2p0`)** — after `mesh_voxels` / Gmsh stages:
+
+```python
+from upxo.meshing.gbconformant.d3v2p0.abaqus_export import export_tets_abaqus
+
+export_tets_abaqus(mesh, directory)  # partitioned C3D4, grn_<id> ELSETs
+```
+
+Details: [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D).
+
+**SurfaceNets (`confMesh3d`)** — after surface nets → gmsh tets:
 
 ```python
 from upxo.meshing.confMesh3d import export_conformal_mesh
 
 export_conformal_mesh(gmsh_result, all_quats, voxel_size=1.0)
-# Optional meshio formats when meshio is installed
 ```
 
-Same partitioned `.inp` convention as the twin exporter. Details: [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
+Same partitioned `.inp` convention as the twin exporter. Hub: [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
 
 ### 4. Other Abaqus-related code
 
@@ -253,7 +262,7 @@ MATLAB helper scripts (misorientation lookup tables, mesh notes) live under `int
 | Out | Images | `ArrExp2d` (png/jpg/tif) |
 | Out | CTF | `gs.export_ctf` / `export_data.ctf` |
 | Out | VTK/VTI | `ArrExp2d`, `export_vtk*`, `pvgrid.save` |
-| Out | Abaqus `.inp` | Twin / FM / confMesh exporters |
+| Out | Abaqus `.inp` | Twin / FM / `d3v2p0` / `confMesh3d` exporters |
 | Out | meshio formats | Optional branch of conformal export |
 
 ---
@@ -273,7 +282,8 @@ MATLAB helper scripts (misorientation lookup tables, mesh notes) live under `int
 | `_sup/excel_inout.py` | Dict of arrays ↔ multi-sheet Excel |
 | `pxtal/twinned_simple_3d/abaqus_exporter_3d.py` | Twin Abaqus export |
 | `pxtal/fm_steel_3d/mesh_exporter_3d.py` | FM steel Abaqus export |
-| `meshing/confMesh3d/export.py` | Conformal tet → Abaqus (+ meshio) |
+| `meshing/gbconformant/d3v2p0/abaqus_export.py` | Voxel-interface tets → partitioned C3D4 |
+| `meshing/confMesh3d/export.py` | SurfaceNets conformal tet → Abaqus (+ meshio) |
 | `meshing/writer_ABQ.py`, `mesher_2d.py` | Lower-level / 2D mesh INP |
 | `surrModelOps/SModelJobs.py` | Batch LFI dump for surrogate training data |
 
