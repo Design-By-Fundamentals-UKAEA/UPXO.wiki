@@ -38,8 +38,8 @@ Minor release on branch `dev` (git tag `v1.2.0`). **This line is still evolving*
 Already recorded in CHANGELOG (non-exhaustive):
 
 - **2D conformal meshing:** `confMesh2dGMSH` / `gsmesh2d.mesh_gs` is the supported path; `confMesh2d` (pygmsh) is deprecated. Grain-coloured plot, Abaqus INP export (`export_confmesh2d_inp`), `from_geometric_pxtal`, island/void interiors, physical ELSETs. Official demos: `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b`; capability notebooks `tri_vs_quad`, `islands_voids`, `voronoi`, `size_field`, `quadratic`, `quality`, `nsets`. Optional extra `[mesh]` includes `gmsh>=4.13`.
-- Grid-cleaving conformal mesher (`meshing/cleaving/`)
-- `confMesh3d` optional surface remesh and TetGen tet backend
+- **3D GB-conformant:** `upxo.meshing.gbconformant.d3v2p0` (`mesh_voxels`, Gmsh interface remesh, `export_tets_abaqus`). See [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D)
+- `confMesh3d` SurfaceNets path remains (optional surface remesh / TetGen backend)
 - Centralized `reporting/` plus FM-steel / twinned raw export
 - Twinned FCC self-representativeness and CSL grain-role metrics
 - FM steel packet mean orientation and 2D slice metrics
