@@ -35,7 +35,19 @@ An older, narrower predecessor, `meshing/mesher_2d.py`'s `mesh_mcgs2d` class, do
 
 ---
 
-## 3D conformant tetrahedral meshing: `meshing/confMesh3d/`
+## 3D GB-conformant tetrahedra: `gbconformant.d3v2p0`
+
+**Current voxel-interface path** on `main` / `dev`. Package: `upxo.meshing.gbconformant.d3v2p0`.
+
+`mesh_voxels(labels, …)` splits each voxel into six tets on a shared diagonal, then Laplacian-smooths (optional quality optimisation). Later modules remesh shared interfaces in Gmsh, close RVE caps, generate conforming grain tets, and write partitioned C3D4 via `abaqus_export.export_tets_abaqus`.
+
+Full map, CLI, and stage table: **[GB-conformant 3D (d3v2p0)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D)**. Operator manual: `src/upxo/meshing/gbconformant/d3v2p0/README.md`.
+
+This is independent of `confMesh3d` (below). Do not mix the two pipelines in one job.
+
+---
+
+## 3D SurfaceNets tetrahedral meshing: `meshing/confMesh3d/`
 
 Takes a labelled voxel array and produces a conformant tetrahedral mesh, in five stages:
 
@@ -51,7 +63,7 @@ Every stage's parameters (mesh-size bounds, weld tolerance, volume tolerance, gm
 
 ## Output formats
 
-- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Linear CPS3/CPS4 or CPE3/CPE4; quadratic **CPS6/CPE6** (6-node tri) and **CPS8/CPE8** (8-node quad) from connectivity width. Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D via the hand-written partitioned exporter in `confMesh3d/export.py` described above.
+- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Linear CPS3/CPS4 or CPE3/CPE4; quadratic **CPS6/CPE6** (6-node tri) and **CPS8/CPE8** (8-node quad) from connectivity width. Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D voxel-interface path: `gbconformant.d3v2p0.abaqus_export.export_tets_abaqus`. 3D SurfaceNets path: `confMesh3d/export.py`.
 - **Gmsh `.msh`** — functional and documented for the 2D path (`confMesh2dGMSH.femesh_gmsh(..., formats=['msh', ...])`, a direct `gmsh.write()` call). For 3D, `ExportConfig.extra_formats` falls through to `meshio.write()` for an unrecognised extension like `'msh'`, but this is not a dedicated, tested code path the way `vtk`/`xdmf`/`vtu` are.
 - **VTK / VTU / XDMF** — via `pyvista`/`meshio`, documented and used for both 2D visualisation output and 3D `extra_formats` export.
 
@@ -61,7 +73,7 @@ For a purpose-built, non-conformal, voxel-per-element Abaqus export tied to the 
 
 ## Legacy pieces
 
-`meshing/pxtalmesh_01.py`'s `geo_pxtal_mesh` is the `pygmsh`-based mesher `confMesh2d.femesh_pygmsh()` calls internally — part of the deprecated path, not the current default. `meshing/writer_ABQ.py` now also owns **`export_confmesh2d_inp`** (2D conformal INP) plus `write_elset` / `write_nset`. 3D partitioned INP remains in `confMesh3d/export.py`.
+`meshing/pxtalmesh_01.py`'s `geo_pxtal_mesh` is the `pygmsh`-based mesher `confMesh2d.femesh_pygmsh()` calls internally — part of the deprecated path, not the current default. `meshing/writer_ABQ.py` now also owns **`export_confmesh2d_inp`** (2D conformal INP) plus `write_elset` / `write_nset`. 3D partitioned INP: `d3v2p0.abaqus_export` (voxel-interface) and `confMesh3d/export.py` (SurfaceNets).
 
 ---
 
