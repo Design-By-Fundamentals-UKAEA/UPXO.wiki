@@ -119,7 +119,8 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 
 | Path | Role |
 |---|---|
-| `meshing/` | 2D conformal/non-conformal, `confMesh3d/`, ABQ writers |
+| `meshing/` | 2D conformal/non-conformal, `confMesh3d/` SurfaceNets, ABQ writers |
+| `meshing/gbconformant/d3v2p0/` | Voxel-interface 3D tets (`mesh_voxels`, Gmsh remesh, C3D4 export) |
 | `interfaces/user_inputs/` | Excel dashboards + `load_uidata` |
 | `interfaces/defdap/` | `EBSDReader` |
 | `interfaces/io/` | `ArrExp2d` multi-format array export |
@@ -183,7 +184,8 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 | 2D/3D GS properties | `pxtal/mcgs*_temporal_slice.py`, `charops/`, `propOps/` |
 | FM hierarchy | `pxtal/fm_steel_3d/` |
 | Twins | `pxtal/twinned_simple_3d/` |
-| Conformal 3D mesh | `meshing/confMesh3d/` |
+| Conformal 3D mesh (voxel-interface) | `meshing/gbconformant/d3v2p0/` |
+| Conformal 3D mesh (SurfaceNets) | `meshing/confMesh3d/` |
 | Pole figures / MDF math | `viz/xphy/`, `xtalphy/crystal_orientation.py` |
 | User wiki | `UPXO.wiki` repo (not this tree) |
 | Tests | `tests/` mirroring package areas |
@@ -197,6 +199,7 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 | [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) | LFI, tslice, pxt |
 | [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) | Branches, CLA, tests |
 | [Testing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Coverage map |
+| [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D) | `d3v2p0` voxel-interface tet pipeline |
 | Capability pages | Generation, meshing, I/O, use cases |
 
 ---
