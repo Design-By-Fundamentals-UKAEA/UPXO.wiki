@@ -316,7 +316,7 @@ MCGS3D or VTGS3D  →  LGI
 1. **Characterise** — morphology, neighbours, intercepts ([Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation))  
 2. **Clean / edit** — GMD erosion, small-grain merge, grid ops  
 3. **Assess representativeness** — `repgen3d`, `repqual`, twin validator  
-4. **Mesh** — conformal tet pipeline in `upxo.meshing.confMesh3d` ([Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing))  
+4. **Mesh** — voxel-interface tets in `upxo.meshing.gbconformant.d3v2p0` ([GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D)); SurfaceNets path remains `upxo.meshing.confMesh3d` ([Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing))  
 5. **Export** — Abaqus exporters in FM / twin packages; other I/O ([Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO))  
 6. **Visualise** — PyVista / matplotlib ([Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation))  
 
