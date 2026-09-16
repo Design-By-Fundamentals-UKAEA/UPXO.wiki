@@ -71,6 +71,7 @@ pip install upxo
 | [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | Morphological and topological assessment |
 | [Material Registry](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Material-Registry) | Typed identity, processing route, texture profiles |
 | [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) | Conformant and non-conformant FE meshing |
+| [GB-conformant 3D (d3v2p0)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D) | Voxel LFI → shared interfaces → tets → C3D4 |
 | [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | 2D/3D plotting, pyvista, distributions |
 | [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) | Import/export: Excel, VTK, raster, EBSD |
 | [Use Cases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases) | Material-specific workflows and examples |
