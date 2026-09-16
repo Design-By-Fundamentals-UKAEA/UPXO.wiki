@@ -39,8 +39,8 @@ High-level only. Details live in `CHANGELOG.md`.
 | Area | What landed |
 |---|---|
 | **2D conformal meshing** | `confMesh2dGMSH` / `gsmesh2d.mesh_gs` is the supported path. `confMesh2d` (pygmsh) is **deprecated**. Shared GB line tags, island/void interiors, physical-group ELSETs, `from_geometric_pxtal`. Grain-coloured plot (`plot_conformal_2d_by_grain`) and Abaqus INP (`export_confmesh2d_inp`: CPS3/CPS4 or CPE3/CPE4, `GRAIN_*` ELSETs, `NS_*` NSETs). Tests: `tests/meshing/test_confmesh2d_gmsh.py`. Demos: see [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks). |
-| **Grid-cleaving mesher** | `meshing/cleaving/` voxel-lattice cleaving path + tests |
-| **3D conformal** | `confMesh3d` optional surface remesh and TetGen tet backend |
+| **3D GB-conformant (`d3v2p0`)** | `meshing/gbconformant/d3v2p0`: voxel-split tets, interface remesh, C3D4 export. Wiki: [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D) |
+| **3D SurfaceNets** | `meshing/confMesh3d/` remains available (surface nets → Gmsh tets) |
 | **Reporting** | `reporting/` session/HTML core; wired into FM steel and twinned pipelines |
 | **Twinned FCC** | Self-representativeness, CSL grain-role metrics, subsetting/stride/MC qualification |
 | **FM steels** | Packet mean orientation; 2D slice geometric metrics |
