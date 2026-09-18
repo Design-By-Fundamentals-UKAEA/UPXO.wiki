@@ -2,7 +2,7 @@
 
 **Current version: `1.2.0`**
 
-This page is a **working snapshot** of the version now in development. Edit it as 1.2.0 grows. It is not a substitute for the release notes.
+`1.2.0` is released — live on PyPI. This page is a **working snapshot** for tracking further 1.2.x changes as they land; it is not a substitute for the release notes.
 
 | Source of truth | Where |
 |---|---|
@@ -26,7 +26,7 @@ pip install -e ".[mesh]"
 
 ## Status of 1.2.0
 
-`1.2.0` is a **minor** line (not 2.0.0). The tag `v1.2.0` marks the first 1.2.0 snapshot (2026-09-11). **More work is still intended for this version** — treat the lists below as editable checklists, not a frozen product description.
+`1.2.0` is a **minor** line (not 2.0.0). Tag `v1.2.0` was released to PyPI on 2026-09-18. Further 1.2.x work may still land on `dev` — treat the lists below as editable checklists, not a frozen product description.
 
 Python requirement remains **≥ 3.13**. Optional extra `[mesh]` now includes **`gmsh>=4.13`** (needed for 2D conformal meshing) as well as `pyvoro` and `tetgen`.
 
