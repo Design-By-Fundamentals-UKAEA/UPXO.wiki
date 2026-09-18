@@ -45,7 +45,7 @@ High-level only. Details live in `CHANGELOG.md`.
 | **Twinned FCC** | Self-representativeness, CSL grain-role metrics, subsetting/stride/MC qualification |
 | **FM steels** | Packet mean orientation; 2D slice geometric metrics |
 | **Visualisation** | Voxel/LFI comparison, IPF key, pole-figure overlays, distribution helpers |
-| **Packaging** | Local-only `upxo.gui` excluded from the wheel; pytest `gui` / `slow` markers |
+| **Packaging** | `upxo.gui` and the other GUI launchers/pages (`pxtal/fm_steel_3d/gui/`, `pxtal/twinned_simple_3d/gui/`) are **not tracked in git at all** — untracked and removed from history, not merely excluded from the wheel; pytest `gui` / `slow` markers remain for when GUI code returns |
 
 ---
 
@@ -58,7 +58,7 @@ Update this table as items land or move to a later version.
 | Remaining tracked 2D demo notebooks | **Done** — core set is `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b` |
 | Further 2D conformal capability notebooks | **Done** — `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` |
 | 2D mesh fidelity | **Done** — polygon clean/orient, Threshold `dist_min`/`dist_max`, optional Laplace2D, winding unify, `fidelity_report` / `quality_report`; quadratic INP CPS6/CPE6 and CPS8/CPE8 |
-| 3D conformal production path | Further LFI → tet → Abaqus work (including the local Smoothed GS Tet Mesher GUI) is **later**, not part of the current 2D demo push |
+| 3D conformal production path | Further LFI → tet → Abaqus work is **later**, not part of the current 2D demo push. A GUI front-end (e.g. a Smoothed GS Tet Mesher wizard) is not scheduled work — all GUI code is currently untracked/removed from the repo, not merely "not yet built" |
 | This wiki page | Keep version number, tables, and “still expected” in sync with `pyproject.toml` and `CHANGELOG.md` |
 
 ---
