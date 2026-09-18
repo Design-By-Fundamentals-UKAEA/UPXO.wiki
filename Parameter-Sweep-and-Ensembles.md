@@ -111,6 +111,6 @@ gset = gtess2d.from_seed_points(
 ## Status
 
 - Research-grade: fewer guardrails and less wiki “happy path” coverage than single-run MCGS.  
-- No built-in experiment-design GUI for full factorial DOE.  
+- No built-in experiment-design tool for full factorial DOE.  
 - Prefer absolute dashboard paths and small domains when scaling up run counts.  
 - Surrogate class name is historical — **dataset export only**.

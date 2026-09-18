@@ -12,7 +12,7 @@ Short answers to common install, runtime, and “why doesn’t this work?” que
 
 ### Which OS is supported?
 
-- **Windows** is what the development team tests day to day (including full local pytest with PyVista/VTK and GUI).  
+- **Windows** is what the development team tests day to day (including full local pytest with PyVista/VTK).  
 - **Linux** is used for **CI** (Ubuntu, Python 3.13) without OpenGL/VTK-heavy paths.  
 - **macOS** is not systematically tested — feedback welcome.
 
@@ -206,7 +206,7 @@ UPXO does not ship alloy-specific calibrated dashboard packs for Eurofer97, F82H
 
 ```bash
 pytest tests/ -v
-# headless / no GUI:
+# headless subset (skip display-dependent tests):
 pytest tests/ -v -m "not gui"
 ```
 
@@ -249,7 +249,7 @@ SoftwareX paper (see README / Home):
 4. **Absolute path** to `.xls` dashboard?  
 5. MCGS order: **simulate → detect_grains → characterise**?  
 6. Right **extra** for EBSD/mesh (`upxo[ebsd]`, etc.)?  
-7. GUI/PyVista: real **display** / OpenGL available?  
+7. PyVista: real **display** / OpenGL available?  
 8. Prefer **LFI** naming; ignore outdated `lgi`-only docs outside this wiki.  
 
 Still blocked → open a GitHub issue with environment + traceback.

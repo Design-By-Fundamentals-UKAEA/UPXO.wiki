@@ -135,7 +135,6 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 |---|---|
 | `viz/` | `gsviz`, `gbviz`, `meshviz`, `ebsdviz`, `vizDistr`, … |
 | `demos/` | Teaching and pipeline notebooks (not in pip wheel) |
-| `gui/` (package root) | Additional GUI experiments if present |
 | `scripts/`, `tutorials/` | Extra examples (dev-oriented) |
 
 ### Infrastructure

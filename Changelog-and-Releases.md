@@ -44,13 +44,11 @@ Already recorded in CHANGELOG (non-exhaustive):
 - Twinned FCC self-representativeness and CSL grain-role metrics
 - FM steel packet mean orientation and 2D slice metrics
 - Visualisation helpers (voxel/LFI comparison, IPF key, pole-figure overlays)
-- Packaging: `upxo.gui` and all other GUI launchers/pages (`pxtal/fm_steel_3d/gui/`, `pxtal/twinned_simple_3d/gui/`) are **not tracked in git at all** for this release — untracked and removed from history, not merely excluded from the wheel; pytest `gui` / `slow` markers remain for when GUI code returns
 
 ### [1.1.0] — 2026-08-04
 
 Described in CHANGELOG as the **first official PyPI release**, including:
 
-- FM Steel and Twinned FCC **GUI** wizards  
 - `pxtal/fm_steel_3d/` and `pxtal/twinned_simple_3d/` pipelines  
 - `meshing/confMesh3d/` conformal tet stages  
 - `material/` registry refactor  

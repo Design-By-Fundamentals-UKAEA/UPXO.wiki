@@ -59,7 +59,7 @@ Work has been funded by **STEP** (UK Industrial Fusion Solutions Ltd / UKIFS). P
 
 ## Not implemented as dedicated use-case packages
 
-The following are **research interests or future materials**, not separate UPXO modules with GUIs or calibrated presets in the current tree:
+The following are **research interests or future materials**, not separate UPXO modules or calibrated presets in the current tree:
 
 - Tungsten and W-alloys  
 - ODS steels  

@@ -39,7 +39,7 @@ pip install pytest
 
 - Package root is **`src/upxo/`** (`package-dir = {"" = "src"}` in `pyproject.toml`).  
 - Demos and many Excel templates live in the clone under `src/upxo/demos/` and `src/upxo/interfaces/user_inputs/`.  
-- Reference OS for interactive work: **Windows**; CI is **Ubuntu** without full VTK/GUI.
+- Reference OS for interactive work: **Windows**; CI is **Ubuntu** without full VTK/display support.
 
 ---
 
@@ -51,7 +51,7 @@ pytest tests/ -v -m "not gui"    # headless
 ```
 
 - Suite location: repo-root **`tests/`**  
-- Markers: e.g. `@pytest.mark.gui` for Tkinter pages  
+- Markers: e.g. `@pytest.mark.gui`, `@pytest.mark.slow` — see `markers` in `pyproject.toml`  
 - CI workflow: `.github/workflows/test.yml`  
 - Details and known skips: [Testing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing)
 

@@ -1,6 +1,6 @@
 # Grain Characterisation
 
-Characterisation covers four areas: per-grain morphology (area, volume, shape), grain-to-grain topology (adjacency, coordination number), crystallographic orientation and texture, and structure-level checks that compare a synthetic structure against an EBSD reference. All four are implemented and used by the GUIs.
+Characterisation covers four areas: per-grain morphology (area, volume, shape), grain-to-grain topology (adjacency, coordination number), crystallographic orientation and texture, and structure-level checks that compare a synthetic structure against an EBSD reference.
 
 ---
 

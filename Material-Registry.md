@@ -1,6 +1,6 @@
 # Material Registry
 
-The **`upxo.material`** package stores **typed, provenance-tracked material metadata** — identity, processing history, and texture profiles — separately from grain-structure geometry (LFI). It is a small, test-backed layer used when you need structured material records (e.g. GUI texture/processing context), not a full materials database or FE material-card library.
+The **`upxo.material`** package stores **typed, provenance-tracked material metadata** — identity, processing history, and texture profiles — separately from grain-structure geometry (LFI). It is a small, test-backed layer used when you need structured material records (e.g. tracking texture/processing context alongside a grain structure), not a full materials database or FE material-card library.
 
 Related: [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Texture-and-Crystallography), [Architecture](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Architecture).
 
