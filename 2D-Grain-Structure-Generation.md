@@ -225,6 +225,46 @@ Important `from_seed_points` arguments:
 | `repr_prop` | Target morphology (e.g. mean area ± dev) |
 | `k_char_length_inc` / `dec` | Adaptive step for spacing when chasing `repr_prop` |
 
+### High-fidelity tessellation options
+
+`gtess2d.from_seed_points` also accepts a set of kwargs that go beyond basic seeding, implemented in `upxo.pxtal.voronoi_tessellation_2d.engine` (`generate_voronoi_2d`, `coerce_bounds_2d`):
+
+| Argument | Meaning |
+|---|---|
+| `periodic` | `(periodic_x, periodic_y)` tuple of bool. Enables Periodic Boundary Conditions along either axis for a fully periodic RVE. Default `(False, False)` |
+| `weights` | Per-seed array `(N,)` for Laguerre / power-diagram (weighted Voronoi) tessellation. `None` gives a standard unweighted Voronoi. Default `None` |
+| `cvt_iterations` | Number of Lloyd relaxation iterations for Centroidal Voronoi Tessellation (CVT), producing more regular, equiaxed seeds/grains. `0` disables CVT and uses the seeds as given. Default `0` |
+| `perturb_factor` | Magnitude of non-linear grain-boundary interface perturbation (curvature), applied while preserving manifold triple-junctions. `0` disables perturbation. Default `0.0` |
+| `bounds` | `[[xmin, xmax], [ymin, ymax]]` (or any format accepted by `coerce_bounds_2d`). Overrides `xbound`/`ybound` when given |
+
+These combine with direct coordinate input — pass an `(N, 2)` array or an `MPoint2d` instance as `sp_input` (or `seed_coords` with `sp_input='load'`) instead of generating seeds:
+
+```python
+import numpy as np
+from upxo.pxtal.vortess2d import gtess2d
+
+seeds = np.array([
+    [10.0, 10.0], [30.0, 10.0], [50.0, 10.0],
+    [20.0, 30.0], [40.0, 30.0],
+    [10.0, 50.0], [30.0, 50.0], [50.0, 50.0],
+])
+bounds = [[0.0, 60.0], [0.0, 60.0]]
+
+# High-fidelity tessellation: periodic RVE, CVT-relaxed seeds, curved boundaries
+tess = gtess2d.from_seed_points(
+    seeds,
+    bounds=bounds,
+    periodic=(True, True),     # Periodic Boundary Conditions
+    cvt_iterations=5,          # Lloyd relaxation iterations
+    perturb_factor=0.03,       # Boundary interface curvature
+)
+
+pxtal = tess.pxtals[1]         # Shapely MultiPolygon of grains
+print(f"Number of grains: {len(pxtal.geoms)}")
+```
+
+`weights` (Laguerre / power-diagram) is passed the same way, as an `(N,)` array matching the seed count, to bias cell size per seed independently of CVT/PBC. See `docs/workflows.rst` (Workflow 1b) in the main repo for the full worked example, including feeding the resulting `pxtal` into `confMesh2dGMSH.from_geometric_pxtal` for conformal FE meshing.
+
 ### Geometry and feature ops (high level)
 
 Once built, a `gtess2d` instance exposes multi-instance geometry: `pxtals`, morphological / topological property stores (`mprop`, `tprop`), feature databases, neighbour search (`find_On_neigh`), grain-boundary zone shrinking (`sf_gbz`), plotting (`plot`, `plot_cells`), and hierarchical subdivision hooks (`add_subcells`, `partition_cells`, `voronoi_subdivision` — several marked incomplete in source notes).
