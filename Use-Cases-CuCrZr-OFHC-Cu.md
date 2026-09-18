@@ -142,11 +142,16 @@ Reference notebooks:
 
 | Notebook | Location |
 |---|---|
-| `repOFHCCu3d_ebsdVf.1.0.ipynb` | `src/upxo/demos/Twinned3D/` — EBSD-measured TVF |
-| `repOFHCCu3d_probVf.1.0.ipynb` | `src/upxo/demos/Twinned3D/` — probability-weighted TVF |
+| `twinned_fcc_bas0.ipynb` / `twinned_fcc_bas1.ipynb` | `src/upxo/demos/Twinned3D/` — minimal EBSD-to-Abaqus-export walkthrough (bas1 annotated, `QUICK_DEMO` toggle) |
+| `twinned_fcc_int0.ipynb` / `twinned_fcc_int1.ipynb` | `src/upxo/demos/Twinned3D/` — full pipeline with validation diagnostics and named tuning parameters (int1 adds grain-role comparison + scorecard) |
+| `twinned_fcc_adv0.ipynb` / `twinned_fcc_adv1.ipynb` | `src/upxo/demos/Twinned3D/` — adv0 exposes further tuning parameters; adv1 adds orientation-mapping optimization and a temporal-slice sweep |
+| `repOFHCCu3d_ebsdVf.1.0.ipynb` | `src/upxo/demos/Twinned3D/` — older, non-modular reference — EBSD-measured TVF |
+| `repOFHCCu3d_probVf.1.0.ipynb` | `src/upxo/demos/Twinned3D/` — older, non-modular reference — probability-weighted TVF |
 | `repgen3mcgs1.ipynb` / `repgen3mcgs2.ipynb` | MC host + repgen |
 | `mcgs3d02.ipynb` | `src/upxo/demos/twins/` — MC host + twins |
 | Conformal mesh tests | `src/upxo/demos/Twinned3D/confMesh3d_*.ipynb` |
+
+The `twinned_fcc_*` notebooks are built from the `twinned_simple_3d/steps/` automation package (see Source map below) rather than calling the pipeline classes directly; all six use Monte Carlo as the base-structure method (Voronoi / image-import base structures are not covered by them).
 
 Dashboard companion example: `src/upxo/demos/Twinned3D/twinned3d-1.xls`.
 
@@ -157,6 +162,7 @@ Dashboard companion example: `src/upxo/demos/Twinned3D/twinned3d-1.xls`.
 | Path | Role |
 |---|---|
 | `src/upxo/pxtal/twinned_simple_3d/` | Pipeline API + Abaqus exporter + viz |
+| `src/upxo/pxtal/twinned_simple_3d/steps/` | Thin per-stage wrapper functions for scripting/automating the pipeline outside a notebook (14 modules, one per lettered walkthrough "Part": `steps_start`, `steps_ebsd_analysis_1`, `steps_self_repr_1`, `steps_ebsd_analysis_2`, `steps_base_grain_structure_mc`, `steps_repr_assessment_qualification`, `steps_transformations`, `steps_host_allocation`, `steps_pre_twin_validation`, `steps_orientation_assignment`, `steps_twin_generation`, `steps_post_twin_validation`, `steps_distribution_viewer`, `steps_subsetting`, `steps_visualization_export`; plus `steps_temporal_slice_sweep`, an advanced-tier extension run at the end); backs all six `twinned_fcc_*` notebooks and is importable directly (`from upxo.pxtal.twinned_simple_3d.steps import steps_start`) |
 | `src/upxo/demos/Twinned3D/` | OFHC-focused end-to-end notebooks |
 | `src/upxo/demos/twins/` | Additional twin demos |
 | `src/upxo/ggrowth/mcgs.py` | MC base structures |

@@ -24,7 +24,7 @@ https://github.com/Design-By-Fundamentals-UKAEA/UPXO/tree/main/src/upxo/demos
 | 3 | **vtess2d01.ipynb** | `gsgen/` | 2D Voronoi / representative generation |
 | 4 | **vtess3d01.ipynb** | `gsgen/` | 3D Voronoi |
 | 5 | **fm_steel_3d_bas0.ipynb** | `FMSteel3D/` | FM steel hierarchy end-to-end: MC base GS → PAG clustering → blocks → KS orientations → viz → raw export → Abaqus mesh export |
-| 6 | **repOFHCCu3d_ebsdVf.1.0.ipynb** | `Twinned3D/` | OFHC-Cu twins driven by EBSD TVF |
+| 6 | **twinned_fcc_bas0.ipynb** | `Twinned3D/` | Twinned FCC pipeline end-to-end: EBSD analysis → MC base GS → host allocation → twin generation → validation → Abaqus mesh export |
 | 7 | **confMesh3d1.ipynb** | `confMesh/` | 3D conformal tet mesh pipeline entry |
 | 8 | **viz1.ipynb** / **pole_figure_demo.ipynb** | `viz/` | Maps and pole figures |
 
@@ -60,7 +60,7 @@ Counts are approximate (`.ipynb` + `.py` under each folder). Prefer notebooks ma
 
 | Folder | Focus | Notable entries |
 |---|---|---|
-| **Twinned3D/** | OFHC / twin pipeline + conf mesh tests | `repOFHCCu3d_ebsdVf.1.0`, `repOFHCCu3d_probVf.1.0`, `repgen3mcgs*`, `confMesh3d_*`, `twinned3d-1.xls` |
+| **Twinned3D/** | OFHC / twin pipeline + conf mesh tests | `twinned_fcc_bas0`/`bas1` (minimal walkthrough), `twinned_fcc_int0`/`int1` (full pipeline with validation/diagnostics), `twinned_fcc_adv0`/`adv1` (extended tuning + mapping optimization/temporal-slice sweep), `repOFHCCu3d_ebsdVf.1.0`, `repOFHCCu3d_probVf.1.0`, `repgen3mcgs*`, `confMesh3d_*`, `twinned3d-1.xls` |
 | **twins/** | Twin geometry / MC host demos | `mcgs3d02`, `twin_blocks_0*` |
 | **FMSteel3D/** | Hierarchical FM steel | `fm_steel_3d_bas0.ipynb` (concise walkthrough), `fm_steel_3d_bas1.ipynb` (annotated, + Quick-Demo Mode), `block_level_01.ipynb` (older, block-level only) |
 

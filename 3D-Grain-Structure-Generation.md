@@ -280,14 +280,26 @@ twin_gen = TwinGenerator3D(
 
 Full twin insertion (`TwinGenerator3D.introduce_primary_twins(...)`) needs **EBSD-derived** twin thickness and twin volume fraction targets (`twin_thickness`, `tvf`), not arbitrary placeholders. After twins: `StructureCleaner3D.clean(...)`, then optional `RepresentativenessValidator3D`.
 
+### Steps automation package
+
+`src/upxo/pxtal/twinned_simple_3d/steps/` holds one thin wrapper module per pipeline stage (14 modules — `steps_start`, `steps_ebsd_analysis_1`, `steps_self_repr_1`, `steps_ebsd_analysis_2`, `steps_base_grain_structure_mc`, `steps_repr_assessment_qualification`, `steps_transformations`, `steps_host_allocation`, `steps_pre_twin_validation`, `steps_orientation_assignment`, `steps_twin_generation`, `steps_post_twin_validation`, `steps_distribution_viewer`, `steps_subsetting`, `steps_visualization_export`, plus `steps_temporal_slice_sweep` as an advanced-tier extension run at the end), mirroring the lettered "Parts" (A–O) of the Twinned FCC walkthrough notebooks. Each module exposes plain functions (e.g. `steps_start.open_pipeline_report`, `steps_host_allocation.allocate_hosts`, `steps_twin_generation.generate_twins`) that call the same `twinned_simple_3d` classes described above, for scripting/automating the pipeline outside a notebook. Importable directly: `from upxo.pxtal.twinned_simple_3d.steps import steps_start`. Backs all six `twinned_fcc_*` demo notebooks below.
+
 ### Demos
 
 | Notebook | Location | Focus |
 |---|---|---|
-| repOFHCCu3d_ebsdVf.1.0.ipynb | `src/upxo/demos/Twinned3D/` | EBSD-measured twin volume fraction |
-| repOFHCCu3d_probVf.1.0.ipynb | `src/upxo/demos/Twinned3D/` | Probability-weighted TVF |
+| twinned_fcc_bas0.ipynb | `src/upxo/demos/Twinned3D/` | Minimal walkthrough: full pipeline (EBSD → mesh export), reduced plotting |
+| twinned_fcc_bas1.ipynb | `src/upxo/demos/Twinned3D/` | Same scope as bas0, annotated with per-stage purpose notes and a `QUICK_DEMO` toggle |
+| twinned_fcc_int0.ipynb | `src/upxo/demos/Twinned3D/` | Full pipeline with validation diagnostics, result plots, host-allocation/twin-generation parameters as named variables |
+| twinned_fcc_int1.ipynb | `src/upxo/demos/Twinned3D/` | int0 plus grain-role property comparison (stratified by non-hosting/host/twin) and a results scorecard |
+| twinned_fcc_adv0.ipynb | `src/upxo/demos/Twinned3D/` | int1 plus extended tuning parameters (twin-thickness measurement, temporal-slice ranking tolerances, validation acceptance thresholds) |
+| twinned_fcc_adv1.ipynb | `src/upxo/demos/Twinned3D/` | adv0 plus orientation-assignment mapping optimization (best-of-N against an EBSD pole-figure reference) and a concluding temporal-slice sweep |
+| repOFHCCu3d_ebsdVf.1.0.ipynb | `src/upxo/demos/Twinned3D/` | Older, non-modular reference — EBSD-measured twin volume fraction |
+| repOFHCCu3d_probVf.1.0.ipynb | `src/upxo/demos/Twinned3D/` | Older, non-modular reference — probability-weighted TVF |
 | repgen3mcgs1 / repgen3mcgs2 | `src/upxo/demos/Twinned3D/` | MC host + repgen workflows |
 | mcgs3d02 (twins) | `src/upxo/demos/twins/` | MC-grown host + twins |
+
+Monte Carlo is the base-structure method covered by the `twinned_fcc_*` notebooks; the Voronoi and image-import base-structure paths are not covered there.
 
 Material context: [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu).
 
@@ -336,6 +348,7 @@ Annotated scripts: Sphinx **Workflows** — https://design-by-fundamentals-ukaea
 | `src/upxo/pxtal/vortess3d.py` | `gtess3d` |
 | `src/upxo/pxtal/fm_steel_3d/` | Hierarchical FM steel |
 | `src/upxo/pxtal/twinned_simple_3d/` | Twinned FCC |
+| `src/upxo/pxtal/twinned_simple_3d/steps/` | Per-stage wrapper functions backing the `twinned_fcc_*` notebooks (see Twinned FCC section above) |
 | `src/upxo/ggrowth/make3d.py` | 2D-stack → voxel volume helper |
 | `src/upxo/interfaces/user_inputs/demo_3d_*.xls` | 3D MC dashboards |
 | `src/upxo/demos/gschar/`, `gsgen/`, `FMSteel3D/`, `Twinned3D/` | Runnable demos |
