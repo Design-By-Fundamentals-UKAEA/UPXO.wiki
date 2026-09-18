@@ -251,6 +251,8 @@ On chain objects such as `FMSteel3DWithOrientations` (wrappers around `fm_steel_
 - `plot_pag_ks_verification_v1` — KS consistency for a PAG  
 - `plot_distribution` — simple histogram helper  
 
+`GrainStructureViz3D.lfi_to_polydata` accepts a `jupyter_backend` kwarg (e.g. `'trame'`) to embed an interactive, rotatable PyVista widget directly in a notebook cell instead of opening a blocking native window; `GrainStructureViz3D.build_distinguishable_cmap(n_ids)` builds a shuffled large-N colormap so per-feature ID coloring stays visually distinguishable past `tab20`'s 20-color limit (a fixed small palette otherwise makes hundreds of features — e.g. martensitic blocks — collapse into a handful of indistinguishable colors). Both are exercised by `fm_steel_3d/steps/steps_visualization.py` and the `fm_steel_3d_bas0`/`bas1` demo notebooks.
+
 Worker modules: `GrainStructureViz3D`, `OrientationViz3D`, `DataViz3D` (PAG size, blocks/packet, misorientation distributions, mprop correlations).
 
 ### Twinned FCC 3D
