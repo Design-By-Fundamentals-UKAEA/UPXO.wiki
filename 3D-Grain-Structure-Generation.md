@@ -233,7 +233,9 @@ Crystallography and phase modelling (packets on {111} habit planes, KS variants,
 
 ### Demo
 
-- `src/upxo/demos/FMSteel3D/block_level_01.ipynb` — end-to-end hierarchical reference  
+- `src/upxo/demos/FMSteel3D/fm_steel_3d_bas0.ipynb` — full pipeline walkthrough: MC base GS → PAG clustering → blocks → KS orientations → visualization → raw export → Abaqus mesh export → ensemble seed config
+- `src/upxo/demos/FMSteel3D/fm_steel_3d_bas1.ipynb` — same span, annotated, with a Quick-Demo Mode toggle for a faster first pass
+- `src/upxo/demos/FMSteel3D/block_level_01.ipynb` — older reference, stops at Block Generation
 
 ---
 
