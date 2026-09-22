@@ -120,7 +120,23 @@ label image (grain id per pixel)
 grain 2 is fully enclosed by grain 1: an island.
 ```
 
-Both techniques produce, from a label image like that: a host polygon with an exterior ring plus one interior ring bounding the island, and the island as a separate polygon with the same footprint as that interior ring. A constructed example, run through the real Technique A pipeline (not hand-drawn — verified with `find_island_regions` to be a true single-host enclosure before rendering; real islands in MCGS output are typically 1-2 pixels, too small to show this clearly):
+Both techniques produce, from that label image:
+
+```text
+┌───────────────────────────┐
+│  grain 1: exterior ring   │
+│    + one interior ring    │
+│ (the ring bounds grain 2) │
+└───────────────────────────┘
+
+┌────────────────────────────┐
+│ grain 2: separate polygon, │
+│   same footprint as the    │
+│    interior ring above     │
+└────────────────────────────┘
+```
+
+A constructed example, run through the real Technique A pipeline (not hand-drawn — verified with `find_island_regions` to be a true single-host enclosure before rendering; real islands in MCGS output are typically 1-2 pixels, too small to show this clearly):
 
 ![Island representation](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/04_island_representation.png)
 
