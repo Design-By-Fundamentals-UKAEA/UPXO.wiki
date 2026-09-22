@@ -4,7 +4,7 @@ Release history for **UPXO** as a Python package. Authoritative file in the code
 
 https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/CHANGELOG.md
 
-Working snapshot of the version now in development: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.2.0`).
+Working snapshot of the version now in development: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.2.1`).
 
 Also linked from `pyproject.toml` project URLs as **Changelog**.
 
@@ -23,7 +23,7 @@ Also linked from `pyproject.toml` project URLs as **Changelog**.
 Install a specific version:
 
 ```bash
-pip install upxo==1.2.0
+pip install upxo==1.2.1
 # or whatever version appears on PyPI / in pyproject.toml
 ```
 
@@ -31,9 +31,20 @@ pip install upxo==1.2.0
 
 ## Summary of published history (from CHANGELOG)
 
-### [1.2.0] — 2026-09-11 *(current development line)*
+### [1.2.1] — 2026-09-22 *(current)*
 
-Minor release on branch `dev` (git tag `v1.2.0`). **This line is still evolving** — keep [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version) and `CHANGELOG.md` in sync as work lands.
+Patch release, git tag `v1.2.1`, live on PyPI.
+
+Non-exhaustive; see `CHANGELOG.md` for the full list:
+
+- **2D grain-structure geometrification** (`pxtal/geometrification.py`): both techniques — `polygonised_grain_structure` (Technique A) and `GrainManifold2D` (Technique B) — now handle island grains (a grain fully enclosed by another) correctly. Several junction-point and boundary-segment topology bugs fixed. Technique A is roughly 15x faster; Technique B roughly 20-30% faster. New wiki page: [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification). New demo: `confMesh2d_compare_techniques.ipynb`.
+- **`rasterio` retired** as a dependency. Raster-to-polygon tracing now goes through the new pure NumPy/Shapely `_sup/raster_polygonize.py`. The `[io]` extra is removed.
+- **Dependency-resolution fixes:** `statsmodels` declared as a core dependency (was an undeclared, unconditional import); a `netlsd` import in `netops/kcmp.py` that defeated its own optional-import guard is now lazy, matching the guard.
+- Several correctness fixes in `repqual/`, `pxtal/`, and `geoEntities/` (grain-network representativeness assessment, twin-overlap handling, ring cloning).
+
+### [1.2.0] — 2026-09-11
+
+Minor release on branch `dev` (git tag `v1.2.0`).
 
 Already recorded in CHANGELOG (non-exhaustive):
 
