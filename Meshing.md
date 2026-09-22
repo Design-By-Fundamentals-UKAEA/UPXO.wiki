@@ -10,6 +10,8 @@ UPXO generates FE meshes directly from grain structures: grain-boundary-conforma
 
 `mesh_gs` flattens grain polygons (`{grain_id: Polygon | MultiPolygon}`) and calls `confMesh2dGMSH.femesh_gmsh`. One Gmsh plane surface is built per grain polygon, with island/inclusion grains carved out as holes. Shared grain-boundary curves are tagged once (not duplicated per grain). A distance-based mesh-size field refines element size near grain boundaries. Output is triangles, or quads if `recombine_to_quads=True`. Linear or quadratic elements are both supported. `from_geometric_pxtal(...)` is the drop-in replacement for the old pygmsh constructor.
 
+The grain polygons themselves come from a separate geometrification stage (label image → Shapely polygons), not from `meshing/`. Two independent implementations exist: see [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification).
+
 After meshing:
 
 - `form_elsets_gmsh()` — per-grain element sets (Gmsh physical groups)
@@ -21,7 +23,7 @@ After meshing:
 
 **Deprecated:** `confMesh2d` (pygmsh) still exists in the same file and emits `DeprecationWarning`. New code must use `confMesh2dGMSH` / `mesh_gs`.
 
-Tracked demos (`dev` / `main`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb`, plus capability notebooks `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` under `src/upxo/demos/confMesh/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
+Tracked demos (`dev` / `main`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb`, `confMesh2d_compare_techniques.ipynb`, plus capability notebooks `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` under `src/upxo/demos/confMesh/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 `meshing/elemOps.py` provides the shared element-level utilities both mesher classes use: aspect-ratio quality metrics, element connectivity and n-th-order neighbour queries, and distance-to-grain-boundary banding.
 

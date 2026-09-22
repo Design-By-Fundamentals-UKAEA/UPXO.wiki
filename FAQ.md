@@ -30,7 +30,6 @@ Optional extras:
 |---|---|
 | `upxo[ebsd]` | DefDAP EBSD import (`.ctf` / `.crc`) |
 | `upxo[mesh]` | pyvoro / tetgen stack for some mesh paths |
-| `upxo[io]` | rasterio (polygonisation in selected scripts) |
 | `upxo[viz]` | **Plotly only** — not required for matplotlib/PyVista |
 | `upxo[all]` | All of the above |
 

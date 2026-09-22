@@ -70,7 +70,7 @@ Use-case context: [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-U
 
 | Folder | Focus | Notable entries |
 |---|---|---|
-| **confMesh/** | 2D/3D conformal meshing | **2D (tracked):** `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b`, plus capability notebooks (`tri_vs_quad`, `islands_voids`, `voronoi`, `size_field`, `quadratic`, `quality`, `nsets`). **3D:** `confMesh3d1`…`12`, `cf3ddevB*` |
+| **confMesh/** | 2D/3D conformal meshing | **2D (tracked):** `confMesh2d_gmsh`, `confMesh2d_export`, `confMesh2d_mcgs`, `confMesh2d_geometrify`, `confMesh2d_technique_b`, `confMesh2d_compare_techniques`, plus capability notebooks (`tri_vs_quad`, `islands_voids`, `voronoi`, `size_field`, `quadratic`, `quality`, `nsets`). **3D:** `confMesh3d1`…`12`, `cf3ddevB*` |
 | **nonConfMesh/** | Non-conformal mesh | `mesh2d02` |
 
 See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
@@ -88,6 +88,9 @@ These notebooks are tracked on branch **`dev`** (they appear on `main` after mer
 | **confMesh2d_mcgs.ipynb** | `confMesh/` | Teaching path: MCGS → polygonise → smooth → `confMesh2dGMSH` → plot/export |
 | **confMesh2d_geometrify.ipynb** | `confMesh/` | Geometrification (polygonise + GB smooth) then handoff to `mesh_gs` |
 | **confMesh2d_technique_b.ipynb** | `confMesh/` | Technique B (`GrainManifold2D` Voronoi-from-LFI) then `mesh_gs` + plot/export |
+| **confMesh2d_compare_techniques.ipynb** | `confMesh/` | Technique A vs Technique B on the same label image: geometry, mesh-quality, timing |
+
+Geometrification concepts (both techniques, island handling): [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification).
 
 Do **not** start at `confMesh2d1.ipynb` — it is local/gitignored scratch and is not in a clean clone. `confMesh2d9.ipynb` and `mesh2d01.ipynb` were removed as redundant.
 

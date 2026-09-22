@@ -301,9 +301,10 @@ Generation is only the first stage. Typical next steps in this codebase:
 1. **Characterise** — `gs.char_morph_2d`, `gid_ops`, `netops` ([Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation))
 2. **Clean / edit** — small-grain merge (`pxtalops.gssmooth2d`), grid resample (`gsdataops.grid_ops`)
 3. **Assess representativeness** — `repqual`, `repgen2d` ([Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment))
-4. **Mesh** — conformal / non-conformal FE meshes ([Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing))
-5. **Export** — Abaqus and other I/O ([Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO))
-6. **Visualise** — matplotlib / Plotly / PyVista ([Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation))
+4. **Geometrify** (2D conformal meshing only) — label image to Shapely polygons ([2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification))
+5. **Mesh** — conformal / non-conformal FE meshes ([Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing))
+6. **Export** — Abaqus and other I/O ([Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO))
+7. **Visualise** — matplotlib / Plotly / PyVista ([Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation))
 
 Annotated end-to-end scripts also live in the Sphinx **Workflows** page of the API docs: https://design-by-fundamentals-ukaea.github.io/UPXO/workflows.html
 

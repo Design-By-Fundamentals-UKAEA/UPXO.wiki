@@ -7,7 +7,6 @@ Optional extras (see [Dependencies](https://github.com/Design-By-Fundamentals-UK
 | Extra | Needed for |
 |---|---|
 | `pip install upxo[ebsd]` | DefDAP-backed EBSD import (`.ctf` / `.crc`) |
-| `pip install upxo[io]` | `rasterio` (polygonisation of label maps in selected scripts) |
 | `pip install upxo[mesh]` | Voronoi/tet backends used before some mesh exports |
 | Core | NumPy, pandas, openpyxl, xlrd, PyVista (VTK/VTI helpers) |
 
@@ -233,9 +232,11 @@ Same partitioned `.inp` convention as the twin exporter. Hub: [Meshing](https://
 
 ---
 
-## Raster / polygon I/O (`rasterio`)
+## Raster / polygon I/O
 
-Optional **`pip install upxo[io]`** pulls **rasterio**. In this repo it is used mainly to **polygonise label maps** (`rasterio.features.shapes`) in scripts such as `pxtal/pxtal_ori_map_2d.py` and some demos/scripts — not as a general GeoTIFF grain-structure library.
+Label-map polygonisation (pixel grid → per-grain Shapely polygons) is `upxo._sup.raster_polygonize` (`polygonize_labels`, `polygonize_label`), pure NumPy/Shapely. It replaced `rasterio.features.shapes` in `pxtal/geometrification.py` and `pxtal/pxtal_ori_map_2d.py`. Output has the same `(geometry, value)` structure `rasterio.features.shapes` returned. `upxo._sup.raster_islands.find_island_regions` detects grains fully enclosed by another grain ahead of polygonisation. Details: [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification).
+
+**`rasterio` is not a UPXO dependency.** The `[io]` extra that installed it has been removed; no code path in the package imports it.
 
 **Not** the raster path: `imageOps/voids.py` (`transTemporalGSSLICEVoids`) is a void-mapping concept class whose `__init__` currently raises **`NotImplementedError`**.
 
@@ -297,4 +298,4 @@ MATLAB helper scripts (misorientation lookup tables, mesh notes) live under `int
 - EBSD **import** = `EBSDReader`; EBSD **plots** = `viz/ebsdviz` ([Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation)).  
 - Abaqus **interaction/step** include files from the 3D exporters are intentional stubs — edit before submitting FE jobs.  
 - `interfaces/abaqus/upxo_aba.py` only runs in the Abaqus Python environment.  
-- Raster extra is **rasterio for polygonisation**, not a complete image-GS CMS; do not point users at `imageOps/voids` as a working I/O API.
+- `rasterio` is not a UPXO dependency; the `[io]` extra was removed. Polygonisation is `raster_polygonize`, pure NumPy/Shapely. Do not point users at `imageOps/voids` as a working I/O API.

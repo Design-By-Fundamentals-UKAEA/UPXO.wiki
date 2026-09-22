@@ -168,7 +168,6 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 | Core | NumPy stack, PyVista, xlrd, … — MC, most viz, dashboards |
 | `[ebsd]` | DefDAP → `interfaces.defdap` |
 | `[mesh]` | pyvoro/tetgen — some Voronoi/mesh paths |
-| `[io]` | rasterio — polygonisation in selected scripts |
 | `[viz]` | Plotly only (not primary `upxo.viz`) |
 | External tools | **gmsh**, Abaqus CAE, h5py (HDF5 via `ArrExp2d`) |
 
@@ -199,6 +198,7 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 | [Contributing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Contributing) | Branches, CLA, tests |
 | [Testing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Testing) | Coverage map |
 | [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D) | `d3v2p0` voxel-interface tet pipeline |
+| [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification) | Label image → Shapely polygons, both techniques |
 | Capability pages | Generation, meshing, I/O, use cases |
 
 ---
