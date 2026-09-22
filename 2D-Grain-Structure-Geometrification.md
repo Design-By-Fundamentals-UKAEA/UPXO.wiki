@@ -9,6 +9,10 @@ Geometrification converts a labelled 2D grain image (LFI / `lgi`, one integer gr
 └──────────────────┘     └──────────────────┘     └──────────────────────────┘
 ```
 
+![Label image example](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/01_label_image.png)
+
+*A label image (`lgi`) from an MCGS run: one integer grain id per pixel, the input to both techniques below.*
+
 Two independent implementations exist in `src/upxo/pxtal/geometrification.py` (3,107 lines; also holds `GrainManifold3D`, unrelated to the 2D path below). Both take a label image and return `{grain_id: Polygon | MultiPolygon}`, the input `mesh_gs` and `confMesh2dGMSH.from_geometric_pxtal` expect. Neither is deprecated; they differ in geometry construction and in what topology they keep.
 
 | | Technique A | Technique B |
@@ -49,6 +53,10 @@ Entry point: `pix_to_geom(lgi, gids, neigh_gid_pxtal)` then `.pix_to_geom(verbos
 
 `smooth_gbsegs(GB, npasses, max_smooth_levels, name)` clones the ring/segment structure (`ring2d.clone` / `MSline2d.clone`, not `deepcopy`), then runs `MSline2d.smooth` on every unique segment: `upxo._sup.data_ops.mean_coordinates` repeated `max_smooth_level` times, holding each segment's two junction-point ends fixed. A segment shared by two grains is smoothed once and the result shared, so the two grains' boundaries stay conformal.
 
+![Technique A raw vs smoothed](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/02_technique_a_raw_vs_smoothed.png)
+
+*Same grain structure before (`polygonize()` output) and after (`smooth_gbsegs`) — the stair-stepped pixel boundary is what smoothing removes.*
+
 ### Islands (Technique A)
 
 `upxo._sup.raster_islands.find_island_regions(lgi)` (89 lines) finds every background region a single grain's pixels fully enclose. It returns a filled label image (each host has absorbed its islands, relabelled 1..m) plus one crop per island region. `pix_to_geom` calls this first; if any regions exist, `_pix_to_geom_islands` (`geometrification.py:721`) runs the same pipeline recursively on the filled structure and on each island crop (nesting resolves this way too), then cuts every island polygon out of its host with a Shapely `difference`. `self.GB` / `self.GBCoords` cover host/main grains only, remapped to original grain ids; an island grain has no entry in either (its boundary is a hole in its host, not a same-level ring).
@@ -84,6 +92,10 @@ Seeds: `upxo.gsdataops.grid_ops.generate_constrained_hybrid_seeds` (`grid_ops.py
 
 Grain-boundary segment and junction-point bookkeeping (`nconn`, `GB`, consolidated segments) is Technique A's; Technique B does not build it — grains only share Voronoi cell vertices, read back through `_get_vertex_adjacency`.
 
+![Technique B original vs smoothed manifold](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/03_technique_b_original_vs_smoothed.png)
+
+*Same grain structure's Voronoi manifold before and after `smooth_interfaces`, both trimmed to the RVE.*
+
 ### Islands (Technique B)
 
 An island grain's Voronoi cell forms the same way as any other cell: from whichever seeds sample its label. The seed-generation guarantee above (every label gets at least one seed, and the thin-grain freeze in smoothing) is what keeps islands, including single-pixel ones, present and un-collapsed. There is no separate island code path the way `find_island_regions` is for Technique A: a host's interior ring is simply the region no seed of its own label reaches, because the island's seeds claimed it.
@@ -108,23 +120,15 @@ label image (grain id per pixel)
 grain 2 is fully enclosed by grain 1: an island.
 ```
 
-```text
-Both techniques produce, from that label image:
+Both techniques produce, from a label image like that: a host polygon with an exterior ring plus one interior ring bounding the island, and the island as a separate polygon with the same footprint as that interior ring. A constructed example, run through the real Technique A pipeline (not hand-drawn — verified with `find_island_regions` to be a true single-host enclosure before rendering; real islands in MCGS output are typically 1-2 pixels, too small to show this clearly):
 
-┌───────────────────────────┐
-│  grain 1: exterior ring   │
-│    + one interior ring    │
-│ (the ring bounds grain 2) │
-└───────────────────────────┘
+![Island representation](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/04_island_representation.png)
 
-┌────────────────────────────┐
-│ grain 2: separate polygon, │
-│   same footprint as the    │
-│    interior ring above     │
-└────────────────────────────┘
-```
+`mesh_gs` / `confMesh2dGMSH` reads this at the meshing stage from area coverage (`island_cover_frac`, default 0.95), not from any geometrification-level island flag: a smaller polygon whose area lies mostly inside a larger one is carved as a hole and meshed as its own element set. An island gets its own element set (ELSET) and is meshed; an interior hole that is not a grain (a void) is left empty, with no ELSET:
 
-`mesh_gs` / `confMesh2dGMSH` reads this at the meshing stage from area coverage (`island_cover_frac`, default 0.95), not from any geometrification-level island flag: a smaller polygon whose area lies mostly inside a larger one is carved as a hole and meshed as its own element set. See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) and `confMesh2d_islands_voids.ipynb`.
+![Island vs void, meshed](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/07_island_vs_void.png)
+
+See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) and `confMesh2d_islands_voids.ipynb` (source of the image above).
 
 ---
 
@@ -147,6 +151,14 @@ Both techniques produce, from that label image:
 | Relative speed | Depends on the grain structure — see below | |
 
 Both were sped up substantially in the same development pass; which is faster now is not fixed and depends on the grain structure (grain-size uniformity, island/single-pixel-grain density), not only on grain count. `confMesh2d_compare_techniques.ipynb` runs both on the same label image, the same evaluation window and the same mesher, and reports current timing, area fidelity, and mesh quality side by side — read its output for a given case rather than assume one technique is always faster.
+
+![Technique A vs B, same label image](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/05_technique_a_vs_b_side_by_side.png)
+
+*Same label image through both techniques: pixel-traced (A) against Voronoi-derived (B). Both tile the domain; the grain outlines differ.*
+
+Either technique's output meshes the same way — a conformal mesh, coloured by grain, from Technique A's output on the label image above:
+
+![Conformal mesh by grain](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/06_mesh_by_grain.png)
 
 ---
 

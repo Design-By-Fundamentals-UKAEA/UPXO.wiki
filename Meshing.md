@@ -10,6 +10,10 @@ UPXO generates FE meshes directly from grain structures: grain-boundary-conforma
 
 `mesh_gs` flattens grain polygons (`{grain_id: Polygon | MultiPolygon}`) and calls `confMesh2dGMSH.femesh_gmsh`. One Gmsh plane surface is built per grain polygon, with island/inclusion grains carved out as holes. Shared grain-boundary curves are tagged once (not duplicated per grain). A distance-based mesh-size field refines element size near grain boundaries. Output is triangles, or quads if `recombine_to_quads=True`. Linear or quadratic elements are both supported. `from_geometric_pxtal(...)` is the drop-in replacement for the old pygmsh constructor.
 
+![Conformal mesh by grain](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/main/wikidocs/assets/geometrification/06_mesh_by_grain.png)
+
+*`plot_by_grain()` output: one colour per grain ELSET, GB curves overlaid.*
+
 The grain polygons themselves come from a separate geometrification stage (label image → Shapely polygons), not from `meshing/`. Two independent implementations exist: see [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification).
 
 After meshing:
