@@ -32,6 +32,7 @@ These are **not** separate alloy packages; they are how you typically use the to
 | **Hierarchical martensite for structural FE** | [FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels) via the `fm_steel_3d` API |
 | **Grain-growth kinetics research** | MCGS2D/3D + time-slice property curves ([2D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) / [3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) generation) |
 | **EBSD-matched synthetic ensembles** | Import EBSD → rank MC slices (`repgen`) / twin or FM validation → export ([Representativeness](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment)) |
+| **Real EBSD grain map straight to CPFEM (2D)** | Import EBSD → clean/smooth grain boundaries → conformal mesh → Abaqus with per-grain EBSD-measured orientation, no synthetic generation step ([EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D)) |
 | **Surrogate / ML training data** | Batch MC LFI dumps via `surrModelOps` ([Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO)) |
 | **Aerospace / automotive morphologies** | Same MC/Voronoi tools with elongated or multi-instance seeds |
 

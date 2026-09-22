@@ -127,7 +127,7 @@ https://github.com/Design-By-Fundamentals-UKAEA/UPXO/tree/dev/src/upxo/demos/con
 
 | Folder | Focus | Notable entries |
 |---|---|---|
-| **ebsdOps/** | EBSD load/explore | `ebsd_load_and_explore` |
+| **ebsdOps/** | EBSD load/explore; EBSD → smoothed mesh → Abaqus | `ebsd_load_and_explore`, `ebsd_to_abaqus_2d` (Technique A geometrification, grain-averaged Bunge-Euler materials — see [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D)) |
 | **viz/** | Visualisation | `viz1`, `mcgs3d03`, `pole_figure_demo` |
 | **export/** | Export experiments | scripts |
 | **featTracking/** | Feature tracking | `ftrack1` |

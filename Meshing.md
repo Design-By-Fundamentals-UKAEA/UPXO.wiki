@@ -16,6 +16,8 @@ UPXO generates FE meshes directly from grain structures: grain-boundary-conforma
 
 The grain polygons themselves come from a separate geometrification stage (label image → Shapely polygons), not from `meshing/`. Two independent implementations exist: see [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification).
 
+For a real EBSD label image (rather than an MC-simulated one) feeding this same path, including grain-averaged Bunge-Euler material export, see [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D).
+
 After meshing:
 
 - `form_elsets_gmsh()` — per-grain element sets (Gmsh physical groups)

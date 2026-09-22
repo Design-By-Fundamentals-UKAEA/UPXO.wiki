@@ -86,6 +86,8 @@ Legacy class `upxo.interfaces.defdap.importebsd.ebsd_data` still exists (`load_c
 
 Requires **`pip install upxo[ebsd]`** (DefDAP). Without it, imports raise cleanly at use time.
 
+Two further helpers feed a real EBSD map into geometrification/meshing/Abaqus export: `rdr.split_disconnected_grains(connectivity=4)` (a grain id spread across spatially disconnected pixels — most often from `crop()` slicing an irregular grain — is relabelled so every id is one connected region) and `rdr.grain_average_euler_deg()` (`{grain_id: (phi1, Phi, phi2)}` in degrees, from a per-grain mean of `quat_ebsd`). Full pipeline: [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D).
+
 ---
 
 ## Generic array / table export (`ArrExp2d`)
@@ -226,7 +228,7 @@ Same partitioned `.inp` convention as the twin exporter. Hub: [Meshing](https://
 
 | Location | Status / role |
 |---|---|
-| `meshing/writer_ABQ.py` | Low-level `.inp` writers (nodes, elems, elsets) |
+| `meshing/writer_ABQ.py` | Low-level `.inp` writers (nodes, elems, elsets); `export_confmesh2d_inp(material_format='bunge_euler', ...)` writes one `*Material`/`*User Material` per grain from a grain-averaged Bunge-Euler orientation dict — see [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D) |
 | `meshing/mesher_2d.export_abaqus_inp_file` | 2D mesh → single `.inp` |
 | `interfaces/abaqus/upxo_aba.py` | **Abaqus/CAE Python script** (uses `from part import *`, etc.) — runs **inside Abaqus**, not as a normal `import upxo` library module |
 

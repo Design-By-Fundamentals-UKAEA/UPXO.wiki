@@ -31,6 +31,12 @@ pip install upxo==1.2.1
 
 ## Summary of published history (from CHANGELOG)
 
+### [Unreleased] *(in development on `dev`, not yet released)*
+
+Non-exhaustive; see `CHANGELOG.md` for the full list:
+
+- **EBSD → smoothed mesh → Abaqus (2D)**: real EBSD `.ctf` map → grain-structure cleanup (`EBSDReader.split_disconnected_grains`, new) → grain-averaged Bunge-Euler orientation (`EBSDReader.grain_average_euler_deg`, new) → Technique A geometrification/smoothing → conformal mesh (`mesh_gs`) → Abaqus `.inp` with one material per grain carrying its measured orientation (`writer_ABQ.export_confmesh2d_inp(material_format='bunge_euler', ...)`, new). New demo `ebsd_to_abaqus_2d.ipynb`; new wiki page [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D); new synthetic-data tests, no `.ctf` file or DefDAP/Gmsh dependency.
+
 ### [1.2.1] — 2026-09-22 *(current)*
 
 Patch release, git tag `v1.2.1`, live on PyPI.
