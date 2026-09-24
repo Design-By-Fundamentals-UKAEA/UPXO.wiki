@@ -69,7 +69,7 @@ pip install upxo
 | [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Texture-and-Crystallography) | Orientations, MDF/CSL, FCC texture, pole figures, KS/Σ3 |
 | [Representativeness Assessment](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Representativeness-Assessment) | Morphological and topological assessment |
 | [Material Registry](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Material-Registry) | Typed identity, processing route, texture profiles |
-| [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification) | Label image → Shapely polygons: two techniques, island handling |
+| [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification) | Label image → Shapely polygons: two techniques, island handling, editable grain polygons |
 | [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) | Conformant and non-conformant FE meshing |
 | [GB-conformant 3D (d3v2p0)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D) | Voxel LFI → shared interfaces → tets → C3D4 |
 | [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation) | 2D/3D plotting, pyvista, distributions |
