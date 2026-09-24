@@ -36,6 +36,9 @@ pip install upxo==1.2.1
 Non-exhaustive; see `CHANGELOG.md` for the full list:
 
 - **EBSD → smoothed mesh → Abaqus (2D)**: real EBSD `.ctf` map → grain-structure cleanup (`EBSDReader.split_disconnected_grains`, new) → grain-averaged Bunge-Euler orientation (`EBSDReader.grain_average_euler_deg`, new) → Technique A geometrification/smoothing → conformal mesh (`mesh_gs`) → Abaqus `.inp` with one material per grain carrying its measured orientation (`writer_ABQ.export_confmesh2d_inp(material_format='bunge_euler', ...)`, new). New demo `ebsd_to_abaqus_2d.ipynb`; new wiki page [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D); new synthetic-data tests, no `.ctf` file or DefDAP/Gmsh dependency.
+- **Editable 2D grain polygons**: grain structures from Technique A, Technique B, a Voronoi tessellation, or any set of neighbouring Shapely polygons can be converted to grains whose boundaries can be edited (`edit_segment`, `subdivide_segment`) with per-grain scalar values. An edit made through one grain is seen by its neighbour. Technique A can return them directly (`dtype='upxo'`), including grains that enclose island grains; other sources use `polygon_collection_from_shapely`. New demos `poly2d01`–`poly2d06`; see [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification#editable-grain-polygons).
+- **Technique B**: `smooth_interfaces` now trims cells to the label-image domain; previously smoothed cells could extend past it.
+- **Technique A with island grains**: `self.GB` / `self.GBCoords` now include island grains, and `self.GB_holes` lists the islands each host encloses.
 
 ### [1.2.1] — 2026-09-22 *(current)*
 
