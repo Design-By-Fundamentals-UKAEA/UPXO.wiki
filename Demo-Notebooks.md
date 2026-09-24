@@ -96,12 +96,12 @@ Geometrification concepts (both techniques, island handling): [2D Grain Structur
 
 | Notebook | What you learn |
 |---|---|
-| **poly2d01.ipynb** | `Polygon2d` and `NestedPolygon2d`: build, Shapely round trip, edit a shared boundary, holes, Technique A output, per-grain scalars |
+| **poly2d01.ipynb** | `Polygon2d` and `NestedPolygon2d`: build, Shapely round trip, edit a shared boundary, holes, Technique A output including an island grain, per-grain scalars |
 | **poly2d02.ipynb** | `polygon_collection_from_shapely`: two squares, a triple point, holes and `MultiPolygon` cells, a `GrainManifold2D` structure, editing a shared boundary |
 | **poly2d03.ipynb** | `subdivide_segment` and a hand-written boundary-roughening preview |
 | **poly2d04.ipynb** | Voronoi tessellation converted to editable grains |
-| **poly2d05.ipynb** | Monte Carlo grain structure, Technique B smoothing, conversion, roughening one boundary |
-| **poly2d06.ipynb** | The same Monte Carlo label image through Technique A and Technique B, both as editable grains, with island grains |
+| **poly2d05.ipynb** | Monte Carlo grain structure, Technique B smoothing, conversion, roughening one boundary, cropping to a sub-window |
+| **poly2d06.ipynb** | The same Monte Carlo label image through Technique A and Technique B, both as editable grains; a grain with an island and the island it encloses |
 
 Do **not** start at `confMesh2d1.ipynb` — it is local/gitignored scratch and is not in a clean clone. `confMesh2d9.ipynb` and `mesh2d01.ipynb` were removed as redundant.
 
