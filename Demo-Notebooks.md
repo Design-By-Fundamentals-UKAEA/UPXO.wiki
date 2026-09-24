@@ -92,6 +92,17 @@ These notebooks are tracked on branch **`dev`** (they appear on `main` after mer
 
 Geometrification concepts (both techniques, island handling): [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification).
 
+#### Editable grain polygons (`geom/`)
+
+| Notebook | What you learn |
+|---|---|
+| **poly2d01.ipynb** | `Polygon2d` and `NestedPolygon2d`: build, Shapely round trip, edit a shared boundary, holes, Technique A output, per-grain scalars |
+| **poly2d02.ipynb** | `polygon_collection_from_shapely`: two squares, a triple point, holes and `MultiPolygon` cells, a `GrainManifold2D` structure, editing a shared boundary |
+| **poly2d03.ipynb** | `subdivide_segment` and a hand-written boundary-roughening preview |
+| **poly2d04.ipynb** | Voronoi tessellation converted to editable grains |
+| **poly2d05.ipynb** | Monte Carlo grain structure, Technique B smoothing, conversion, roughening one boundary |
+| **poly2d06.ipynb** | The same Monte Carlo label image through Technique A and Technique B, both as editable grains, with island grains |
+
 Do **not** start at `confMesh2d1.ipynb` — it is local/gitignored scratch and is not in a clean clone. `confMesh2d9.ipynb` and `mesh2d01.ipynb` were removed as redundant.
 
 #### 2D conformal (capabilities)
@@ -120,7 +131,7 @@ https://github.com/Design-By-Fundamentals-UKAEA/UPXO/tree/dev/src/upxo/demos/con
 | **mpropCorrAnalysis/** / **mprop_correlation_analysis/** | Morph property correlations | `mprop_corr_*` |
 | **texOps/** | FCC rolling texture models | `fccRollModelTEX*` |
 | **xphy/** | Orientation / scatter scripts | `xtaloriscatter_*`, `orivis_*` |
-| **geom/** | Low-level geo entity demos | `pnt*`, `mulpnt*`, `sl2d01` |
+| **geom/** | Low-level geo entity demos; editable grain polygons | `pnt*`, `mulpnt*`, `sl2d01`, `poly2d01`…`poly2d06` (see [Editable grain polygons](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification#editable-grain-polygons)) |
 | **KAnalysis/** | Network / K analysis | `kgan_*` |
 
 ### EBSD, visualisation, other
