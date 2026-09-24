@@ -13,7 +13,7 @@ Geometrification converts a labelled 2D grain image (LFI / `lgi`, one integer gr
 
 *A label image (`lgi`) from an MCGS run: one integer grain id per pixel, the input to both techniques below.*
 
-Two independent implementations exist in `src/upxo/pxtal/geometrification.py` (3,107 lines; also holds `GrainManifold3D`, unrelated to the 2D path below). Both take a label image and return `{grain_id: Polygon | MultiPolygon}`, the input `mesh_gs` and `confMesh2dGMSH.from_geometric_pxtal` expect. Neither is deprecated; they differ in geometry construction and in what topology they keep.
+Two independent implementations exist in `upxo.pxtal.geometrification`. Both take a label image and return `{grain_id: Polygon | MultiPolygon}`, the input `mesh_gs` and `confMesh2dGMSH.from_geometric_pxtal` expect. Neither is deprecated; they differ in geometry construction and in what topology they keep.
 
 | | Technique A | Technique B |
 |---|---|---|
@@ -49,7 +49,7 @@ Two independent implementations exist in `src/upxo/pxtal/geometrification.py` (3
   GRAINS / POLYXTAL
 ```
 
-Entry point: `pix_to_geom(lgi, gids, neigh_gid_pxtal)` then `.pix_to_geom(verbose=False)`. `polygonize()` (`geometrification.py:92`) calls `upxo._sup.raster_polygonize.polygonize_labels` per grain, cropped to that grain's bounding box. `get_junction_points_from_grain_intersections()` (`geometrification.py:1019`) finds candidate grain pairs with a Shapely `STRtree` query, then computes their polygon intersections in one vectorised call; each pair's shared boundary end points are junction points. The boundary is then split into segments at those points, one `ring2d` per grain (`self.GB`), each segment an `MSline2d`.
+Entry point: `pix_to_geom(lgi, gids, neigh_gid_pxtal)` then `.pix_to_geom(verbose=False)`. `polygonize()` calls `upxo._sup.raster_polygonize.polygonize_labels` per grain, cropped to that grain's bounding box. `get_junction_points_from_grain_intersections()` finds candidate grain pairs with a Shapely `STRtree` query, then computes their polygon intersections in one vectorised call; each pair's shared boundary end points are junction points. The boundary is then split into segments at those points, one `ring2d` per grain (`self.GB`), each segment an `MSline2d`.
 
 `smooth_gbsegs(GB, npasses, max_smooth_levels, name)` clones the ring/segment structure (`ring2d.clone` / `MSline2d.clone`, not `deepcopy`), then runs `MSline2d.smooth` on every unique segment: `upxo._sup.data_ops.mean_coordinates` repeated `max_smooth_level` times, holding each segment's two junction-point ends fixed. A segment shared by two grains is smoothed once and the result shared, so the two grains' boundaries stay conformal.
 
@@ -59,7 +59,7 @@ Entry point: `pix_to_geom(lgi, gids, neigh_gid_pxtal)` then `.pix_to_geom(verbos
 
 ### Islands (Technique A)
 
-`upxo._sup.raster_islands.find_island_regions(lgi)` (89 lines) finds every background region a single grain's pixels fully enclose. It returns a filled label image (each host has absorbed its islands, relabelled 1..m) plus one crop per island region. `pix_to_geom` calls this first; if any regions exist, `_pix_to_geom_islands` (`geometrification.py:721`) runs the same pipeline recursively on the filled structure and on each island crop (nesting resolves this way too), then cuts every island polygon out of its host with a Shapely `difference`. `self.GB` / `self.GBCoords` cover host/main grains only, remapped to original grain ids; an island grain has no entry in either (its boundary is a hole in its host, not a same-level ring).
+`upxo._sup.raster_islands.find_island_regions(lgi)` finds every background region a single grain's pixels fully enclose. It returns a filled label image (each host has absorbed its islands, relabelled 1..m) plus one crop per island region. `pix_to_geom` calls this first; if any regions exist, `_pix_to_geom_islands` runs the same pipeline recursively on the filled structure and on each island crop (nesting resolves this way too), then cuts every island polygon out of its host with a Shapely `difference`. `self.GB` / `self.GBCoords` are keyed by original grain id and include island grains. `self.GB_holes` maps each host grain id to the boundary rings of the islands it directly encloses.
 
 ---
 
@@ -78,17 +78,17 @@ Entry point: `pix_to_geom(lgi, gids, neigh_gid_pxtal)` then `.pix_to_geom(verbos
   smooth_interfaces()  --  Taubin filter on the shared-vertex graph
   │
   ▼
-  trim_to_rve()
+  trim_to_rve()  --  optional, crop to a sub-window
   │
   ▼
   cells  (dict: grain id -> Polygon / MultiPolygon)
 ```
 
-Seeds: `upxo.gsdataops.grid_ops.generate_constrained_hybrid_seeds` (`grid_ops.py:1588`, 2,668-line file). Boundary pixels (a central-difference gradient, plus a 4-neighbour-difference pass that catches single-pixel and one-pixel-wide grains the gradient alone misses) are subsampled at `target_spacing`; bulk pixels are seeded more sparsely and jittered; guard-rail seeds sit just outside the domain on all four sides so every interior Voronoi cell is bounded. A final pass guarantees every distinct label in `lfi` has at least one seed sampled on one of its own pixels, independent of the subsampling stride.
+Seeds: `upxo.gsdataops.grid_ops.generate_constrained_hybrid_seeds`. Boundary pixels (a central-difference gradient, plus a 4-neighbour-difference pass that catches single-pixel and one-pixel-wide grains the gradient alone misses) are subsampled at `target_spacing`; bulk pixels are seeded more sparsely and jittered; guard-rail seeds sit just outside the domain on all four sides so every interior Voronoi cell is bounded. A final pass guarantees every distinct label in `lfi` has at least one seed sampled on one of its own pixels, independent of the subsampling stride.
 
-`GrainManifold2D.by_tessellation(lfi, seeds)` (`geometrification.py:2311`) samples each seed's label with `map_seeds_to_lfi` (nearest-neighbour), builds a padded Voronoi diagram (`_generate_clipped_polygons`, `geometrification.py:2332`) with mirrored and far guard seeds so every cell is finite, clips each cell to the domain only when it crosses the boundary, and unions the cells sharing a label into `self.cells`.
+`GrainManifold2D.by_tessellation(lfi, seeds)` samples each seed's label with `map_seeds_to_lfi` (nearest-neighbour), builds a padded Voronoi diagram (`_generate_clipped_polygons`) with mirrored and far guard seeds so every cell is finite, clips each cell to the domain only when it crosses the boundary, and unions the cells sharing a label into `self.cells`.
 
-`smooth_interfaces(iterations, lmbda, mu)` (`geometrification.py:2423`) builds one vertex-adjacency graph for every cell polygon, then runs `iterations` Λ/μ Taubin passes over it. A vertex is held fixed if it sits on the RVE boundary, is a junction (more than two neighbours), is an endpoint, has a sharp interior angle (`corner_angle_deg`), or belongs to a grain thinner than `thin_grain_px` (its minimum-rotated-rectangle width) — this last freeze keeps single-pixel and other small grains, including islands, from shrinking to a sliver over repeated passes. `trim_to_rve(bounds)` clips every cell to the exact RVE box.
+`smooth_interfaces(iterations, lmbda, mu)` builds one vertex-adjacency graph for every cell polygon, then runs `iterations` Λ/μ Taubin passes over it. A vertex is held fixed if it sits on the RVE boundary, is a junction (more than two neighbours), is an endpoint, has a sharp interior angle (`corner_angle_deg`), or belongs to a grain thinner than `thin_grain_px` (its minimum-rotated-rectangle width) — this last freeze keeps single-pixel and other small grains, including islands, from shrinking to a sliver over repeated passes. `smooth_interfaces` ends by trimming every cell to the label image's domain, since smoothing can move a vertex that sits near, but not on, the domain edge outside it. `trim_to_rve(bounds)` crops every cell to any other box, for example a sub-window.
 
 Grain-boundary segment and junction-point bookkeeping (`nconn`, `GB`, consolidated segments) is Technique A's; Technique B does not build it — grains only share Voronoi cell vertices, read back through `_get_vertex_adjacency`.
 
@@ -150,7 +150,7 @@ See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing)
 
 ## Raster polygonisation (`raster_polygonize`, `raster_islands`)
 
-`upxo._sup.raster_polygonize` (164 lines) polygonises a boolean or integer-labelled raster with NumPy and Shapely, without `rasterio`. `polygonize_mask(mask)` traces boundary pixel edges, chains them into rings (4-connected; diagonal-only touches stay separate polygons; a ring that self-touches at a pixel corner is split there), and assigns holes to their containing exterior. `polygonize_labels(lgi, labels)` crops each label to its bounding box first, so cost scales with grain size rather than image size; its output has the same `(geometry, value)` structure `rasterio.features.shapes` returned. `rasterio` is not a UPXO dependency; see [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO).
+`upxo._sup.raster_polygonize` polygonises a boolean or integer-labelled raster with NumPy and Shapely, without `rasterio`. `polygonize_mask(mask)` traces boundary pixel edges, chains them into rings (4-connected; diagonal-only touches stay separate polygons; a ring that self-touches at a pixel corner is split there), and assigns holes to their containing exterior. `polygonize_labels(lgi, labels)` crops each label to its bounding box first, so cost scales with grain size rather than image size; its output has the same `(geometry, value)` structure `rasterio.features.shapes` returned. `rasterio` is not a UPXO dependency; see [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO).
 
 `upxo._sup.raster_islands.find_island_regions(lgi)` detects enclosed regions ahead of polygonisation, described under Technique A above.
 
@@ -162,7 +162,7 @@ See [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing)
 |---|---|---|
 | Grain outline | Follows the label image exactly | Voronoi-derived, independent of pixel staircasing |
 | Shared boundary topology (segments, junction points) | Built and exposed (`GB`, `GBCoords`, `nconn`) | Not built |
-| Attaching per-segment properties (GB energy, misorientation, …) | Direct: segments are shared objects | Needs extra bookkeeping; not provided |
+| Attaching per-segment properties (GB energy, misorientation, …) | Direct: segments are shared objects | After conversion with `polygon_collection_from_shapely`; see [Editable grain polygons](#editable-grain-polygons) |
 | Smoothing mechanism | Per-segment moving average, junction points pinned | Global Taubin filter over the shared-vertex graph |
 | Relative speed | Depends on the grain structure — see below | |
 
@@ -178,9 +178,50 @@ Either technique's output meshes the same way — a conformal mesh, coloured by 
 
 ---
 
+## Editable grain polygons
+
+Either technique's result can be converted to grain polygons whose boundaries can be edited, with per-grain scalar values attached.
+
+| Starting from | Call | Returns |
+|---|---|---|
+| Technique A | `polygonised_grain_structure.construct_geometric_xtals_from_gbcoords(gs.GBCoords, dtype='upxo')` | `{grain_id: Polygon2d or NestedPolygon2d}` |
+| Technique B, a Voronoi tessellation, or any set of neighbouring Shapely polygons | `polygon_collection_from_shapely(cells)` from `upxo.geoEntities.polygon2d_from_shapely` | `{grain_id: Polygon2d or NestedPolygon2d}` |
+
+A grain that has an island inside it is a `NestedPolygon2d`, with the island as a hole. Every other grain is a `Polygon2d`. A `MultiPolygon` cell becomes a `Polygon2d` from its largest part; the other parts are kept in `props['extra_parts']`.
+
+```python
+from upxo.geoEntities.polygon2d_from_shapely import polygon_collection_from_shapely
+
+grains = polygon_collection_from_shapely(manifold.cells)   # Technique B output
+grains[1].area
+grains[1].make_shapely()                                   # back to a Shapely polygon
+```
+
+Operations on a `Polygon2d`:
+
+| Call | Effect |
+|---|---|
+| `make_shapely()`, `area`, `perimeter`, `centroid`, `coords()` | Read the grain as Shapely, or its size and outline |
+| `edit_segment(index, new_node_coords)` | Replaces the interior points of one boundary segment. The two end points stay fixed. `index` is the position in `grain.ring.segments` |
+| `subdivide_segment(index, n=...)` or `subdivide_segment(index, at_fractions=[...])` | Inserts new points along one boundary segment |
+
+An edit made through one grain is seen by the neighbouring grain that shares that boundary. The boundary stays gap-free and the total area of the structure is conserved.
+
+Boundary roughening is done by subdividing a segment and then displacing the new points with `edit_segment`. `poly2d03.ipynb` and `poly2d05.ipynb` do this. There is no single roughening call.
+
+For a `NestedPolygon2d`, the outer boundary is `grain.host` and the holes are `grain.holes`; each is a `Polygon2d`, and edits are made on those.
+
+Per-grain scalars are stored in each grain's `props` dict. `polygons_to_prop_dataframe(grains)` returns them as a DataFrame indexed by grain id minus 1, one column per key; `apply_prop_dataframe(grains, df)` writes a DataFrame with that index back onto the grains. Both are in `upxo.geoEntities.polygon2d`.
+
+`polygon_collection_from_shapely(cells, gid_key=None, tol=1e-6)`: `gid_key` is an optional function applied to each key of `cells` to produce the output key. `tol` is the distance within which the boundaries of neighbouring polygons are treated as the same boundary; increase it for input whose neighbouring boundaries do not coincide to `1e-6`.
+
+Limits: 2D only.
+
+---
+
 ## Demo notebooks
 
-All under `src/upxo/demos/confMesh/` (`git clone` required; not in the pip wheel). See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
+Technique A and B notebooks are under `src/upxo/demos/confMesh/` (`git clone` required; not in the pip wheel). See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 | Notebook | Technique | Role |
 |---|---|---|
@@ -190,24 +231,13 @@ All under `src/upxo/demos/confMesh/` (`git clone` required; not in the pip wheel
 | `confMesh2d_compare_techniques.ipynb` | A and B | Same label image through both; geometry, mesh-quality, and timing tables |
 | `confMesh2d_islands_voids.ipynb` | — (mesh layer) | Island ELSET vs interior void, on hand-built polygons |
 
----
-
-## Source map
-
-| Path | Role |
-|---|---|
-| `pxtal/geometrification.py` | `polygonised_grain_structure` (Technique A), `VoronoiMasking` / `GrainManifold2D` (Technique B) / `GrainManifold3D` |
-| `_sup/raster_polygonize.py` | Pure NumPy/Shapely label-to-polygon tracer |
-| `_sup/raster_islands.py` | Enclosed-region detection ahead of Technique A polygonisation |
-| `gsdataops/grid_ops.py` | `generate_constrained_hybrid_seeds` (2D), `_3d` variant |
-| `geoEntities/mulsline2d.py` | `MSline2d` (segment, smoothing), `ring2d` (per-grain boundary ring) |
-| `meshing/gsmesh2d.py`, `meshing/conformal_mesher2d.py` | Consume both techniques' output; see [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) |
+The editable grain polygon notebooks are `poly2d01.ipynb` to `poly2d06.ipynb` under `src/upxo/demos/geom/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) for what each covers.
 
 ---
 
 ## Status notes (verified against current source)
 
 - Neither technique is deprecated; they are alternative geometrification routes, not a canonical-path/legacy pair.
-- `generate_constrained_hybrid_seeds_3d` (`grid_ops.py:1741`) exists but is a separate function from the 2D path documented here and is not covered by this page.
-- Technique A's `self.GB` / `self.GBCoords` do not include island grains; code reading them by grain id should check membership rather than assume every `gid` in `self.gid` has an entry.
+- `generate_constrained_hybrid_seeds_3d` exists but is a separate function from the 2D path documented here and is not covered by this page.
+- Technique A's `self.GB` / `self.GBCoords` include island grains. A host with islands has its islands' rings listed in `self.GB_holes[host_id]`.
 - `mean_coordinates` (Technique A smoothing) and the Taubin Λ/μ filter (Technique B smoothing) are different algorithms with different area-preservation behaviour; neither is a drop-in substitute for the other.
