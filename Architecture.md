@@ -167,7 +167,7 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 |---|---|
 | Core | NumPy stack, PyVista, xlrd, … — MC, most viz, dashboards |
 | `[ebsd]` | DefDAP → `interfaces.defdap` |
-| `[mesh]` | pyvoro/tetgen — some Voronoi/mesh paths |
+| `[mesh]` | tetgen/gmsh — some Voronoi/mesh paths |
 | `[viz]` | Plotly only (not primary `upxo.viz`) |
 | External tools | **gmsh**, Abaqus CAE, h5py (HDF5 via `ArrExp2d`) |
 

@@ -29,7 +29,7 @@ Optional extras:
 | Extra | When you need it |
 |---|---|
 | `upxo[ebsd]` | DefDAP EBSD import (`.ctf` / `.crc`) |
-| `upxo[mesh]` | pyvoro / tetgen stack for some mesh paths |
+| `upxo[mesh]` | tetgen / gmsh stack for some mesh paths |
 | `upxo[viz]` | **Plotly only** — not required for matplotlib/PyVista |
 | `upxo[all]` | All of the above |
 

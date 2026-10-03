@@ -35,7 +35,7 @@ Install only what you need:
 | Extra | Packages | Install command |
 |---|---|---|
 | `[viz]` | `plotly>=5.0.0` | `pip install upxo[viz]` |
-| `[mesh]` | `pyvoro>=1.3.2`, `tetgen>=0.8.2`, `gmsh>=4.13` | `pip install upxo[mesh]` |
+| `[mesh]` | `tetgen>=0.8.2`, `gmsh>=4.13` | `pip install upxo[mesh]` |
 | `[ebsd]` | `defdap==0.93.6` | `pip install upxo[ebsd]` |
 | `[all]` | All of the above | `pip install upxo[all]` |
 

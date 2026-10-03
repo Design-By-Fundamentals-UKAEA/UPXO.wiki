@@ -19,7 +19,7 @@ pip install upxo
 | Extra | What it adds | Command |
 |---|---|---|
 | `[viz]` | Interactive plots (Plotly) | `pip install upxo[viz]` |
-| `[mesh]` | FE meshing (pyvoro, tetgen, gmsh) | `pip install upxo[mesh]` |
+| `[mesh]` | FE meshing (tetgen, gmsh) | `pip install upxo[mesh]` |
 | `[ebsd]` | EBSD data import (DefDAP) | `pip install upxo[ebsd]` |
 | `[all]` | Everything above | `pip install upxo[all]` |
 
