@@ -8,7 +8,7 @@ UPXO can enable you to create complex **2D and 3D poly-crystalline grain-structu
 
 ---
 
-> **Versions before `v1.3.0` are not maintained. Use `v1.3.0` or later.**
+> **Versions before `v1.3.1` are not maintained. Use `v1.3.1` or later.**
 >
 > From `v1.3.0` onward, UPXO does not package any demo files. Demos (notebooks and scripts) are maintained separately at [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos), under the MIT license.
 
