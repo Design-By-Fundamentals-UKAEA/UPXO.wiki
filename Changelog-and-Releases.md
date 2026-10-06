@@ -4,7 +4,7 @@ Release history for **UPXO** as a Python package. Authoritative file in the code
 
 https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/CHANGELOG.md
 
-Current version and what is in it: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.3.0`).
+Current version and what is in it: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.3.1`).
 
 Also linked from `pyproject.toml` project URLs as **Changelog**.
 
@@ -23,7 +23,7 @@ Also linked from `pyproject.toml` project URLs as **Changelog**.
 Install a specific version:
 
 ```bash
-pip install upxo==1.3.0
+pip install upxo==1.3.1
 # or whatever version appears on PyPI / in pyproject.toml
 ```
 
@@ -31,9 +31,21 @@ pip install upxo==1.3.0
 
 ## Summary of published history (from CHANGELOG)
 
-### [1.3.0] — 2026-10-06 *(current)*
+### [1.3.1] — 2026-10-06 *(current)*
 
-Minor release, git tag `v1.3.0`, live on PyPI. Versions before `1.3.0` are not maintained.
+Patch release, git tag `v1.3.1`, live on PyPI. Versions before `1.3.1` are not maintained.
+
+Non-exhaustive; see `CHANGELOG.md` for the full list:
+
+- **Imports**: modules that failed to import in `1.3.0` (`FMSteels`, `ImageConfig`, `pdomain_2`, `polyxtal`, `edge2d`, `dataTypeHandlers`, `parswep`, `initialize`, two `ellipsoid_fit` scripts) import from the real package paths. Three demo-style modules no longer run code on import. Functions with no working replacement raise `NotImplementedError` with a message.
+- **FM steel 3D**: the transformation steps use the shipped `transform_shared.py`.
+- **Dependencies**: `netlsd` is a core dependency; `setup.py` lists `statsmodels`.
+- **Removed**: `meshing/confMesh3d` (SurfaceNets), `meshing/pxtalmesh_01.py` and the `pygmsh` based `confMesh2d` class. No code in the library uses `trimesh`, `pygmsh` or `orix`. 3D conformal meshing is `meshing/gbconformant`.
+- **Tests**: an exhaustive import-integrity test and a test of the repaired paths.
+
+### [1.3.0] — 2026-10-06
+
+Minor release, git tag `v1.3.0`, live on PyPI. Several modules fail to import in this release; fixed in `1.3.1`.
 
 Non-exhaustive; see `CHANGELOG.md` for the full list:
 
