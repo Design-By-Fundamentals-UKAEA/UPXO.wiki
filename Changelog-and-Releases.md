@@ -4,7 +4,7 @@ Release history for **UPXO** as a Python package. Authoritative file in the code
 
 https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/CHANGELOG.md
 
-Working snapshot of the version now in development: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.2.1`).
+Current version and what is in it: **[Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version)** (`1.3.0`).
 
 Also linked from `pyproject.toml` project URLs as **Changelog**.
 
@@ -23,7 +23,7 @@ Also linked from `pyproject.toml` project URLs as **Changelog**.
 Install a specific version:
 
 ```bash
-pip install upxo==1.2.1
+pip install upxo==1.3.0
 # or whatever version appears on PyPI / in pyproject.toml
 ```
 
@@ -31,16 +31,22 @@ pip install upxo==1.2.1
 
 ## Summary of published history (from CHANGELOG)
 
-### [Unreleased] *(in development on `dev`, not yet released)*
+### [1.3.0] — 2026-10-06 *(current)*
+
+Minor release, git tag `v1.3.0`, live on PyPI. Versions before `1.3.0` are not maintained.
 
 Non-exhaustive; see `CHANGELOG.md` for the full list:
 
+- **3D conformal tet meshing: quality controls** (`meshing/gbconformant/d3v2p0`): thin-grain freezing, differential interface smoothing with wedge and corner guards, the no-sharpening rule for facet openings, surface triangle angle repair, tet dihedral smoothing, face/edge swaps and node insertion, dihedral-angle reports, quality histograms and views. See [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D).
+- **3D conformal tet meshing: faster stages** (`meshing/gbconformant/d3v2p1`): the same functions as `d3v2p0` plus `backend` / `n_workers` — worker processes and numba kernels, chosen automatically, with a serial numpy fallback. Demo: `confMesh/tet_mesh_v2p1_A.ipynb` in [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos).
+- **Twinned FCC 3D**: pole-figure sample symmetry and EBSD-against-synthetic pole-figure comparison; Abaqus export with the reference UMAT materials, mm units, a load step, step increment and field-output controls, and C3D4 elements.
 - **EBSD → smoothed mesh → Abaqus (2D)**: real EBSD `.ctf` map → grain-structure cleanup (`EBSDReader.split_disconnected_grains`, new) → grain-averaged Bunge-Euler orientation (`EBSDReader.grain_average_euler_deg`, new) → Technique A geometrification/smoothing → conformal mesh (`mesh_gs`) → Abaqus `.inp` with one material per grain carrying its measured orientation (`writer_ABQ.export_confmesh2d_inp(material_format='bunge_euler', ...)`, new). New demo `ebsd_to_abaqus_2d.ipynb`; new wiki page [EBSD to Abaqus (2D)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/EBSD-to-Abaqus-2D); new synthetic-data tests, no `.ctf` file or DefDAP/Gmsh dependency.
 - **Editable 2D grain polygons**: grain structures from Technique A, Technique B, a Voronoi tessellation, or any set of neighbouring Shapely polygons can be converted to grains whose boundaries can be edited (`edit_segment`, `subdivide_segment`) with per-grain scalar values. An edit made through one grain is seen by its neighbour. Technique A can return them directly (`dtype='upxo'`), including grains that enclose island grains; other sources use `polygon_collection_from_shapely`. New demos `poly2d01`–`poly2d06`; see [2D Grain Structure Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification#editable-grain-polygons).
 - **Technique B**: `smooth_interfaces` now trims cells to the label-image domain; previously smoothed cells could extend past it.
 - **Technique A with island grains**: `self.GB` / `self.GBCoords` now include island grains, and `self.GB_holes` lists the islands each host encloses.
+- **Removed**: `pyvoro` from the `[mesh]` extra; `src/upxo/scripts/` and `src/upxo/demos/` from the repository (demos now in [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos)); three unused modules that did not compile.
 
-### [1.2.1] — 2026-09-22 *(current)*
+### [1.2.1] — 2026-09-22
 
 Patch release, git tag `v1.2.1`, live on PyPI.
 
@@ -75,7 +81,7 @@ Described in CHANGELOG as the **first official PyPI release**, including:
 - Ops helpers (`gbpoint_ops`, `neighops`, `morphops`, `labelops`, `fdbops`)  
 - EBSD integration notes, expanded docs/workflows, large test additions  
 
-Post-releases on 1.1.0 (e.g. **`1.1.0.post5`**) exist on PyPI. The current source-tree version is **`1.2.0`**.
+Post-releases on 1.1.0 (up to **`1.1.0.post4`**) were published to TestPyPI only; the first PyPI release is `1.2.0`.
 
 ### [1.0.0] — development only
 
