@@ -76,7 +76,7 @@ import upxo
 print(upxo.__version__)
 ```
 
-Current development version is **`1.2.0`**. Details (what is in, what is still changing): [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version).
+Current development version is **`1.3.0`**. Details (what is in, what is still changing): [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version).
 
 For a full end-to-end validation, run [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) (see below).
 
