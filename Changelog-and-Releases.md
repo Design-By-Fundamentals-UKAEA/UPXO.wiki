@@ -39,6 +39,7 @@ Non-exhaustive; see `CHANGELOG.md` for the full list:
 
 - **Imports**: modules that failed to import in `1.3.0` (`FMSteels`, `ImageConfig`, `pdomain_2`, `polyxtal`, `edge2d`, `dataTypeHandlers`, `parswep`, `initialize`, two `ellipsoid_fit` scripts) import from the real package paths. Three demo-style modules no longer run code on import. Functions with no working replacement raise `NotImplementedError` with a message.
 - **FM steel 3D**: the transformation steps use the shipped `transform_shared.py`.
+- **Default output folder**: pipeline output goes to `<checkout>/data` in a source checkout and to `./data` under the working directory for a pip install, not into the Python environment.
 - **Dependencies**: `netlsd` is a core dependency; `setup.py` lists `statsmodels`.
 - **Removed**: `meshing/confMesh3d` (SurfaceNets), `meshing/pxtalmesh_01.py` and the `pygmsh` based `confMesh2d` class. No code in the library uses `trimesh`, `pygmsh` or `orix`. 3D conformal meshing is `meshing/gbconformant`.
 - **Tests**: an exhaustive import-integrity test and a test of the repaired paths.
