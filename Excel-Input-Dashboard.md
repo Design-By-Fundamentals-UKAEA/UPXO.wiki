@@ -187,7 +187,7 @@ print(gs.n)
 | FM steel hierarchy (PAG/blocks/KS) | `fm_steel_3d` API |
 | Twin host/TVF/thickness | `twinned_simple_3d` + EBSD |
 | Voronoi seed sampling | `gtess2d` / `gtess3d` constructors (Python), not this MCGS sheet |
-| Full conformal tet export options | `confMesh3d` / exporters |
+| Full conformal tet export options | `d3v2p0` / exporters |
 
 ---
 
