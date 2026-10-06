@@ -4,8 +4,8 @@
 
 ## System Requirements
 
-- **Python:** >= 3.13
-- **Operating System:** Windows *(tested by the development team)*. Linux and macOS are untested — community feedback welcome.
+- **Python:** >= 3.13 (3.14 also tested)
+- **Operating System:** Windows *(reference platform)*. CI runs the test suite on Linux x86_64. macOS was not run. Linux aarch64 (ARM) cannot install the `[mesh]` and `[all]` extras because `gmsh` has no wheel there.
 - **Recommended:** Use a virtual environment (conda, miniforge, or venv)
 
 ---
@@ -21,7 +21,7 @@
 | Specific extras | `pip install upxo[viz]`, `pip install upxo[mesh]`, etc. |
 | Developer install (editable) | `git clone https://github.com/Design-By-Fundamentals-UKAEA/UPXO.git && cd UPXO && pip install -e .` |
 
-See the [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) page for a full list of optional extras and what they provide.
+See the [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies) page for a full list of optional extras and what they provide, and the tested Python versions, platforms and dependency versions.
 
 ---
 
