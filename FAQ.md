@@ -8,13 +8,14 @@ Short answers to common install, runtime, and “why doesn’t this work?” que
 
 ### What Python version do I need?
 
-**Python ≥ 3.13** (`requires-python` in the package). Older 3.11/3.12 environments will not install a compatible wheel/sdist cleanly.
+**Python ≥ 3.13** (`requires-python` in the package). Python 3.14 is also tested. On 3.12 or older pip stops with "requires a different Python".
 
 ### Which OS is supported?
 
 - **Windows** is what the development team tests day to day (including full local pytest with PyVista/VTK).  
-- **Linux** is used for **CI** (Ubuntu, Python 3.13) without OpenGL/VTK-heavy paths.  
-- **macOS** is not systematically tested — feedback welcome.
+- **Linux x86_64** runs the test suite in **CI** (Ubuntu, Python 3.13) without OpenGL/VTK-heavy paths.  
+- **Linux aarch64 (ARM)**: `gmsh` has no wheel, so `pip install upxo[mesh]` and `upxo[all]` fail there. `pip install upxo`, `upxo[viz]` and `upxo[ebsd]` work.  
+- **macOS** was not run. Every dependency has a wheel for macOS arm64 and x86_64.
 
 The PyPI classifier says “OS Independent,” but treat **Windows as the reference platform**.
 
@@ -48,6 +49,18 @@ pip install -e .
 2. Confirm install: `python -c "import upxo; print(upxo.__version__)"`  
 3. If you use multiple envs (conda + venv + IDE), the notebook kernel may not match the shell where you `pip install`ed.  
 4. For editable installs, ensure you cloned the repo and installed from its root (`pip install -e .`).
+
+### Install fails with "No such file or directory" and a very long path (Windows)
+
+Windows limits paths to 260 characters unless long paths are enabled. A file inside the `jedi` dependency has a long name, so an environment whose `site-packages` path is about 150 characters or more fails. Create the environment in a shorter path (for example `C:\envs\upxo`) or enable Windows long paths.
+
+### Where do pipelines write their output?
+
+A pip-installed UPXO writes reports, raw exports and Abaqus files under `./data` in the working directory. A source checkout writes to `<checkout>/data`.
+
+### `netlsd` is built from source during the install
+
+`netlsd` is published only as a source distribution. pip builds it automatically. With `--no-build-isolation`, install `setuptools` first.
 
 ### Numba, SciPy, or wheel build errors on install
 
