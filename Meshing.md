@@ -45,11 +45,11 @@ An older, narrower predecessor, `meshing/mesher_2d.py`'s `mesh_mcgs2d` class, do
 
 ## 3D GB-conformant tetrahedra: `gbconformant.d3v2p0`
 
-**Current voxel-interface path** on `main` / `dev`. Package: `upxo.meshing.gbconformant.d3v2p0`.
+**Current voxel-interface path** on `main` / `dev`. Package: `upxo.meshing.gbconformant.d3v2p0`. Faster versions of the slow stages (Gmsh remeshes, validation, surface angle repair, tet meshing, smoothing, swaps), with the same functions plus `backend` / `n_workers`: `upxo.meshing.gbconformant.d3v2p1`.
 
 `mesh_voxels(labels, …)` splits each voxel into six tets on a shared diagonal, then Laplacian-smooths (optional quality optimisation). Later modules remesh shared interfaces in Gmsh, close RVE caps, generate conforming grain tets, and write partitioned C3D4 via `abaqus_export.export_tets_abaqus`.
 
-Full map, CLI, and stage table: **[GB-conformant 3D (d3v2p0)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D)**. Operator manual: `src/upxo/meshing/gbconformant/d3v2p0/README.md`.
+Full map, CLI, and stage table: **[GB-conformant 3D (d3v2p0, d3v2p1)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D)**. Operator manual: `src/upxo/meshing/gbconformant/d3v2p0/README.md`.
 
 This is independent of `confMesh3d` (below). Do not mix the two pipelines in one job.
 
