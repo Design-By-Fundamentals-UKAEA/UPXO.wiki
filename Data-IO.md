@@ -34,7 +34,7 @@ pxt = mcgs(input_dashboard='path/to/input_dashboard.xls')
 | `gather_user_inputs.load_uidata` | Read first sheet key/value pairs with **xlrd**, build typed UI blocks |
 | `uidata_mcgs_*.py` | Per-block parsers (grid, sim, characterisation, intervals, props, geom, mesh) |
 | `excel_commons.py` | Low-level `read_excel_range` / `write_array_to_excel` |
-| Templates | `src/upxo/interfaces/user_inputs/*.xls` (e.g. `input_dashboard.xls`, `demo_3d_*.xls`, `gschar*.xls` next to demos) |
+| Templates | `src/upxo/interfaces/user_inputs/*.xls` (e.g. `input_dashboard.xls`, `demo_3d_*.xls`) |
 
 **Libraries:** `xlrd` for classic `.xls` dashboards; `openpyxl` for `.xlsx` table I/O elsewhere.
 
@@ -150,7 +150,7 @@ gs.export_ctf(r'path/to/export_folder', 'synthetic_map')
 # Produces synthetic_map.ctf (path rules depend on pathFinding argument)
 ```
 
-Round-trip demo pattern (export CTF → `EBSDReader` / legacy `ebsd_data.load_ctf`) appears in demos under `demos/confMesh/` and `interfaces/defdap` docstrings.
+Round-trip demo pattern (export CTF → `EBSDReader` / legacy `ebsd_data.load_ctf`) appears in demos under [`confMesh/`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/tree/dev/confMesh) and `interfaces/defdap` docstrings.
 
 ---
 

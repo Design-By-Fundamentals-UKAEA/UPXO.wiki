@@ -78,8 +78,6 @@ tex = FCCTexture(
 | `spread` | Angular dispersion (°) about each ideal component |
 | Sample symmetry | Optional 180° RD/TD/ND rolling symmetries |
 
-Demos: `src/upxo/demos/texOps/fccRollModelTEX.ipynb` (and interactive variant).
-
 ---
 
 ## Assigning orientations to synthetic grains
@@ -117,8 +115,6 @@ plot_pole_figure_from_3d(lgi_3d, quats_dict, axis=2, pole_family='111', plot_typ
 | Plot types | Scatter, density (MUD-style) |
 | Crystal systems | Cubic, hexagonal, tetragonal, trigonal, orthorhombic, triclinic |
 | Extras | `plot_components`, `plot_variants` (texture / variant colouring) |
-
-Demo: `src/upxo/demos/viz/pole_figure_demo.ipynb`.
 
 ---
 
@@ -172,14 +168,6 @@ See [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki
 |---|---|
 | `tests/test_fcc.py` | `FCCTexture`, symmetry group sizes, volume fractions |
 | `tests/test_xphy.py` | `PoleFigure`, projections, symmetry operator counts |
-
-| Demos | Path |
-|---|---|
-| Rolling texture | `demos/texOps/` |
-| Pole figures | `demos/viz/pole_figure_demo.ipynb` |
-| EBSD explore | `demos/ebsdOps/` |
-| Twin crystallography | `demos/Twinned3D/` |
-| FM KS | `demos/FMSteel3D/` |
 
 ---
 

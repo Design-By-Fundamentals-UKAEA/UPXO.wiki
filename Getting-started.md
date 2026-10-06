@@ -78,61 +78,25 @@ print(upxo.__version__)
 
 Current development version is **`1.2.0`**. Details (what is in, what is still changing): [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version).
 
-For a full end-to-end validation, run `gschar1.ipynb` (see below).
+For a full end-to-end validation, run [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) (see below).
 
 ---
 
 ## Getting the Demo Notebooks
 
-Demo notebooks are not shipped with the pip package. To get them, clone the repository:
+Demo notebooks are not shipped with the pip package. They are in the separate [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) repository:
 
 ```bash
-git clone https://github.com/Design-By-Fundamentals-UKAEA/UPXO.git --depth=1
+git clone https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos.git
 ```
 
-Then navigate to `src/upxo/demos/` to find all notebooks organised by topic.
-
-> **Note:** A dedicated demo-only repository will be available soon for easier access without cloning the full codebase.
+Notebooks are organised by topic in its top-level folders. Published notebooks are listed on [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 ---
 
-## Start Here — Demo Notebooks
+## Start Here — Demo Notebook
 
-### 1. `gschar1.ipynb` — MCGS2D *(Start here)*
-
-**Location:** `src/upxo/demos/gschar/gschar1.ipynb` | [View on GitHub](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/src/upxo/demos/gschar/gschar1.ipynb)
-
-This notebook is the recommended starting point. It covers the complete 2D Monte Carlo Grain Structure (MCGS2D) workflow and also validates your UPXO installation.
-
-You will learn to:
-- Initiate and run a 2D MCGS simulation from the dashboard
-- Understand time slices (`gsid`/`tslice`) and grain structure evolution
-- Detect grains and understand state/grain division principles
-- Calculate primary shape metrics: area, aspect ratio, solidity, axis lengths
-- Access grain metadata and property tables (`pxt`, `pxt.gs[gsid]`, `lgi`, `prop`)
-- Visualise grain maps with labels
-
----
-
-### 2. `gschar2.ipynb` — MCGS3D
-
-**Location:** `src/upxo/demos/gschar/gschar2.ipynb` | [View on GitHub](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/src/upxo/demos/gschar/gschar2.ipynb)
-
-Introduces 3D Monte Carlo Grain Structure generation and characterisation.
-
-You will learn to:
-- Generate 3D grain structures and access the data structure
-- Calculate intercept grain size and morphological properties (voxel count, aspect ratio, solidity)
-- Study surface-to-subsurface morphological property relationships
-- Characterise a 2D slice of a 3D grain structure
-- Extract subsets and clean grain structures using erosion
-- Visualise 3D microstructures with pyvista
-
----
-
-## Python Script Demonstrations
-
-For applications that are difficult to explain step-by-step, UPXO includes Python script demonstrations. These are found under `src/upxo/scripts/` and are useful as testing grounds or templates for building your own UPXO workflows.
+[`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) runs a 2D Monte Carlo grain growth simulation, detects grains, characterises a temporal slice and plots it. It also checks that the installation works.
 
 ---
 
@@ -146,11 +110,11 @@ UPXO has an official YouTube channel with introductory videos and walkthroughs o
 
 ## Next Steps
 
-Once you have run `gschar1.ipynb` successfully, explore:
+Once you have run `monte_carlo_2d_01.ipynb` successfully, explore:
 
 - [Key Concepts](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Key-Concepts) — LFI, time slices, `pxt`, grain IDs, MCGS vs VTGS
 - [FAQ & Troubleshooting](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ) — install, dashboards, EBSD, meshing problems
-- [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) — full `demos/` catalogue by topic (2D conformal: start at `confMesh2d_gmsh.ipynb`)
+- [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) — published [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) notebooks (2D conformal: start at `confMesh2d_gmsh.ipynb`; 3D conformal: `tet_mesh_v2p1_A.ipynb`)
 - [Version](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Version) — current package version and what is still changing in this line
 - [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Excel-Input-Dashboard) — MCGS Excel control files
 - [2D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) — full MCGS2D and Voronoi workflows

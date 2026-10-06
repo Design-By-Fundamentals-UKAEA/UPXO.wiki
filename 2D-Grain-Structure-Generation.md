@@ -1,6 +1,6 @@
 # 2D Grain Structure Generation
 
-UPXO generates 2D polycrystalline grain structures by two independent routes: **Monte Carlo grain growth (MCGS2D)** and **Voronoi tessellation (VTGS2D)**. MCGS is physics-based and time-evolving; VTGS is geometry-based and instantaneous. Most users start with MCGS2D via `gschar1.ipynb`.
+UPXO generates 2D polycrystalline grain structures by two independent routes: **Monte Carlo grain growth (MCGS2D)** and **Voronoi tessellation (VTGS2D)**. MCGS is physics-based and time-evolving; VTGS is geometry-based and instantaneous. Most users start with MCGS2D via [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) in UPXO-demos.
 
 Dimensionality is not a separate class: the same `mcgs` class runs 2D or 3D according to the Excel dashboard (`dim`). This page covers 2D only. For 3D, see [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation).
 
@@ -58,7 +58,6 @@ Useful 2D examples include:
 | File | Typical use |
 |---|---|
 | `input_dashboard.xls` | Default template |
-| `gschar1.xls` (with demo notebook) | First-run characterisation pipeline |
 | `mcgs2d_100x100_m50_q10_mcalg201.xls` | Explicit 100×100, Q=10, alg 201 |
 | `input_dashboard_for_testing_50x50_alg202.xls` | Small test grid, alg 202 |
 | `a_01.xls` … `a_09.xls` | Additional study templates |
@@ -116,16 +115,9 @@ plt.show()
 
 See [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation) for property flags, neighbour graphs, and EBSD-oriented analysis.
 
-### Demo notebooks (MCGS2D)
+### Demo notebook (MCGS2D)
 
-| Notebook | Location | Role |
-|---|---|---|
-| **gschar1.ipynb** | `src/upxo/demos/gschar/` | **Recommended start** — full 2D MC + detect + morphology |
-| mcgs2d01.ipynb | `src/upxo/demos/gsgen/` | Compact generation example |
-| mcgs2d02 / 07 / 09 | `src/upxo/demos/gschar/` | Further 2D MC workflows |
-| gschar1a … gschar8a | `src/upxo/demos/gschar/` | Extended characterisation series |
-
-Pair `gschar1.ipynb` with `gschar1.xls` in the same folder (or point `input_dashboard` at a copy under `interfaces/user_inputs/`).
+[`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb): simulate, detect grains, characterise a temporal slice, plot. Other demos: [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 ### Parameter sweeping (MCGS ensembles)
 
@@ -271,13 +263,6 @@ Once built, a `gtess2d` instance exposes multi-instance geometry: `pxtals`, morp
 
 Use `instance=` consistently (1-based instance ids) when calling plot / neighbour / geometry-link methods.
 
-### Demo notebooks (VTGS2D)
-
-| Notebook | Location | Role |
-|---|---|---|
-| vtess2d01.ipynb | `src/upxo/demos/gsgen/` | Representative generation with `repr_prop` + PDS |
-| vtess2d06.ipynb | `src/upxo/demos/gsgen/` | Survey of `gtess2d` instantiation options |
-
 ---
 
 ## Choosing MCGS2D vs VTGS2D
@@ -290,7 +275,7 @@ Use `instance=` consistently (1-based instance ids) when calling plot / neighbou
 | Control of mean size | MCS duration + Q + algorithm | Seed spacing / `repr_prop` |
 | Ensemble | Multiple runs or parameter sweep | `n_instances` on one call |
 | FE mesh readiness | After detect + optional polygonise / mesh modules | Native cell geometry closer to conformal mesh workflows |
-| Best first step | `gschar1.ipynb` | `vtess2d01.ipynb` |
+| Best first step | [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) | `gtess2d.from_seed_points` |
 
 ---
 
@@ -321,7 +306,6 @@ Annotated end-to-end scripts also live in the Sphinx **Workflows** page of the A
 | `src/upxo/interfaces/user_inputs/` | Excel dashboards + `load_uidata` |
 | `src/upxo/parswep/mcgs2d_parameter_sweeping.py` | Multi-run MC parameter studies |
 | `src/upxo/repgen/repgen2dmcgs.py` | Rank MC slices vs reference |
-| `src/upxo/demos/gschar/`, `src/upxo/demos/gsgen/` | Runnable notebooks |
 
 ---
 
@@ -329,5 +313,5 @@ Annotated end-to-end scripts also live in the Sphinx **Workflows** page of the A
 
 - **2D algorithm hops** (`start_algo2d_with_hops`) — not implemented.
 - **`gtess2d.from_shapely_mulpolygon` / `from_geometry_link`** — stubs (`NotImplementedError`).
-- **Spatial temperature-gradient demos** under `demos/spatialGradients/` are experimental scripts (largely 3D-oriented), not a polished 2D public API.
+- **Spatial temperature-gradient demos** are experimental scripts (largely 3D-oriented), not a polished 2D public API.
 - Old wiki “Coming soon” items (parameter sweeping, spatial GS control) partially exist as modules/demos but are not the primary supported path for new users; prefer the MCGS dashboard and `gtess2d.from_seed_points` workflows above.

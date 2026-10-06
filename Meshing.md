@@ -29,7 +29,7 @@ After meshing:
 
 **Deprecated:** `confMesh2d` (pygmsh) still exists in the same file and emits `DeprecationWarning`. New code must use `confMesh2dGMSH` / `mesh_gs`.
 
-Tracked demos (`dev` / `main`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb`, `confMesh2d_compare_techniques.ipynb`, plus capability notebooks `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` under `src/upxo/demos/confMesh/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
+Tracked demos (`dev` / `main`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb`, `confMesh2d_compare_techniques.ipynb`, plus capability notebooks `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` under [`confMesh/`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/tree/dev/confMesh). See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 `meshing/elemOps.py` provides the shared element-level utilities both mesher classes use: aspect-ratio quality metrics, element connectivity and n-th-order neighbour queries, and distance-to-grain-boundary banding.
 
@@ -45,7 +45,7 @@ An older, narrower predecessor, `meshing/mesher_2d.py`'s `mesh_mcgs2d` class, do
 
 ## 3D GB-conformant tetrahedra: `gbconformant.d3v2p0`
 
-**Current voxel-interface path** on `main` / `dev`. Package: `upxo.meshing.gbconformant.d3v2p0`. Faster versions of the slow stages (Gmsh remeshes, validation, surface angle repair, tet meshing, smoothing, swaps), with the same functions plus `backend` / `n_workers`: `upxo.meshing.gbconformant.d3v2p1`.
+**Current voxel-interface path** on `main` / `dev`. Package: `upxo.meshing.gbconformant.d3v2p0`. Faster versions of the slow stages (Gmsh remeshes, validation, surface angle repair, tet meshing, smoothing, swaps), with the same functions plus `backend` / `n_workers`: `upxo.meshing.gbconformant.d3v2p1`. Demo notebook: [`confMesh/tet_mesh_v2p1_A.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/confMesh/tet_mesh_v2p1_A.ipynb) in [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos).
 
 `mesh_voxels(labels, …)` splits each voxel into six tets on a shared diagonal, then Laplacian-smooths (optional quality optimisation). Later modules remesh shared interfaces in Gmsh, close RVE caps, generate conforming grain tets, and write partitioned C3D4 via `abaqus_export.export_tets_abaqus`.
 

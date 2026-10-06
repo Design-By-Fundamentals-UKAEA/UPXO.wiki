@@ -132,7 +132,6 @@ There are **no published Eurofer97 / F82H / T91 calibrated presets** in the pack
 
 | Resource | Location |
 |---|---|
-| Reference notebooks | `fm_steel_3d_bas0.ipynb` (concise, full pipeline through mesh export/ensemble config), `fm_steel_3d_bas1.ipynb` (same span, annotated, + Quick-Demo Mode toggle), `block_level_01.ipynb` (older, block-level only) — all under `src/upxo/demos/FMSteel3D/` |
 | Example Abaqus trees | `data/ABQInputFiles/fm_steel_blk*/`, `data/FmSteels/` |
 | Morphology distribution tables | `data/distributions/fm_steel_*` |
 | Session JSON examples | `data/sessions/FM Steels/`, `data/FmSteels/.../sessions/` |
@@ -158,8 +157,7 @@ Multi-instance base generation for statistical FE campaigns (see multi-instance 
 |---|---|
 | `src/upxo/pxtal/fm_steel_3d/` | Pipeline, phases, mesh export, viz |
 | `src/upxo/pxtal/fm_steel_3d/phases_3d.py` | Phase IDs |
-| `src/upxo/pxtal/fm_steel_3d/steps/` | Thin per-stage wrapper functions for scripting/automating the pipeline outside the GUI or a notebook (`steps_start`, `steps_base_grain_structure`, `steps_cleaning`, `steps_transformations`, `steps_pag_clustering`, `steps_block_generation`, `steps_subblock_generation`, `steps_visualization`, `steps_raw_export`, `steps_mesh_export`, `steps_ensemble`); backs the `fm_steel_3d_bas0`/`bas1` notebooks and is importable directly (`from upxo.pxtal.fm_steel_3d.steps import steps_start`) since it ships inside the installed wheel |
-| `src/upxo/demos/FMSteel3D/` | Notebooks |
+| `src/upxo/pxtal/fm_steel_3d/steps/` | Thin per-stage wrapper functions for scripting/automating the pipeline outside the GUI or a notebook (`steps_start`, `steps_base_grain_structure`, `steps_cleaning`, `steps_transformations`, `steps_pag_clustering`, `steps_block_generation`, `steps_subblock_generation`, `steps_visualization`, `steps_raw_export`, `steps_mesh_export`, `steps_ensemble`); importable directly (`from upxo.pxtal.fm_steel_3d.steps import steps_start`) since it ships inside the installed wheel |
 | `src/upxo/ggrowth/mcgs.py` | MC base LGI |
 | `src/upxo/pxtal/vortess3d.py` | Voronoi base LGI |
 | `tests/fm_steel_3d/` | Backend / PAG tests |

@@ -14,7 +14,7 @@ boundaries.
                                                                                             └──────────────┘
 ```
 
-Demo notebook: `src/upxo/demos/ebsdOps/ebsd_to_abaqus_2d.ipynb`. Requires `pip install upxo[ebsd]`
+Requires `pip install upxo[ebsd]`
 (DefDAP) and `pip install upxo[mesh]` (Gmsh). No `.ctf`/`.crc` file is shipped in the
 repository — the notebook points at a local file path and will not run without one.
 
@@ -198,7 +198,6 @@ same caveat, as the 3D exporter.
 | `meshing/gsmesh2d.py` | `mesh_gs` orchestrator |
 | `meshing/conformal_mesher2d.py` | `confMesh2dGMSH`, the mesher class `mesh_gs` builds |
 | `meshing/writer_ABQ.py` | `export_confmesh2d_inp`, including `material_format='bunge_euler'` |
-| `demos/ebsdOps/ebsd_to_abaqus_2d.ipynb` | End-to-end demo notebook |
 | `tests/interfaces/defdap/test_ebsd_reader.py` | Synthetic-data tests for the two new `EBSDReader` methods |
 | `tests/meshing/test_writer_abq.py` | Synthetic-data tests for the `bunge_euler` material format |
 

@@ -207,7 +207,7 @@ Operations on a `Polygon2d`:
 
 An edit made through one grain is seen by the neighbouring grain that shares that boundary. The boundary stays gap-free and the total area of the structure is conserved.
 
-Boundary roughening is done by subdividing a segment and then displacing the new points with `edit_segment`. `poly2d03.ipynb` and `poly2d05.ipynb` do this. There is no single roughening call.
+Boundary roughening is done by subdividing a segment and then displacing the new points with `edit_segment`. There is no single roughening call.
 
 For a `NestedPolygon2d`, the outer boundary is `grain.host` and the holes are `grain.holes`; each is a `Polygon2d`, and edits are made on those.
 
@@ -221,7 +221,7 @@ Limits: 2D only.
 
 ## Demo notebooks
 
-Technique A and B notebooks are under `src/upxo/demos/confMesh/` (`git clone` required; not in the pip wheel). See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
+Technique A and B notebooks are in [`confMesh/`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/tree/dev/confMesh) of [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) (not in the pip wheel). See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
 | Notebook | Technique | Role |
 |---|---|---|
@@ -230,8 +230,6 @@ Technique A and B notebooks are under `src/upxo/demos/confMesh/` (`git clone` re
 | `confMesh2d_technique_b.ipynb` | B | Hybrid seeds → Voronoi manifold → Taubin smooth → `mesh_gs` |
 | `confMesh2d_compare_techniques.ipynb` | A and B | Same label image through both; geometry, mesh-quality, and timing tables |
 | `confMesh2d_islands_voids.ipynb` | — (mesh layer) | Island ELSET vs interior void, on hand-built polygons |
-
-The editable grain polygon notebooks are `poly2d01.ipynb` to `poly2d06.ipynb` under `src/upxo/demos/geom/`. See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks) for what each covers.
 
 ---
 

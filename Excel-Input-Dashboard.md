@@ -158,8 +158,6 @@ Under **`src/upxo/interfaces/user_inputs/`** (also packaged as data in installs 
 | `idash-rep_qual_*` | Representativeness sample/target pairs |
 | `ConformalMeshing2D.xlsx` | Meshing-related workbook (not the flat MCGS key/value path) |
 
-**Next to demos** (clone required): e.g. `src/upxo/demos/gschar/gschar1.xls`, `gschar2.xls`, `demos/gsgen/demo3d1.xls`, `demos/Twinned3D/twinned3d-1.xls`.
-
 ---
 
 ## Recommended editing workflow

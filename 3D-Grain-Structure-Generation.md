@@ -57,8 +57,7 @@ Dashboards are loaded by `upxo.interfaces.user_inputs.gather_user_inputs.load_ui
 | `demo_3d_01.xls` … `demo_3d_05.xls` | General 3D demos |
 | `demo_3d_06_20x20x20Q10M100.xls` | Small test domain |
 | `demo_3d_06_100x100x100Q16M100.xls` | Larger domain |
-| `gschar2.xls` (with notebook) | Characterisation entry path |
-| `demo3d1.xls` (under `demos/gsgen/`) | Generation notebook companion |
+| `demo3d1.xls` (under [`gsgen/`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/tree/dev/gsgen)) | Generation notebook companion |
 
 Key knobs: full 3D grid (`xmin…zinc`, `dim=3`), Q / state count, MCS and save intervals, Boltzmann / temperature settings, and **`mcalg`** for the 3D kernel.
 
@@ -87,17 +86,6 @@ Useful capabilities (see module docstring and demos):
 - Neighbours, ellipsoid fits, cleaning (`clean_gs_GMD_by_source_erosion_v*`)  
 - `export_vtk3d`, PyVista grid helpers, subdomain extraction  
 - Twin-host helpers used by the FCC pipeline  
-
-Recommended characterisation notebook: **`src/upxo/demos/gschar/gschar2.ipynb`**.
-
-### Demo notebooks (MCGS3D)
-
-| Notebook | Location | Role |
-|---|---|---|
-| **gschar2.ipynb** | `src/upxo/demos/gschar/` | **Recommended start** — 3D MC + char + viz |
-| gschar3d-1 / gschar3d-sssr-01 | `src/upxo/demos/gschar/` | 3D characterisation / surface–subsurface |
-| mcgs3d01.ipynb | `src/upxo/demos/gsgen/` | Compact generation |
-| mcgs3d04 / mcgs3d05 | `src/upxo/demos/gschar/` | Further 3D MC workflows |
 
 ### Related: 2D stack → 3D voxels
 
@@ -163,13 +151,6 @@ Important `from_seed_point_extrusion` knobs: `xbound`/`ybound`/`zbound`, `nsp`, 
 
 `gtess3d` documents hierarchical **gslevels** for features layered on a base Voronoi structure, e.g. `base`, `tw` (twins), `pap` / `pap.bl` / … (prior-austenite packet hierarchy), `base.bz`, `base.ppt`. Full hierarchical **generation** for steels and twins is implemented in the dedicated packages below; `gtess3d` is the geometric base / multi-feature container.
 
-### Demo notebooks (VTGS3D)
-
-| Notebook / script | Location |
-|---|---|
-| vtess3d01.ipynb, vtess3d02.ipynb | `src/upxo/demos/gsgen/` |
-| voro3d_01.py | `src/upxo/demos/gsgen/` |
-
 ---
 
 ## Hierarchical microstructures: Ferritic–Martensitic steels
@@ -231,12 +212,6 @@ fm_ori.plot_pag_map_pyvista()
 
 Crystallography and phase modelling (packets on {111} habit planes, KS variants, retained austenite) are described in detail on [Use Cases: FM Steels](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-FM-Steels).
 
-### Demo
-
-- `src/upxo/demos/FMSteel3D/fm_steel_3d_bas0.ipynb` — full pipeline walkthrough: MC base GS → PAG clustering → blocks → KS orientations → visualization → raw export → Abaqus mesh export → ensemble seed config
-- `src/upxo/demos/FMSteel3D/fm_steel_3d_bas1.ipynb` — same span, annotated, with a Quick-Demo Mode toggle for a faster first pass
-- `src/upxo/demos/FMSteel3D/block_level_01.ipynb` — older reference, stops at Block Generation
-
 ---
 
 ## Twinned FCC microstructures
@@ -283,23 +258,6 @@ Full twin insertion (`TwinGenerator3D.introduce_primary_twins(...)`) needs **EBS
 ### Steps automation package
 
 `src/upxo/pxtal/twinned_simple_3d/steps/` holds one thin wrapper module per pipeline stage (14 modules — `steps_start`, `steps_ebsd_analysis_1`, `steps_self_repr_1`, `steps_ebsd_analysis_2`, `steps_base_grain_structure_mc`, `steps_repr_assessment_qualification`, `steps_transformations`, `steps_host_allocation`, `steps_pre_twin_validation`, `steps_orientation_assignment`, `steps_twin_generation`, `steps_post_twin_validation`, `steps_distribution_viewer`, `steps_subsetting`, `steps_visualization_export`, plus `steps_temporal_slice_sweep` as an advanced-tier extension run at the end), mirroring the lettered "Parts" (A–O) of the Twinned FCC walkthrough notebooks. Each module exposes plain functions (e.g. `steps_start.open_pipeline_report`, `steps_host_allocation.allocate_hosts`, `steps_twin_generation.generate_twins`) that call the same `twinned_simple_3d` classes described above, for scripting/automating the pipeline outside a notebook. Importable directly: `from upxo.pxtal.twinned_simple_3d.steps import steps_start`. Backs all six `twinned_fcc_*` demo notebooks below.
-
-### Demos
-
-| Notebook | Location | Focus |
-|---|---|---|
-| twinned_fcc_bas0.ipynb | `src/upxo/demos/Twinned3D/` | Minimal walkthrough: full pipeline (EBSD → mesh export), reduced plotting |
-| twinned_fcc_bas1.ipynb | `src/upxo/demos/Twinned3D/` | Same scope as bas0, annotated with per-stage purpose notes and a `QUICK_DEMO` toggle |
-| twinned_fcc_int0.ipynb | `src/upxo/demos/Twinned3D/` | Full pipeline with validation diagnostics, result plots, host-allocation/twin-generation parameters as named variables |
-| twinned_fcc_int1.ipynb | `src/upxo/demos/Twinned3D/` | int0 plus grain-role property comparison (stratified by non-hosting/host/twin) and a results scorecard |
-| twinned_fcc_adv0.ipynb | `src/upxo/demos/Twinned3D/` | int1 plus extended tuning parameters (twin-thickness measurement, temporal-slice ranking tolerances, validation acceptance thresholds) |
-| twinned_fcc_adv1.ipynb | `src/upxo/demos/Twinned3D/` | adv0 plus orientation-assignment mapping optimization (best-of-N against an EBSD pole-figure reference) and a concluding temporal-slice sweep |
-| repOFHCCu3d_ebsdVf.1.0.ipynb | `src/upxo/demos/Twinned3D/` | Older, non-modular reference — EBSD-measured twin volume fraction |
-| repOFHCCu3d_probVf.1.0.ipynb | `src/upxo/demos/Twinned3D/` | Older, non-modular reference — probability-weighted TVF |
-| repgen3mcgs1 / repgen3mcgs2 | `src/upxo/demos/Twinned3D/` | MC host + repgen workflows |
-| mcgs3d02 (twins) | `src/upxo/demos/twins/` | MC-grown host + twins |
-
-Monte Carlo is the base-structure method covered by the `twinned_fcc_*` notebooks; the Voronoi and image-import base-structure paths are not covered there.
 
 Material context: [Use Cases: CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu).
 
@@ -351,7 +309,6 @@ Annotated scripts: Sphinx **Workflows** — https://design-by-fundamentals-ukaea
 | `src/upxo/pxtal/twinned_simple_3d/steps/` | Per-stage wrapper functions backing the `twinned_fcc_*` notebooks (see Twinned FCC section above) |
 | `src/upxo/ggrowth/make3d.py` | 2D-stack → voxel volume helper |
 | `src/upxo/interfaces/user_inputs/demo_3d_*.xls` | 3D MC dashboards |
-| `src/upxo/demos/gschar/`, `gsgen/`, `FMSteel3D/`, `Twinned3D/` | Runnable demos |
 | `src/upxo/repgen/repgen3dmcgs.py` | Rank 3D MC slices vs reference |
 
 ---
@@ -362,6 +319,6 @@ Annotated scripts: Sphinx **Workflows** — https://design-by-fundamentals-ukaea
 - **VTGS3D class** is `gtess3d`, not `Voronoi3D`.  
 - **3D algorithm hops** are not implemented as a usable path (`start_algo3d_with_hops` is called only if `algo_hop` is true, which the current `simulate()` path does not enable; only `start_algo3d_without_hops` exists).  
 - **`gtess3d.from_seed_point_random`** looks incomplete in source; use `from_seed_points` / `from_mpoint3d` / `from_seed_point_extrusion`.  
-- **Spatial temperature-gradient** scripts under `demos/spatialGradients/` are experimental, not a polished public 3D API.  
-- Twin physics steps require **real EBSD-derived** thickness/TVF targets for a faithful pipeline — see the Twinned3D notebooks rather than inventing numbers.  
+- **Spatial temperature-gradient** scripts are experimental, not a polished public 3D API.  
+- Twin physics steps require **real EBSD-derived** thickness/TVF targets for a faithful pipeline, not invented numbers.  
 - Old wiki “Coming soon” items (spatial gradients, multi-variant twins beyond Σ3, EBSD-guided hierarchical refinement) are **not** polished first-class APIs; prefer the four routes documented above.

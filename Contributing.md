@@ -38,7 +38,7 @@ pip install pytest
 ```
 
 - Package root is **`src/upxo/`** (`package-dir = {"" = "src"}` in `pyproject.toml`).  
-- Demos and many Excel templates live in the clone under `src/upxo/demos/` and `src/upxo/interfaces/user_inputs/`.  
+- Demos are in the separate [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) repository; Excel templates live in the clone under `src/upxo/interfaces/user_inputs/`.  
 - Reference OS for interactive work: **Windows**; CI is **Ubuntu** without full VTK/display support.
 
 ---

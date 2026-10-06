@@ -39,7 +39,7 @@ ps = parameter_sweep(use_default_values=False, study='gs_analysis')
 - Stage locks (`__GS_GEN_LOCK__`, characterisation, mesh export, rep-qual, …) start **locked** until validation/configuration opens them  
 - `__GENLOCK__` style behaviour: failed validation can block generation  
 
-This is infrastructure, not a one-line “run DOE” CLI. Expect to work from demos/scripts and the class methods in `mcgs2d_parameter_sweeping.py`. Related demos: `src/upxo/demos/algassess/`, `profiling/`.
+This is infrastructure, not a one-line “run DOE” CLI. Expect to work from the class methods in `mcgs2d_parameter_sweeping.py`.
 
 Also note: `mcgs(study='para_sweep')` exists as a study mode stub path on the main MC class — production single runs use `study='independent'` + dashboard.
 
@@ -68,7 +68,7 @@ job.makeImages(TemporalOrSimFolders='temporal')  # or 'sim'
 | **`sim`** | Folder per simulation; files = temporal slices |
 | **`temporal`** | Folder per time slice; files = realisations |
 
-Each realisation: `mcgs` → `simulate` → `detect_grains` → export `lfi` via `ArrExp2d`. Demo: `src/upxo/demos/surrMod/`.
+Each realisation: `mcgs` → `simulate` → `detect_grains` → export `lfi` via `ArrExp2d`.
 
 ---
 

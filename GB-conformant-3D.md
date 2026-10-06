@@ -12,6 +12,15 @@ Parent namespace: `upxo.meshing.gbconformant` (import a **child** package; the p
 
 ---
 
+## Demo notebook
+
+[`confMesh/tet_mesh_v2p1_A.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/confMesh/tet_mesh_v2p1_A.ipynb) in [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) runs 3D conformal tet meshing end to end with the `d3v2p1` stages: voxel cleanup, smoothed grain-boundary surfaces, a closed and validated surface complex, one tet mesh per grain, quality improvement and an Abaqus export, followed by element quality histograms and a clipped tet view.
+
+- Input: a 3D `.npy` array of integer grain IDs. Bundled sample: `confMesh/tetmesh3d_data/25x25x25/voronoi_50grains.npy` (25 × 25 × 25 voxels, 50-grain Voronoi).
+- Set `SAMPLE` (input file) and `RUN_DIR` (results folder) in the first code cell, then run the cells in order in a fresh kernel.
+
+---
+
 ## Minimal usage
 
 ```python

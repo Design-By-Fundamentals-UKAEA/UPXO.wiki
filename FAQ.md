@@ -72,7 +72,7 @@ If a dependency fails to build from source, prefer official wheels for your plat
 git clone https://github.com/Design-By-Fundamentals-UKAEA/UPXO.git --depth=1
 ```
 
-Notebooks live under `src/upxo/demos/` (e.g. `gschar/gschar1.ipynb`). Start there after install — see [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started).
+Notebooks are in the separate [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) repository (e.g. [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb)). Start there after install — see [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started).
 
 ### Excel dashboard file not found / `xlrd` errors
 
@@ -88,7 +88,7 @@ pxt = mcgs(input_dashboard=r'C:\full\path\to\input_dashboard.xls')
 
 ### Demo dashboard next to a notebook
 
-Many notebooks pair with a local `.xls` (e.g. `gschar1.xls` beside `gschar1.ipynb`). Open the notebook from that folder or set `input_dashboard` to the full path of that file.
+Some notebooks pair with a local `.xls` dashboard. Open the notebook from that folder or set `input_dashboard` to the full path of that file.
 
 ---
 
@@ -191,7 +191,7 @@ Correct entry: **`FMSteel3DBase`** (chainable pipeline). See [FM Steels](https:/
 
 ### Twin generation needs EBSD targets
 
-Full twin insertion (`introduce_primary_twins`, etc.) is meant to be driven by **measured** twin thickness / volume fraction (and related) targets from EBSD workflows — not arbitrary placeholders. Use demos under `src/upxo/demos/Twinned3D/`. See [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu).
+Full twin insertion (`introduce_primary_twins`, etc.) is meant to be driven by **measured** twin thickness / volume fraction (and related) targets from EBSD workflows — not arbitrary placeholders. Use demos under. See [CuCrZr & OFHC-Cu](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Use-Cases-CuCrZr-OFHC-Cu).
 
 ### No calibrated Eurofer / OFHC parameter packs
 

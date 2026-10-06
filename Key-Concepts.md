@@ -15,7 +15,7 @@ This page defines the core ideas and data structures used throughout UPXO. Read 
 
 **VTGS** — Seed points are placed in a domain; every location belongs to the nearest seed. Grains are convex (straight boundaries in 2D, planar facets in 3D). Classes: `gtess2d`, `gtess3d`.
 
-Most new users start with **MCGS2D** and `gschar1.ipynb`. Details: [2D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) / [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation).
+Most new users start with **MCGS2D** and [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb). Details: [2D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Generation) / [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation).
 
 ---
 

@@ -100,7 +100,7 @@ These modules construct EBSD/plotting objects that are expensive or environment-
 
 ### The original 2D MCGS (Excel-driven) pipeline is only smoke-tested
 
-The `mcgs()` → `simulate()` → `detect_grains()` → `char_morph_2d()` workflow requires an Excel dashboard file and significant compute time. `repgen2dmcgs`'s own tests check API surface only (see above), not behavioral output. This is validated through the demo notebooks (`gschar1.ipynb`, `gschar2.ipynb`) rather than pytest. The FM Steel 3D pipeline has integration test coverage; this older 2D pipeline does not.
+The `mcgs()` → `simulate()` → `detect_grains()` → `char_morph_2d()` workflow requires an Excel dashboard file and significant compute time. `repgen2dmcgs`'s own tests check API surface only (see above), not behavioral output. This is validated by running the workflow (e.g. [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) in UPXO-demos) rather than pytest. The FM Steel 3D pipeline has integration test coverage; this older 2D pipeline does not.
 
 ### No mesh export / FE-interface tests
 

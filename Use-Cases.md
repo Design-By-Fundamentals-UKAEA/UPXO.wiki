@@ -42,9 +42,9 @@ These are **not** separate alloy packages; they are how you typically use the to
 
 | Goal | Start here |
 |---|---|
-| First install / MCGS smoke test | [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) → `gschar1.ipynb` / `gschar2.ipynb` |
-| Interactive copper + twins | `twinned_simple_3d` API or `src/upxo/demos/Twinned3D/twinned_fcc_bas0.ipynb` |
-| Interactive FM hierarchy | `fm_steel_3d` API or `src/upxo/demos/FMSteel3D/fm_steel_3d_bas0.ipynb` |
+| First install / MCGS smoke test | [Getting Started](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Getting-started) → [`gsgen/monte_carlo_2d_01.ipynb`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/blob/dev/gsgen/monte_carlo_2d_01.ipynb) |
+| Interactive copper + twins | `twinned_simple_3d` API |
+| Interactive FM hierarchy | `fm_steel_3d` API |
 | Scripted 3D base only | [3D Grain Structure Generation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/3D-Grain-Structure-Generation) |
 | Mesh + Abaqus without alloy hierarchy | [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing) + [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) |
 

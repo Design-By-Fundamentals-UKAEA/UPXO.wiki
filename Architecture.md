@@ -134,7 +134,7 @@ See [Texture & Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/
 | Path | Role |
 |---|---|
 | `viz/` | `gsviz`, `gbviz`, `meshviz`, `ebsdviz`, `vizDistr`, … |
-| `demos/` | Teaching and pipeline notebooks (not in pip wheel) |
+| [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) | Teaching and pipeline notebooks (not in pip wheel) |
 | `scripts/`, `tutorials/` | Extra examples (dev-oriented) |
 
 ### Infrastructure

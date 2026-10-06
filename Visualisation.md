@@ -100,7 +100,7 @@ Raw MC spin field (before labelling) is usually plotted with matplotlib on `pxt.
 | `viz_clip_plane` | Interactive clip plane |
 | `viz_mesh_slice` / `viz_mesh_slice_ortho` | Mesh slice / orthogonal slices |
 
-MCGS3D objects also expose VTK export (`export_vtk3d` on `mcgs3_grain_structure`) and PyVista grids used in demos such as `gschar2.ipynb` and `demos/viz/mcgs3d03.ipynb`.
+MCGS3D objects also expose VTK export (`export_vtk3d` on `mcgs3_grain_structure`) and PyVista grids.
 
 ---
 
@@ -217,8 +217,6 @@ plt.show()
 
 Also available: `plot_components(...)` (texture component overlays), `plot_variants(...)` (e.g. KS / twin-variant colouring). Crystal symmetries: cubic, hexagonal, tetragonal, trigonal, orthorhombic, triclinic. Sample symmetry helpers live in the same module.
 
-Demo: `src/upxo/demos/viz/pole_figure_demo.ipynb`. Production use alongside EBSD texture: Twinned3D notebooks under `src/upxo/demos/Twinned3D/`.
-
 ---
 
 ## FE mesh visualisation (`meshviz`)
@@ -251,7 +249,7 @@ On chain objects such as `FMSteel3DWithOrientations` (wrappers around `fm_steel_
 - `plot_pag_ks_verification_v1` — KS consistency for a PAG  
 - `plot_distribution` — simple histogram helper  
 
-`GrainStructureViz3D.lfi_to_polydata` accepts a `jupyter_backend` kwarg (e.g. `'trame'`) to embed an interactive, rotatable PyVista widget directly in a notebook cell instead of opening a blocking native window; `GrainStructureViz3D.build_distinguishable_cmap(n_ids)` builds a shuffled large-N colormap so per-feature ID coloring stays visually distinguishable past `tab20`'s 20-color limit (a fixed small palette otherwise makes hundreds of features — e.g. martensitic blocks — collapse into a handful of indistinguishable colors). Both are exercised by `fm_steel_3d/steps/steps_visualization.py` and the `fm_steel_3d_bas0`/`bas1` demo notebooks.
+`GrainStructureViz3D.lfi_to_polydata` accepts a `jupyter_backend` kwarg (e.g. `'trame'`) to embed an interactive, rotatable PyVista widget directly in a notebook cell instead of opening a blocking native window; `GrainStructureViz3D.build_distinguishable_cmap(n_ids)` builds a shuffled large-N colormap so per-feature ID coloring stays visually distinguishable past `tab20`'s 20-color limit (a fixed small palette otherwise makes hundreds of features — e.g. martensitic blocks — collapse into a handful of indistinguishable colors). Both are exercised by `fm_steel_3d/steps/steps_visualization.py`.
 
 Worker modules: `GrainStructureViz3D`, `OrientationViz3D`, `DataViz3D` (PAG size, blocks/packet, misorientation distributions, mprop correlations).
 
@@ -277,18 +275,6 @@ Worker modules: `GrainStructureViz3D`, `OrientationViz3D`, `DataViz3D` (PAG size
 Details: [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies).
 
 ---
-
-## Demo notebooks
-
-| Notebook | Location | Focus |
-|---|---|---|
-| viz1.ipynb | `src/upxo/demos/viz/` | General viz entry |
-| mcgs3d03.ipynb | `src/upxo/demos/viz/` | 3D MC structure viz |
-| pole_figure_demo.ipynb | `src/upxo/demos/viz/` | Pole figures |
-| gschar1 / gschar2 | `src/upxo/demos/gschar/` | 2D/3D maps after characterisation |
-| FMSteel3D / Twinned3D demos | `src/upxo/demos/` | Hierarchy IPF, twin roles, EBSD comparisons |
-
-Sphinx **Workflows** (Part 5): https://design-by-fundamentals-ukaea.github.io/UPXO/workflows.html
 
 ---
 

@@ -143,13 +143,13 @@ Do not set `mcalg` to these names expecting the stock `mcgs.simulate()` path to 
 
 | Goal | Suggestion |
 |---|---|
-| First 2D tutorial | Match the demo dashboard (`gschar1.xls` / templates) — often 200/201/202 family |
+| First 2D tutorial | Match the demo dashboard (templates) — often 200/201/202 family |
 | Fast 2D smoke test | Small grid + **202** test sheet |
 | NLM-weighted baseline 2D | **200** |
 | 2D with `rsfso` knob | **201** |
-| First 3D tutorial | Match `demo_3d_*.xls` / `gschar2.xls` `mcalg` |
+| First 3D tutorial | Match `demo_3d_*.xls` `mcalg` |
 | 3D with `rsfso` | **302.0** |
-| Algorithm sensitivity study | [Parameter sweep](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Parameter-Sweep-and-Ensembles) + demos under `demos/algassess/`, `profiling/` |
+| Algorithm sensitivity study | [Parameter sweep](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Parameter-Sweep-and-Ensembles) |
 
 There is **no** automatic “best algorithm” ranking in UPXO — compare kinetics and morphology against your EBSD/target metrics.
 
@@ -179,7 +179,6 @@ See [Excel Input Dashboard](https://github.com/Design-By-Fundamentals-UKAEA/UPXO
 | `algorithms/alg200.py` … `alg202.py` | Active 2D kernels |
 | `algorithms/alg300a.py` … `alg302.py` | Active 3D kernels |
 | `pxtal/mcgs2_temporal_slice.py` / `mcgs3_temporal_slice.py` | Time-slice GS objects written by kernels |
-| `demos/algassess/`, `demos/profiling/` | Comparative / performance notebooks |
 | `tests/` | Limited direct kernel coverage — most tests hit pipelines above MC |
 
 ---
