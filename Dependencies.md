@@ -25,6 +25,8 @@ These are installed automatically with `pip install upxo`:
 | `openpyxl` | >=3.1.0 | Read/write `.xlsx` Excel files |
 | `ipywidgets` | >=8.0.0 | Interactive Jupyter notebook widgets |
 | `Pillow` | >=10.0.0 | Raw pixel-mode image export in `ArrExp2d.save` (`interfaces/io/expop.py`) |
+| `statsmodels` | >=0.14.0 | Autocorrelation functions in `statops/stattests.py` |
+| `netlsd` | >=1.0.2 | Heat-kernel graph similarity (`nlsd`) in the representativeness assessment |
 
 ---
 
