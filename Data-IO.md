@@ -214,16 +214,6 @@ export_tets_abaqus(mesh, directory)  # partitioned C3D4, grn_<id> ELSETs
 
 Details: [GB-conformant 3D](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D).
 
-**SurfaceNets (`confMesh3d`)** — after surface nets → gmsh tets:
-
-```python
-from upxo.meshing.confMesh3d import export_conformal_mesh
-
-export_conformal_mesh(gmsh_result, all_quats, voxel_size=1.0)
-```
-
-Same partitioned `.inp` convention as the twin exporter. Hub: [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing).
-
 ### 4. Other Abaqus-related code
 
 | Location | Status / role |
@@ -265,8 +255,7 @@ MATLAB helper scripts (misorientation lookup tables, mesh notes) live under `int
 | Out | Images | `ArrExp2d` (png/jpg/tif) |
 | Out | CTF | `gs.export_ctf` / `export_data.ctf` |
 | Out | VTK/VTI | `ArrExp2d`, `export_vtk*`, `pvgrid.save` |
-| Out | Abaqus `.inp` | Twin / FM / `d3v2p0` / `confMesh3d` exporters |
-| Out | meshio formats | Optional branch of conformal export |
+| Out | Abaqus `.inp` | Twin / FM / `d3v2p0` exporters |
 
 ---
 
@@ -286,7 +275,6 @@ MATLAB helper scripts (misorientation lookup tables, mesh notes) live under `int
 | `pxtal/twinned_simple_3d/abaqus_exporter_3d.py` | Twin Abaqus export |
 | `pxtal/fm_steel_3d/mesh_exporter_3d.py` | FM steel Abaqus export |
 | `meshing/gbconformant/d3v2p0/abaqus_export.py` | Voxel-interface tets → partitioned C3D4 |
-| `meshing/confMesh3d/export.py` | SurfaceNets conformal tet → Abaqus (+ meshio) |
 | `meshing/writer_ABQ.py`, `mesher_2d.py` | Lower-level / 2D mesh INP |
 | `surrModelOps/SModelJobs.py` | Batch LFI dump for surrogate training data |
 
