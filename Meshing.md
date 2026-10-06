@@ -27,7 +27,6 @@ After meshing:
 
 `mesh_gs(method='non_conformal')` raises `NotImplementedError` — the orchestrator only routes to the conformal backend. Non-conformal meshing exists (below) but isn't wired into this unified function yet.
 
-**Deprecated:** `confMesh2d` (pygmsh) still exists in the same file and emits `DeprecationWarning`. New code must use `confMesh2dGMSH` / `mesh_gs`.
 
 Tracked demos (`dev` / `main`): `confMesh2d_gmsh.ipynb` (canonical), `confMesh2d_export.ipynb`, `confMesh2d_mcgs.ipynb`, `confMesh2d_geometrify.ipynb`, `confMesh2d_technique_b.ipynb`, `confMesh2d_compare_techniques.ipynb`, plus capability notebooks `confMesh2d_tri_vs_quad`, `confMesh2d_islands_voids`, `confMesh2d_voronoi`, `confMesh2d_size_field`, `confMesh2d_quadratic`, `confMesh2d_quality`, `confMesh2d_nsets` under [`confMesh/`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos/tree/dev/confMesh). See [Demo Notebooks](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Demo-Notebooks).
 
@@ -51,29 +50,13 @@ An older, narrower predecessor, `meshing/mesher_2d.py`'s `mesh_mcgs2d` class, do
 
 Full map, CLI, and stage table: **[GB-conformant 3D (d3v2p0, d3v2p1)](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/GB-conformant-3D)**. Operator manual: `src/upxo/meshing/gbconformant/d3v2p0/README.md`.
 
-This is independent of `confMesh3d` (below). Do not mix the two pipelines in one job.
-
----
-
-## 3D SurfaceNets tetrahedral meshing: `meshing/confMesh3d/`
-
-Takes a labelled voxel array and produces a conformant tetrahedral mesh, in five stages:
-
-1. **`surface_nets.py`** — `run_surface_nets(lgi, voxel_size, config)` extracts a multi-label boundary surface from the voxel array using VTK's `vtkSurfaceNets3D`. The array is padded with a wall label on all six faces first, so the outer RVE boundary is captured as a surface too; wall-adjacent points are then snapped back onto the exact RVE face planes to undo smoothing overshoot. `apply_volume_correction()` iteratively displaces surface normals to conserve each grain's voxel-count volume.
-2. **`complex_builder.py`** — `build_conformal_surface_complex(...)` triangulates the surface output and welds shared vertices into one global vertex table (tolerance-based). Triangles are grouped by which grain pair they separate. The result is a `ConformalSurfaceComplex`: a shared-vertex triangle mesh with per-triangle grain-adjacency metadata, not a full simplicial complex with typed edge/vertex cells.
-3. **`validation.py`** — `validate_surface_complex(...)` checks the surface complex before tetrahedralization: zero-area triangles, watertightness (via `trimesh`, with automatic winding repair), RVE-bounds violations, and volume conservation against the voxel count. This runs before meshing, not as a post-mesh element-quality check.
-4. **`volume_mesh.py`** — `generate_conformal_tet_mesh(...)` builds a gmsh discrete-entity model directly from the surface complex (vertices and triangles added by hand via `addElementsByType`, not reconstructed from a B-rep), assembles a signed volume per grain, and calls `gmsh.model.mesh.generate(3)`. No tetgen is used anywhere in this pipeline — tetrahedralization goes entirely through gmsh. Output is linear (`C3D4`) or quadratic (`C3D10`) tets, selected via config.
-5. **`export.py`** — `export_conformal_mesh(...)` writes a partitioned Abaqus `.inp` file set: nodes, elements, per-grain element sets, twin-role element sets, RVE-face node sets, one material per grain (Bunge-Euler angles from quaternion orientation), and section assignments. Two of the written files, interactions and steps/output definitions, are stubs — `export.py` writes them with an explicit runtime warning that the export is not simulation-ready without manual edits for periodic BCs, tie constraints, contact, and step/BC/output definitions. `ExportConfig.extra_formats` can additionally route through `meshio.write()` for `vtk`/`xdmf`/`vtu`.
-
-Every stage's parameters (mesh-size bounds, weld tolerance, volume tolerance, gmsh algorithm choice, element order, export format) are dataclasses in `config.py`.
-
 ---
 
 ## Output formats
 
-- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Linear CPS3/CPS4 or CPE3/CPE4; quadratic **CPS6/CPE6** (6-node tri) and **CPS8/CPE8** (8-node quad) from connectivity width. Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D voxel-interface path: `gbconformant.d3v2p0.abaqus_export.export_tets_abaqus`. 3D SurfaceNets path: `confMesh3d/export.py`.
-- **Gmsh `.msh`** — functional and documented for the 2D path (`confMesh2dGMSH.femesh_gmsh(..., formats=['msh', ...])`, a direct `gmsh.write()` call). For 3D, `ExportConfig.extra_formats` falls through to `meshio.write()` for an unrecognised extension like `'msh'`, but this is not a dedicated, tested code path the way `vtk`/`xdmf`/`vtu` are.
-- **VTK / VTU / XDMF** — via `pyvista`/`meshio`, documented and used for both 2D visualisation output and 3D `extra_formats` export.
+- **Abaqus `.inp`** — 2D conformal via `confMesh2dGMSH.export_abaqus_inp` / `writer_ABQ.export_confmesh2d_inp` (keyword file with ELSETs/NSETs). Linear CPS3/CPS4 or CPE3/CPE4; quadratic **CPS6/CPE6** (6-node tri) and **CPS8/CPE8** (8-node quad) from connectivity width. Native Gmsh formats remain available through `femesh_gmsh(..., formats=['msh', 'vtk', ...])`. 3D voxel-interface path: `gbconformant.d3v2p0.abaqus_export.export_tets_abaqus`.
+- **Gmsh `.msh`** — functional and documented for the 2D path (`confMesh2dGMSH.femesh_gmsh(..., formats=['msh', ...])`, a direct `gmsh.write()` call).
+- **VTK / VTU / XDMF** — via `pyvista`, used for 2D visualisation output.
 
 For a purpose-built, non-conformal, voxel-per-element Abaqus export tied to the twinned FCC pipeline specifically (rather than the general `meshing/` package), see `AbaqusExporter3D` on the [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO) page.
 
@@ -81,12 +64,12 @@ For a purpose-built, non-conformal, voxel-per-element Abaqus export tied to the 
 
 ## Legacy pieces
 
-`meshing/pxtalmesh_01.py`'s `geo_pxtal_mesh` is the `pygmsh`-based mesher `confMesh2d.femesh_pygmsh()` calls internally — part of the deprecated path, not the current default. `meshing/writer_ABQ.py` now also owns **`export_confmesh2d_inp`** (2D conformal INP) plus `write_elset` / `write_nset`. 3D partitioned INP: `d3v2p0.abaqus_export` (voxel-interface) and `confMesh3d/export.py` (SurfaceNets).
+`meshing/writer_ABQ.py` owns **`export_confmesh2d_inp`** (2D conformal INP) plus `write_elset` / `write_nset`. 3D partitioned INP: `d3v2p0.abaqus_export`.
 
 ---
 
 ## Not implemented
 
-Periodic boundary condition mesh generation does not exist. The only trace of it is the stub warning in `confMesh3d/export.py`'s interactions file — no periodic node-pairing, mesh conformity enforcement across periodic faces, or constraint-equation generation exists anywhere in `meshing/`.
+Periodic boundary condition mesh generation does not exist. No periodic node-pairing, mesh conformity enforcement across periodic faces, or constraint-equation generation exists anywhere in `meshing/`.
 
 `interfaces/damask/` and `interfaces/moose/` are empty packages (an `__init__.py` each, no code). `interfaces/abaqus/upxo_aba.py` is a standalone Abaqus/CAE script, run inside Abaqus itself against exported Voronoi tessellation coordinate files, using Abaqus's own native face partitioning — it does not import from or consume mesh objects produced by `meshing/`.
