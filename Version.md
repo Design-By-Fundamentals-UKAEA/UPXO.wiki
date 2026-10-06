@@ -44,6 +44,8 @@ High-level only. Details live in `CHANGELOG.md`.
 | **Imports** | Every module of the package imports in a fresh interpreter, and none prints output on import. Functions whose replacement does not exist raise `NotImplementedError` with a message. |
 | **Dependencies** | `netlsd` is a core dependency. `setup.py` lists `statsmodels`. |
 | **FM steel 3D** | The transformation steps use `pxtal/fm_steel_3d/transform_shared.py`. |
+| **Output folder** | Pipeline output goes to `<checkout>/data` or `./data` under the working directory, not into the Python environment. |
+| **Tested environments** | Python 3.13 and 3.14, platform wheel availability, dependency versions from the declared minimum to the newest: [Dependencies](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Dependencies). |
 | **Removed** | `meshing/confMesh3d` and `meshing/pxtalmesh_01.py`. 3D conformal meshing is `meshing/gbconformant` (`d3v2p0`, `d3v2p1`). No code in the library uses `trimesh`, `pygmsh` or `orix`. |
 | **Tests** | `tests/test_import_integrity.py`, `tests/test_repaired_legacy_paths.py`. |
 
