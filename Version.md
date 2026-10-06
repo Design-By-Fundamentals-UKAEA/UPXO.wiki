@@ -1,37 +1,51 @@
 # Version
 
-**Current version: `1.3.0`**
+**Current version: `1.3.1`**
 
-`1.3.0` is released — live on PyPI (2026-10-06). This page is a **working snapshot** for tracking further 1.3.x changes as they land; it is not a substitute for the release notes. Versions before `1.3.0` are not maintained.
+`1.3.1` is released — live on PyPI (2026-10-06). This page is a **working snapshot** for tracking further 1.3.x changes as they land; it is not a substitute for the release notes. Versions before `1.3.1` are not maintained.
 
 | Source of truth | Where |
 |---|---|
 | Version string | `pyproject.toml` → `project.version`; installed package: `upxo.__version__` |
 | Release narrative | [`CHANGELOG.md`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/dev/CHANGELOG.md) · [Changelog & Releases](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Changelog-and-Releases) |
-| Code line | Git branch **`dev`**, tag **`v1.3.0`** (further 1.3.x commits land on `dev` after the tag) |
+| Code line | Git branch **`dev`**, tag **`v1.3.1`** (further 1.3.x commits land on `dev` after the tag) |
 | PyPI | https://pypi.org/project/upxo/ |
 | Demo notebooks | [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos) (not in the pip package) |
 
 ```python
 import upxo
-print(upxo.__version__)   # e.g. 1.3.0
+print(upxo.__version__)   # e.g. 1.3.1
 ```
 
 ```bash
-pip install upxo==1.3.0
+pip install upxo==1.3.1
 # with Gmsh for conformal meshing:
-pip install "upxo[mesh]==1.3.0"
+pip install "upxo[mesh]==1.3.1"
 # or, for the current development tree:
 pip install -e ".[mesh]"
 ```
 
 ---
 
-## Status of 1.3.0
+## Status of 1.3.1
 
-`1.3.0` is a **minor** release: new backward-compatible capability on top of `1.2.x`. Tag `v1.3.0` was released to PyPI on 2026-10-06.
+`1.3.1` is a **patch** release on top of `1.3.0`: import and packaging fixes. Tag `v1.3.1` was released to PyPI on 2026-10-06.
 
 Python requirement remains **≥ 3.13**. Optional extra `[mesh]` is `tetgen` + `gmsh>=4.13` (`pyvoro` is no longer included). Demo notebooks are no longer part of the UPXO repository; they are in [UPXO-demos](https://github.com/Design-By-Fundamentals-UKAEA/UPXO-demos).
+
+---
+
+## Already in 1.3.1
+
+High-level only. Details live in `CHANGELOG.md`.
+
+| Area | What landed |
+|---|---|
+| **Imports** | Every module of the package imports in a fresh interpreter, and none prints output on import. Functions whose replacement does not exist raise `NotImplementedError` with a message. |
+| **Dependencies** | `netlsd` is a core dependency. `setup.py` lists `statsmodels`. |
+| **FM steel 3D** | The transformation steps use `pxtal/fm_steel_3d/transform_shared.py`. |
+| **Removed** | `meshing/confMesh3d` and `meshing/pxtalmesh_01.py`. 3D conformal meshing is `meshing/gbconformant` (`d3v2p0`, `d3v2p1`). No code in the library uses `trimesh`, `pygmsh` or `orix`. |
+| **Tests** | `tests/test_import_integrity.py`, `tests/test_repaired_legacy_paths.py`. |
 
 ---
 
