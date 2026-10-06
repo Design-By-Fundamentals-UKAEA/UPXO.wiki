@@ -6,8 +6,6 @@ Voxel labelled-feature image (LFI) → shared grain-boundary surfaces → option
 **On `main` / `dev` from** `2fea4a9`.  
 **Operator manual:** [`src/upxo/meshing/gbconformant/d3v2p0/README.md`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/blob/main/src/upxo/meshing/gbconformant/d3v2p0/README.md)
 
-This is **not** the SurfaceNets pipeline in [`meshing/confMesh3d`](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing). `d3v2p0` starts from a consistent voxel-to-tet split and then remeshes interfaces. `confMesh3d` extracts a SurfaceNets complex and tets that.
-
 Parent namespace: `upxo.meshing.gbconformant` (import a **child** package; the parent loads no Gmsh/plot backends).
 
 ---
@@ -158,7 +156,7 @@ On Windows, scripts that use `d3v2p1` with worker processes need an `if __name__
 
 `export_tets_abaqus` writes a **master deck plus includes**: nodes, tet connectivity, grain sets. Array indices become 1-based. Default set names `grn_<grain_id>`. It checks connectivity, positive volumes, quality arrays, and grain coverage. **No** `*Material`, loads, or steps — replace before a real job.
 
-SurfaceNets / twin / FM exporters are separate: [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO).
+Twin / FM exporters are separate: [Data I/O](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Data-IO).
 
 ---
 
