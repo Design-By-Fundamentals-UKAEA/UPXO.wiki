@@ -5,7 +5,7 @@
 ## System Requirements
 
 - **Python:** >= 3.13 (3.14 also tested)
-- **Operating System:** Windows *(reference platform)*. CI runs the test suite on Linux x86_64. macOS was not run. Linux aarch64 (ARM) cannot install the `[mesh]` and `[all]` extras because `gmsh` has no wheel there.
+- **Operating System:** Windows *(reference platform)*. CI runs the test suite on Linux x86_64. macOS was not run. Linux aarch64 (ARM) cannot install the `[mesh]` and `[all]` extras because `gmsh` has no wheel there. On Linux, `gmsh` also needs system libraries (`libglu1-mesa` and others); see [FAQ](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/FAQ).
 - **Recommended:** Use a virtual environment (conda, miniforge, or venv)
 
 ---
