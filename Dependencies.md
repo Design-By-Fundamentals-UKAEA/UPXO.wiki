@@ -104,6 +104,13 @@ Each route gave a clean `pip check` and passing import and meshing checks: wheel
 
 ### Notes
 
+- On Linux, `gmsh` (extras `[mesh]` and `[all]`) needs system libraries that pip does not install. Without them `import gmsh` fails with `libGLU.so.1: cannot open shared object file`. On Debian or Ubuntu:
+
+  ```bash
+  sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
+  ```
+
+  On Fedora or RHEL: `sudo dnf install -y mesa-libGLU libXcursor libXinerama libXft`.
 - `netlsd` is published as a source distribution only. pip builds it during the install. With `--no-build-isolation`, `setuptools` must already be present.
 - On Windows with long paths disabled, an environment whose `site-packages` path is about 150 characters or more fails to install. A file inside the `jedi` dependency has a long name. Create the environment in a shorter path or enable long paths.
 - A pip-installed UPXO writes pipeline output (reports, raw exports, Abaqus files) under `./data` in the working directory. A source checkout writes to `<checkout>/data`. Nothing is written inside the Python environment.
