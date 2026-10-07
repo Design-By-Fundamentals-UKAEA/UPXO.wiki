@@ -54,6 +54,16 @@ pip install -e .
 
 Windows limits paths to 260 characters unless long paths are enabled. A file inside the `jedi` dependency has a long name, so an environment whose `site-packages` path is about 150 characters or more fails. Create the environment in a shorter path (for example `C:\envs\upxo`) or enable Windows long paths.
 
+### `OSError: libGLU.so.1: cannot open shared object file` (Linux)
+
+The `gmsh` package links against GLU and X11 libraries that pip does not install. 2D and 3D conformal meshing import it. On Debian or Ubuntu:
+
+```bash
+sudo apt-get install -y libglu1-mesa libxcursor1 libxinerama1 libxft2
+```
+
+On Fedora or RHEL: `sudo dnf install -y mesa-libGLU libXcursor libXinerama libXft`. Newer UPXO releases report this as an `ImportError` that names these packages.
+
 ### Where do pipelines write their output?
 
 A pip-installed UPXO writes reports, raw exports and Abaqus files under `./data` in the working directory. A source checkout writes to `<checkout>/data`.
