@@ -53,3 +53,4 @@ A Voronoi grain structure with a Sigma3 lamella carved into chosen host grains (
 - [Twin Habit Plane](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Habit-Plane)
 - [Twin Orientation Relationship](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Orientation-Relationship)
 - [Twin Boundary Types](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Boundary-Types)
+- [Validation: Real EBSD Maps](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Validation-Real-EBSD-Maps) — the same comparison on real, twin-rich copper maps
