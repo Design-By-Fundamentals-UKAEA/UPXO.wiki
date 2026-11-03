@@ -29,7 +29,7 @@ PAG (austenite, FCC)
 
 Definitions of block and sub-block vary between authors. The table states those used by UPXO.
 
-![Hierarchy in a 2D section](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/05_fm_hierarchy_section.png)
+![Hierarchy in a 2D section](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/FMSteels/05_fm_hierarchy_section.png)
 
 ---
 

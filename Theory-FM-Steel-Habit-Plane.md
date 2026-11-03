@@ -18,7 +18,7 @@
 
 A habit plane is an observed interface plane. It is not fixed by the OR alone: the OR states a lattice relationship, and the habit plane depends additionally on the transformation strain. The packet plane in the pipeline is the {111}γ plane that is parallel to a {110}α plane in the relationship.
 
-![Packets on the four {111} planes](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/06_packets_four_planes.png)
+![Packets on the four {111} planes](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/FMSteels/06_packets_four_planes.png)
 
 ---
 

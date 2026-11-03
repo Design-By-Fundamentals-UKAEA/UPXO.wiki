@@ -33,7 +33,7 @@ For variant $i$ the austenite plane parallel to a martensite {110} plane is $S_i
 
 Both groupings were computed from the 24 matrices produced by the pipeline.
 
-![Variants grouped by packet and Bain group](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/07_variant_groupings.png)
+![Variants grouped by packet and Bain group](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/FMSteels/07_variant_groupings.png)
 
 ---
 
@@ -47,7 +47,7 @@ A statement such as "V3 and V17 are 60° apart" refers to one numbering. The tab
 
 ## 4. Pole figures of the variants
 
-![Pole figures of the 24 variants](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/08_variant_pole_figures.png)
+![Pole figures of the 24 variants](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/FMSteels/08_variant_pole_figures.png)
 
 The {100}, {110} and {111} pole figures of the 24 variants of one parent, with one column per packet, show the discrete poles that a single PAG contributes to the pole figure of a transformed microstructure. Grey points are all 24 variants; blue points are the 6 variants of the packet. Variant selection reduces the number of occupied poles; absence of selection fills all 24.
 

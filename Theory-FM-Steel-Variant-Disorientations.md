@@ -28,7 +28,7 @@ Cubic disorientation of every pair of the 24 variants, grouped by value and orde
 
 The totals follow from the counts: 4 packets × 15 pairs = 60 pairs inside packets; 276 − 60 = 216 pairs between packets.
 
-![Variant disorientation matrix](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/09_variant_disorientation_matrix.png)
+![Variant disorientation matrix](https://raw.githubusercontent.com/Design-By-Fundamentals-UKAEA/UPXO/dev/wikidocs/assets/theory/FMSteels/09_variant_disorientation_matrix.png)
 
 ---
 
