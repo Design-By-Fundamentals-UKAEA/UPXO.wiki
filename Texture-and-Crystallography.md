@@ -11,7 +11,7 @@ UPXO treats crystallography as a layer **on top of** geometry (LFI / grain map).
 | FM steel KS hierarchy | `upxo.pxtal.fm_steel_3d` |
 | Twinned FCC orientations / Σ3 | `upxo.pxtal.twinned_simple_3d` |
 
-Morphology-first characterisation: [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation). Plots: [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation).
+Morphology-first characterisation: [Grain Characterisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Grain-Characterisation). Plots: [Visualisation](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Visualisation). The crystallography behind twins and the FM-steel hierarchy, with the maths and validated numbers: [Twins in FCC Metals](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Overview), [FM-Steel Hierarchy](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-FM-Steel-Hierarchy).
 
 ---
 

@@ -31,6 +31,22 @@
 
 ---
 
+**Theory**
+- [Twins in FCC Metals](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Overview)
+- [Twin Habit Plane](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Habit-Plane)
+- [Twin Orientation Relationship](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Orientation-Relationship)
+- [Twin Boundary Types](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Twin-Boundary-Types)
+- [FM-Steel Hierarchy](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-FM-Steel-Hierarchy)
+- [FM-Steel Habit Plane](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-FM-Steel-Habit-Plane)
+- [Kurdjumov-Sachs Variants](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-FM-Steel-KS-Variants)
+- [KS Variant Disorientations](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-FM-Steel-Variant-Disorientations)
+- [Plane Traces in 2D Sections](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Plane-Traces-2D)
+- [Glossary](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Theory-Glossary)
+- [Validation: Twin Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Validation-Twin-Crystallography)
+- [Validation: FM-Steel Crystallography](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Validation-FM-Steel-Crystallography)
+
+---
+
 **Output**
 - [2D Geometrification](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/2D-Grain-Structure-Geometrification)
 - [Meshing](https://github.com/Design-By-Fundamentals-UKAEA/UPXO/wiki/Meshing)
